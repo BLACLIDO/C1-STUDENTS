@@ -1,0 +1,2560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Comparisons &amp; So &amp; Such — Advanced Grammar</title>
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #eff6ff 0%, #f0f9ff 48%, #fdf4ff 100%);
+      --surface: #ffffff;
+      --ink: #1e293b;
+      --muted: #475569;
+
+      /* Blue-led Vivid Palette */
+      --blue-deep: #1e3a8a;
+      --blue-royal: #2563eb;
+      --cyan: #0ea5e9;
+      --indigo: #4f46e5;
+      --violet: #7c3aed;
+      --magenta: #ec4899;
+      --orange: #f97316;
+      --emerald: #10b981;
+
+      --correct-bg: #dcfce7;
+      --correct-border: #16a34a;
+      --correct-text: #14532d;
+
+      --wrong-bg: #fee2e2;
+      --wrong-border: #ef4444;
+      --wrong-text: #7f1d1d;
+
+      --radius: 18px;
+      --shadow: 0 12px 32px rgba(30, 58, 138, 0.11);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Segoe UI', Roboto, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-gradient);
+      color: var(--ink);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Blue-Led Vivid Header */
+    header {
+      position: relative;
+      z-index: 1;
+      background: linear-gradient(125deg, #0f172a 0%, #1d4ed8 42%, #0284c7 76%, #7c3aed 100%);
+      color: #ffffff;
+      padding: 2.4rem 1.5rem 2.2rem;
+      box-shadow: 0 8px 28px rgba(29, 78, 216, 0.28);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .header-text {
+      text-align: left;
+      flex: 1 1 360px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #38bdf8;
+      color: #0f172a;
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 0.5rem;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
+    }
+
+    header .author {
+      margin-top: 0.35rem;
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: #e0f2fe;
+    }
+
+    .header-progress {
+      flex: 0 1 350px;
+      min-width: 265px;
+      padding: 1rem 1.15rem;
+      border: 1.5px solid rgba(255,255,255,0.3);
+      border-radius: 16px;
+      background: rgba(15, 23, 42, 0.28);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.14);
+      text-align: left;
+    }
+
+    .header-progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.65rem;
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .header-progress-score {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.25);
+    }
+
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #38bdf8, #fde047);
+      transition: width 0.35s ease;
+    }
+
+    @media (max-width: 640px) {
+      .header-inner { justify-content: center; }
+      .header-text { text-align: center; flex-basis: 100%; }
+      .header-progress { flex: 1 1 100%; max-width: 420px; }
+    }
+
+    /* Main Container */
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 980px;
+      margin: 2rem auto 4rem;
+      padding: 0 1.25rem;
+    }
+
+    /* Navigation Tabs */
+    .task-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .tag-btn {
+      flex: 1 1 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.85rem 1rem;
+      border-radius: 14px;
+      border: 2.5px solid transparent;
+      background: #ffffff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(30, 58, 138, 0.08);
+      transition: all 0.2s ease;
+    }
+
+    .tag-btn .tag-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 28px;
+      padding: 0 6px;
+      border-radius: 8px;
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 900;
+    }
+
+    .tag-btn[data-tab="sec-modifiers"] .tag-num { background: #2563eb; }
+    .tag-btn[data-tab="sec-so-such"] .tag-num { background: #0ea5e9; }
+    .tag-btn[data-tab="results"] .tag-num { background: #ec4899; }
+
+    .tag-btn:hover {
+      transform: translateY(-2px);
+      border-color: #93c5fd;
+    }
+
+    .tag-btn.active[data-tab="sec-modifiers"] {
+      background: linear-gradient(135deg, #eff6ff, #dbeafe);
+      border-color: #2563eb;
+      color: #1e3a8a;
+    }
+
+    .tag-btn.active[data-tab="sec-so-such"] {
+      background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+      border-color: #0ea5e9;
+      color: #075985;
+    }
+
+    .tag-btn.active[data-tab="results"] {
+      background: linear-gradient(135deg, #fdf2f8, #fce7f3);
+      border-color: #ec4899;
+      color: #9d174d;
+    }
+
+    /* Panels */
+    .task-panel {
+      display: none;
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      border-top: 6px solid var(--blue-royal);
+      animation: fadeIn 0.22s ease;
+    }
+
+    .task-panel.active { display: block; }
+    .task-panel[data-panel="sec-modifiers"] { border-top-color: #2563eb; }
+    .task-panel[data-panel="sec-so-such"] { border-top-color: #0ea5e9; }
+    .task-panel[data-panel="results"] { border-top-color: #ec4899; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .panel-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      background: linear-gradient(135deg, #eff6ff, #f5f3ff);
+      border: 1.5px solid #bfdbfe;
+      border-radius: 14px;
+      padding: 1.1rem 1.3rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .panel-banner h2 {
+      margin: 0;
+      font-size: 1.45rem;
+      color: var(--blue-deep);
+    }
+
+    .panel-banner p {
+      margin: 0.2rem 0 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    /* Interactive Grammar Presentation Deck */
+    .grammar-deck {
+      background: linear-gradient(145deg, #0f172a 0%, #1e3a8a 58%, #0369a1 100%);
+      color: #f8fafc;
+      border-radius: 16px;
+      padding: 1.4rem 1.5rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.2);
+    }
+
+    .slide-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .slide-tab {
+      background: rgba(255, 255, 255, 0.12);
+      color: #e0f2fe;
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      border-radius: 10px;
+      padding: 0.45rem 0.85rem;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .slide-tab.active {
+      background: #ffffff;
+      color: #1e3a8a;
+      border-color: #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+    }
+
+    .slide-card {
+      display: none;
+      background: rgba(255, 255, 255, 0.98);
+      color: var(--ink);
+      border-radius: 14px;
+      padding: 1.35rem 1.45rem;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .slide-card.active { display: block; }
+
+    .slide-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .slide-header h3 {
+      margin: 0;
+      font-size: 1.15rem;
+      color: #1e3a8a;
+    }
+
+    .formula-tag {
+      background: #e0f2fe;
+      color: #0369a1;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 0.24rem 0.72rem;
+      border-radius: 8px;
+      border: 1px solid #7dd3fc;
+    }
+
+    .rule-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+      gap: 0.85rem;
+      margin-top: 0.65rem;
+    }
+
+    .rule-box {
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-left: 4px solid #2563eb;
+      border-radius: 11px;
+      padding: 0.85rem 1rem;
+      font-size: 0.93rem;
+    }
+
+    .rule-box.accent-cyan { border-left-color: #0ea5e9; }
+    .rule-box.accent-violet { border-left-color: #7c3aed; }
+    .rule-box.accent-indigo { border-left-color: #4f46e5; background: #f8faff; border-color: #c7d2fe; }
+
+    .rule-box strong.rule-label {
+      display: block;
+      color: #1e3a8a;
+      font-size: 0.96rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .rule-list {
+      margin: 0.35rem 0 0.5rem;
+      padding-left: 1.2rem;
+    }
+
+    .rule-list li {
+      margin-bottom: 0.3rem;
+    }
+
+    .rule-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .ex-quote {
+      display: block;
+      margin-top: 0.45rem;
+      padding: 0.45rem 0.7rem;
+      background: #eff6ff;
+      border-radius: 8px;
+      color: #1e40af;
+      font-style: italic;
+      font-size: 0.89rem;
+    }
+
+    .warn-note {
+      display: inline-block;
+      margin-top: 0.4rem;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #b91c1c;
+    }
+
+    .ref-chart-wrap {
+      margin-top: 0.85rem;
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 0.9rem 1rem;
+    }
+
+    .ref-chart-title {
+      font-size: 0.9rem;
+      font-weight: 900;
+      color: #1e3a8a;
+      margin: 0 0 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .ref-scale-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.65rem;
+    }
+
+    .ref-tier {
+      background: #ffffff;
+      border: 1.5px solid #dbeafe;
+      border-radius: 10px;
+      padding: 0.65rem 0.8rem;
+      font-size: 0.86rem;
+    }
+
+    .ref-tier-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 900;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      margin-bottom: 0.35rem;
+      background: #dbeafe;
+      color: #1e3a8a;
+    }
+
+    .ref-tier.big .ref-tier-badge {
+      background: #e0e7ff;
+      color: #3730a3;
+    }
+
+    .ref-tier.small .ref-tier-badge {
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .deck-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 1rem;
+      font-size: 0.86rem;
+      color: #bae6fd;
+    }
+
+    .deck-nav-btns {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .deck-nav-btn {
+      background: rgba(255,255,255,0.16);
+      color: #ffffff;
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 8px;
+      padding: 0.35rem 0.8rem;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .deck-nav-btn:hover { background: rgba(255,255,255,0.28); }
+
+    /* Practice Blocks */
+    .practice-block {
+      border: 1.5px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 1.4rem 1.5rem;
+      margin-bottom: 1.75rem;
+      background: #ffffff;
+    }
+
+    .practice-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 0 0 0.35rem;
+      font-size: 1.22rem;
+      color: var(--blue-deep);
+    }
+
+    .subtask-heading {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin: 1.35rem 0 0.35rem;
+      padding-left: 0.65rem;
+      border-left: 4px solid #0ea5e9;
+    }
+
+    .example-banner {
+      background: #f0f9ff;
+      border: 1px dashed #7dd3fc;
+      border-radius: 10px;
+      padding: 0.6rem 0.95rem;
+      font-size: 0.92rem;
+      color: #0369a1;
+      margin-bottom: 0.85rem;
+    }
+
+    /* Inline Sentence Gap Styling */
+    .q-list {
+      list-style: none;
+      padding: 0;
+      margin: 0.6rem 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .q-item {
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 0.85rem 1.1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      transition: all 0.2s ease;
+    }
+
+    .q-text {
+      flex: 1 1 460px;
+      font-size: 0.99rem;
+      line-height: 1.75;
+    }
+
+    .q-num {
+      font-weight: 900;
+      color: var(--blue-royal);
+      margin-right: 0.35rem;
+    }
+
+    .cue-badge {
+      display: inline-block;
+      background: #e0e7ff;
+      color: #3730a3;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 0.12rem 0.55rem;
+      border-radius: 6px;
+      margin-left: 0.35rem;
+      letter-spacing: 0.02em;
+    }
+
+    select.gap-select {
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--blue-deep);
+      background: #ffffff;
+      border: 2px solid #93c5fd;
+      border-radius: 8px;
+      padding: 0.22rem 0.55rem;
+      margin: 0 0.2rem;
+      cursor: pointer;
+    }
+
+    select.gap-select:focus {
+      outline: none;
+      border-color: var(--blue-royal);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+    }
+
+    input.gap-input {
+      font-family: inherit;
+      font-size: 0.93rem;
+      font-weight: 700;
+      color: var(--blue-deep);
+      background: #ffffff;
+      border: 2px solid #93c5fd;
+      border-radius: 8px;
+      padding: 0.22rem 0.6rem;
+      width: 170px;
+    }
+
+    input.gap-input.inline-gap {
+      width: 145px;
+      margin: 0 0.2rem;
+      vertical-align: baseline;
+    }
+
+    input.gap-input.short-gap {
+      width: 105px;
+      margin: 0 0.2rem;
+      vertical-align: baseline;
+    }
+
+    input.gap-input.wide {
+      width: min(100%, 440px);
+      margin-top: 0.35rem;
+    }
+
+    input.gap-input:focus {
+      outline: none;
+      border-color: var(--blue-royal);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+    }
+
+    /* Choice Pills */
+    .choice-pills {
+      display: inline-flex;
+      flex-wrap: wrap;
+      background: #e0f2fe;
+      padding: 3px;
+      border-radius: 9px;
+      margin: 0 0.2rem;
+      vertical-align: middle;
+      gap: 2px;
+    }
+
+    .choice-pills label { cursor: pointer; user-select: none; }
+    .choice-pills input[type="radio"] { display: none; }
+
+    .choice-pills input[type="radio"] + span {
+      display: inline-block;
+      padding: 0.18rem 0.65rem;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 0.91rem;
+      color: #1e3a8a;
+      transition: all 0.15s ease;
+    }
+
+    .choice-pills input[type="radio"]:checked + span {
+      background: linear-gradient(135deg, #2563eb, #0ea5e9);
+      color: #ffffff;
+    }
+
+    /* Matching Grid for Practice f */
+    .match-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      background: #f0f9ff;
+      border: 1.5px solid #bae6fd;
+      border-radius: 12px;
+      padding: 0.9rem 1rem;
+      font-size: 0.92rem;
+    }
+
+    .match-col strong {
+      display: block;
+      color: #1e3a8a;
+      margin-bottom: 0.35rem;
+      font-size: 0.93rem;
+    }
+
+    .match-col ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .match-col li {
+      padding: 0.18rem 0;
+      color: var(--ink);
+    }
+
+    /* Feedback States */
+    .q-item.is-correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+    }
+
+    .q-item.is-wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+    }
+
+    .badge-fb {
+      display: none;
+      font-size: 0.83rem;
+      font-weight: 800;
+      padding: 0.24rem 0.68rem;
+      border-radius: 7px;
+    }
+
+    .q-item.is-correct .badge-fb {
+      display: inline-block;
+      background: #bbf7d0;
+      color: var(--correct-text);
+    }
+
+    .q-item.is-wrong .badge-fb {
+      display: inline-block;
+      background: #fecaca;
+      color: var(--wrong-text);
+    }
+
+    /* Action Bar */
+    .activity-box {
+      margin-top: 1rem;
+      padding-bottom: 0.4rem;
+    }
+
+    .activity-box + .activity-box {
+      margin-top: 1.6rem;
+      padding-top: 1.15rem;
+      border-top: 1.5px solid #e2e8f0;
+    }
+
+    .activity-box > .subtask-heading:first-child {
+      margin-top: 0;
+    }
+
+    .action-bar.act-bar {
+      margin-top: 0.85rem;
+      padding-top: 0.75rem;
+      border-top: 1px dashed #cbd5e1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+
+    button.action-btn {
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 800;
+      padding: 0.66rem 1.25rem;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.2s ease;
+    }
+
+    button.action-btn:hover { transform: translateY(-1px); }
+
+    .btn-check {
+      background: linear-gradient(135deg, #1d4ed8, #0ea5e9);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.28);
+    }
+
+    .btn-reset {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1.5px solid #cbd5e1;
+    }
+
+    .score-text {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--blue-deep);
+    }
+
+    /* Results Panel */
+    .results-intro {
+      color: var(--muted);
+      margin: 0.25rem 0 1.4rem;
+      font-size: 1rem;
+    }
+
+    .results-cards {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .result-card {
+      background: linear-gradient(135deg, #eff6ff, #f8fafc);
+      border: 1.5px solid #bfdbfe;
+      border-radius: 14px;
+      padding: 1rem 1.1rem;
+    }
+
+    .result-card:nth-child(2) { background: linear-gradient(135deg, #f0f9ff, #ecfeff); border-color: #bae6fd; }
+    .result-card:nth-child(3) { background: linear-gradient(135deg, #fff7ed, #fffbeb); border-color: #fed7aa; }
+    .result-card:nth-child(4) { background: linear-gradient(135deg, #fdf2f8, #fff1f2); border-color: #fbcfe8; }
+
+    .result-label {
+      display: block;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.045em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    .result-value {
+      display: block;
+      color: var(--ink);
+      font-size: clamp(1.3rem, 3vw, 1.75rem);
+      font-weight: 900;
+    }
+
+    .status-pill {
+      display: inline-block;
+      border-radius: 999px;
+      padding: 0.35rem 0.8rem;
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 0.88rem;
+      font-weight: 900;
+    }
+
+    .status-pill.pass { background: var(--correct-bg); color: var(--correct-text); }
+    .status-pill.fail { background: var(--wrong-bg); color: var(--wrong-text); }
+
+    .results-table-wrap { overflow-x: auto; }
+
+    .results-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 440px;
+    }
+
+    .results-table th, .results-table td {
+      text-align: left;
+      padding: 0.85rem 0.75rem;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .results-table th {
+      color: var(--blue-deep);
+      font-weight: 900;
+    }
+
+    .task-status { font-weight: 700; color: var(--muted); }
+    .task-status.done { color: var(--correct-text); }
+
+    .results-note {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin: 1rem 0 0;
+    }
+
+    @media (max-width: 720px) {
+      .results-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .pdf-download-btn {
+      flex: 0 0 auto; display:inline-flex; align-items:center; gap:.5rem;
+      border:1.5px solid #93c5fd; border-radius:14px; padding:.8rem 1.2rem;
+      background:#dbeafe; color:#1e40af; font:inherit; font-size:.93rem;
+      font-weight:800; cursor:pointer; box-shadow:0 4px 14px rgba(30,64,175,.18);
+      transition:all .2s ease; white-space:nowrap;
+    }
+    .pdf-download-btn:hover { background:#bfdbfe; border-color:#60a5fa; transform:translateY(-1px); }
+    .pdf-download-btn svg { width:18px; height:18px; flex-shrink:0; }
+    .submission-receipt { margin-top:2rem; padding:1.5rem; border:2px solid #bfdbfe; border-radius:16px; background:linear-gradient(135deg,#eff6ff,#f8fafc); break-inside:avoid; }
+    .receipt-heading { display:flex; justify-content:space-between; align-items:center; gap:1rem; margin-bottom:1.2rem; }
+    .receipt-heading h3 { margin:0; color:#1e3a8a; font-size:1.25rem; }
+    .receipt-heading p { margin:.15rem 0 0; color:#64748b; }
+    .receipt-mark { display:grid; place-items:center; width:38px; height:38px; border-radius:50%; background:#dbeafe; color:#1d4ed8; font-weight:900; }
+    .receipt-student-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin-bottom:1rem; }
+    .receipt-student-grid label { display:flex; flex-direction:column; gap:.35rem; color:#334155; font-size:.88rem; font-weight:800; }
+    .receipt-student-grid input { width:100%; padding:.65rem .75rem; border:1.5px solid #93c5fd; border-radius:8px; font:inherit; background:#fff; }
+    .receipt-score-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.7rem; }
+    .receipt-score-grid div { padding:.8rem; border:1px solid #bfdbfe; border-radius:10px; background:#fff; }
+    .receipt-score-grid span { display:block; color:#64748b; font-size:.75rem; font-weight:850; text-transform:uppercase; }
+    .receipt-score-grid strong { display:block; margin-top:.3rem; color:#1e3a8a; font-size:1.05rem; }
+    .receipt-footer { display:flex; justify-content:space-between; flex-wrap:wrap; gap:.7rem; padding-top:.9rem; margin-top:1rem; border-top:1px solid #bfdbfe; color:#475569; font-size:.88rem; }
+    @media print {
+      @page { size:A4; margin:13mm 12mm; }
+      html, body { background:#fff !important; color:#111827 !important; overflow:visible !important; }
+      body { -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; }
+      .pdf-download-btn, .task-tags, .slide-tabs, .deck-footer, .action-bar, button, .word-bank { display:none !important; }
+      .container { max-width:none !important; margin:0 !important; padding:0 !important; }
+      .task-panel, .task-panel.active { display:block !important; visibility:visible !important; margin:0 !important; padding:1rem !important; box-shadow:none !important; border-radius:0 !important; animation:none !important; background:#fff !important; }
+      header { box-shadow:none !important; break-after:page !important; page-break-after:always !important; }
+      #sec-modifiers { break-before:auto !important; page-break-before:auto !important; }
+      #sec-so-such, #results { break-before:page !important; page-break-before:always !important; }
+      .grammar-deck { background:#eaf2ff !important; color:#111827 !important; box-shadow:none !important; }
+      .slide-card, .slide-card.active { display:block !important; visibility:visible !important; margin:0 0 .8rem !important; break-inside:avoid-page !important; page-break-inside:avoid !important; animation:none !important; background:#fff !important; border:1px solid #cbd5e1 !important; }
+      .slide-header { break-after:avoid-page !important; page-break-after:avoid !important; }
+      .slide-card .slide-header h3 { color:#1e3a8a !important; }
+      .rule-grid, .rule-box, .practice-block, .activity-box, .q-item { break-inside:avoid-page !important; page-break-inside:avoid !important; }
+      /* Keep each theory slide heading with its explanation; allow practice blocks to flow naturally. */
+      #sec-modifiers .grammar-deck, #sec-modifiers .slide-card,
+      #sec-modifiers .rule-grid, #sec-modifiers .practice-block,
+      #sec-modifiers .activity-box, #sec-so-such .grammar-deck,
+      #sec-so-such .slide-card, #sec-so-such .rule-grid,
+      #sec-so-such .practice-block, #sec-so-such .activity-box {
+        break-inside:auto !important; page-break-inside:auto !important;
+      }
+      .slide-header, .slide-header h3 { break-after:avoid-page !important; page-break-after:avoid !important; }
+      input.print-source, select.print-source, textarea.print-source { display:none !important; }
+      .print-field-value { display:inline !important; font-weight:800; color:#1e3a8a; }
+      .receipt-student-grid input { display:none !important; }
+      .receipt-print-value { display:block !important; min-height:1.7rem; padding:.35rem .5rem; border:1px solid #cbd5e1; border-radius:6px; background:#fff; color:#1e3a8a; }
+      .submission-receipt { margin-top:1rem !important; break-inside:avoid-page !important; }
+      .results-table-wrap { overflow:visible !important; } .results-table { min-width:0 !important; }
+      .tag-btn, .slide-tab { display:none !important; }
+      .panel-banner { break-after:avoid-page; page-break-after:avoid; }
+    }
+    @media screen { .print-field-value, .receipt-print-value { display:none; } }
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="header-text">
+        <div class="badge">Advanced Grammar</div>
+        <h1>Comparisons &amp;<br>So &amp; Such</h1>
+        <div class="author">Blanca Climent Domínguez</div>
+      </div>
+      <button type="button" class="pdf-download-btn" onclick="exportFullPDF()" aria-label="Download complete grammar PDF" title="Download complete grammar worksheet and results as PDF">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+        <span>Download PDF</span>
+      </button>
+      <div class="header-progress" aria-label="Overall grammar progress">
+        <div class="header-progress-top">
+          <span>Grammar Average:</span>
+          <span class="header-progress-score" id="header-average">0.0 / 10 (Provisional)</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-label="Average score out of 10" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="header-progress-track">
+          <div class="progress-fill" id="header-progress-fill"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Navigation Tabs -->
+    <div class="task-tags" role="tablist" aria-label="Grammar sections">
+      <button type="button" class="tag-btn active" data-tab="sec-modifiers" role="tab" aria-selected="true" onclick="openTab('sec-modifiers')">
+        <span class="tag-num">01</span>
+        <span>Modifiers in Comparisons</span>
+      </button>
+      <button type="button" class="tag-btn" data-tab="sec-so-such" role="tab" aria-selected="false" onclick="openTab('sec-so-such')">
+        <span class="tag-num">02</span>
+        <span>So &amp; Such</span>
+      </button>
+      <button type="button" class="tag-btn" data-tab="results" role="tab" aria-selected="false" onclick="openTab('results')">
+        <span class="tag-num">📊</span>
+        <span>Results Panel</span>
+      </button>
+    </div>
+
+    <!-- SECTION 1: MODIFIERS IN COMPARISONS -->
+    <div class="task-panel active" data-panel="sec-modifiers" id="sec-modifiers" role="tabpanel">
+      <div class="panel-banner">
+        <div>
+          <h2>01. Modifiers in Comparisons</h2>
+          <p>As...as..., Like, Superlatives, The...the... Comparatives, Comparative Modifiers &amp; Other Structures</p>
+        </div>
+      </div>
+
+      <!-- Interactive Presentation Deck: Modifiers in Comparisons -->
+      <section class="grammar-deck" data-deck="modifiers" aria-label="Modifiers in Comparisons Grammar Presentation">
+        <div class="slide-tabs">
+          <button type="button" class="slide-tab active" onclick="goSlide('modifiers', 0)">1. As...as... &amp; Like</button>
+          <button type="button" class="slide-tab" onclick="goSlide('modifiers', 1)">2. Superlatives &amp; The...the...</button>
+          <button type="button" class="slide-tab" onclick="goSlide('modifiers', 2)">3. Comparatives &amp; Scale</button>
+          <button type="button" class="slide-tab" onclick="goSlide('modifiers', 3)">4. Other Structures &amp; Phrases</button>
+        </div>
+
+        <div class="slide-card active" data-slide="0">
+          <div class="slide-header">
+            <h3>Modifiers with as...as... &amp; like</h3>
+            <span class="formula-tag">(not) as + adj/adv + as · like + noun/-ing</span>
+          </div>
+          <div class="rule-grid">
+            <div class="rule-box">
+              <strong class="rule-label">Modifiers with as...as...</strong>
+              We use <em>(not) as...as...</em> with an adverb or adjective to make equal or unequal comparisons. For emphasis, we can use <strong>easily, equally, almost, just, nearly, not quite</strong> (small/no difference) or <strong>nowhere near, not nearly</strong> (big difference), as well as <strong>half, twice, three times</strong>, etc.
+              <span class="ex-quote">“The painting was not as old as he’d maintained.” / “This is not nearly as good a party as last year’s.” / “Our new flat is twice as big as our old one.”</span>
+              <span class="warn-note">Twice can only be used before as...as... (NOT twice bigger than), whereas three times, four times, etc. work with as...as... or a comparative (e.g. three times more than).</span>
+            </div>
+            <div class="rule-box accent-cyan">
+              <strong class="rule-label">Pronouns &amp; so in negatives</strong>
+              <p style="margin: 0 0 0.4rem;">After <em>as...as...</em> we can use a subject pronoun + auxiliary verb or an object pronoun.</p>
+              <span class="ex-quote">“My sister’s almost as tall as me / almost as tall as I am.”</span>
+              <p style="margin: 0.65rem 0 0.4rem;">We can use <strong>so</strong> instead of the first <em>as</em> in negative sentences.</p>
+              <span class="ex-quote">“She’s not nearly so difficult as people say.”</span>
+            </div>
+            <div class="rule-box accent-violet">
+              <strong class="rule-label">Modifiers with like</strong>
+              We use <strong>like</strong>, sometimes modified by <strong>a bit, a little, somewhat, rather, a lot, nothing</strong>, etc., to compare two nouns.
+              <span class="ex-quote">“Waiting for an interview is a bit like going to the dentist: pretty scary.” / “Our new museum is nothing like the ones I’ve seen in other cities.”</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-card" data-slide="1">
+          <div class="slide-header">
+            <h3>Modifiers with Superlatives &amp; the...the... + Comparatives</h3>
+            <span class="formula-tag">by far / easily / nearly / just about · the + comp, the + comp</span>
+          </div>
+          <div class="rule-grid">
+            <div class="rule-box">
+              <strong class="rule-label">Modifiers with Superlatives</strong>
+              We often use <strong>by far / easily</strong> for a big difference and <strong>nearly / almost / just about</strong> for a small difference to modify superlative adjectives or adverbs.
+              <span class="ex-quote">“It was by far the nicest of all the hotels I’ve stayed at.” / “I’m nearly the oldest in my class.” / “He’s just about the tallest player on the team.”</span>
+            </div>
+            <div class="rule-box accent-cyan">
+              <strong class="rule-label">the...the... + Comparatives</strong>
+              Used to say that things change or vary together. When the verb in the first part is <em>be</em>, it can be left out; we often use <em>more + noun</em>, or reduced/set structures.
+              <span class="ex-quote">“The more dangerous a sport (is), the more exciting it is to watch.” / “The more coffee you drink, the less well you sleep.” / “The sooner the better.” / “the more the merrier.”</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-card" data-slide="2">
+          <div class="slide-header">
+            <h3>Modifiers with Comparative Adjectives or Adverbs</h3>
+            <span class="formula-tag">far / much / a lot · slightly / a little / a bit</span>
+          </div>
+          <div class="rule-grid">
+            <div class="rule-box">
+              <strong class="rule-label">Big Difference</strong>
+              <ul class="rule-list">
+                <li><strong>far / much / a lot</strong> (informal) + comparative adjective/adverb</li>
+              </ul>
+              <span class="ex-quote">“My new flat is far bigger than my old one.” / “She drives much more carefully now.”</span>
+              <ul class="rule-list">
+                <li><strong>much / far / a lot more</strong> + uncountable noun</li>
+              </ul>
+              <span class="ex-quote">“She earns much more money than I do.”</span>
+              <ul class="rule-list">
+                <li><strong>many / far / a lot more</strong> + plural countable noun</li>
+              </ul>
+              <span class="ex-quote">“Women today have many more opportunities than they used to.”</span>
+            </div>
+            <div class="rule-box accent-violet">
+              <strong class="rule-label">Small Difference</strong>
+              <ul class="rule-list">
+                <li><strong>slightly / a little / a bit</strong> (informal) + comparative adjective/adverb</li>
+              </ul>
+              <span class="ex-quote">“Today is slightly warmer than yesterday.” / “Could you speak a bit more slowly, please?”</span>
+              <ul class="rule-list">
+                <li><strong>a little / slightly / a bit more</strong> + uncountable noun</li>
+              </ul>
+              <span class="ex-quote">“I need a little more time to finish this.”</span>
+              <ul class="rule-list">
+                <li><strong>a few / slightly / a bit more</strong> + plural countable noun</li>
+              </ul>
+              <span class="ex-quote">“We’ve only got a few more minutes before the show starts.”</span>
+              <ul class="rule-list">
+                <li><strong>Repetition:</strong> Repeating comparatives adds emphasis (<em>more and more + adj/adv</em>).</li>
+              </ul>
+              <span class="ex-quote">“It’s getting more and more difficult to make ends meet nowadays.”</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-card" data-slide="3">
+          <div class="slide-header">
+            <h3>Other Structures and Phrases</h3>
+            <span class="formula-tag">so as to · not so much as · can’t/couldn’t... any (more)</span>
+          </div>
+          <div class="rule-grid">
+            <div class="rule-box">
+              <strong class="rule-label">Result, Stress &amp; Emphasis Structures</strong>
+              <ul class="rule-list">
+                <li><strong>so as to</strong> replaces a result clause</li>
+                <li><strong>not so much... as</strong> stresses the second element</li>
+                <li><strong>can’t/couldn’t + verb + any (more) + adj/adv + (than)</strong> adds emphasis</li>
+                <li><strong>more + adj + than + adj</strong> emphasises one quality over another</li>
+              </ul>
+              <span class="ex-quote">“His handwriting was so bad as to be almost indecipherable.” / “It wasn’t so much an interview as an interrogation.” / “I’m more nervous than worried about the test.”</span>
+            </div>
+            <div class="rule-box accent-indigo">
+              <strong class="rule-label">Similarity &amp; Contrast Phrases</strong>
+              Key expressions showing similarity or contrast:
+              <span class="ex-quote">“The meal cooked by the new chef <strong>wasn’t a patch on</strong> the delicacies the previous chef produced.”<br />“The twins <strong>differ considerably in</strong> appearance and personality.”<br />“What he’s saying now about planning is <strong>at complete variance with</strong> what he was saying six months ago.”</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="deck-footer">
+          <span class="deck-counter" id="counter-modifiers">Slide 1 of 4</span>
+          <div class="deck-nav-btns">
+            <button type="button" class="deck-nav-btn" onclick="stepSlide('modifiers', -1)">← Prev</button>
+            <button type="button" class="deck-nav-btn" onclick="stepSlide('modifiers', 1)">Next →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRACTICE 1 (Comparisons: a, b, c, d, e, f, g) -->
+      <div class="practice-block" id="practice-1">
+        <h3 class="practice-title">Comparisons: Practice</h3>
+
+        <!-- Activity 1a -->
+        <div class="activity-box" id="act-1a" data-parent="practice-1">
+          <h4 class="subtask-heading">a. Add one word to make the sentence correct.</h4>
+          <div class="example-banner"><strong>Example:</strong> My new broadband server is twice as fast <u>as</u> the old one.</div>
+          <ol class="q-list">
+            <li class="q-item" data-type="text" data-answer="the">
+              <div class="q-text">
+                <span class="q-num">1.</span> You’re terrible – the ruder the joke,
+                <input type="text" class="gap-input short-gap" aria-label="1" />
+                more you laugh!
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="by">
+              <div class="q-text">
+                <span class="q-num">2.</span> That was
+                <input type="text" class="gap-input short-gap" aria-label="2" />
+                far the best meal I have ever had in any restaurant.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="as">
+              <div class="q-text">
+                <span class="q-num">3.</span> He’s just
+                <input type="text" class="gap-input short-gap" aria-label="3" />
+                good a player as he used to be.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="a">
+              <div class="q-text">
+                <span class="q-num">4.</span> The book you lent me is
+                <input type="text" class="gap-input short-gap" aria-label="4" />
+                lot funnier than I expected it to be.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="as">
+              <div class="q-text">
+                <span class="q-num">5.</span> This morning I was almost
+                <input type="text" class="gap-input short-gap" aria-label="5" />
+                late for work as I was yesterday.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="it">
+              <div class="q-text">
+                <span class="q-num">6.</span> Generally speaking, the earlier you book the flight, the cheaper
+                <input type="text" class="gap-input short-gap" aria-label="6" />
+                is.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="more">
+              <div class="q-text">
+                <span class="q-num">7.</span> Fortunately, our new boss is far
+                <input type="text" class="gap-input short-gap" aria-label="7" />
+                laid-back about punctuality than our previous one.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="a">
+              <div class="q-text">
+                <span class="q-num">8.</span> Your slice is
+                <input type="text" class="gap-input short-gap" aria-label="8" />
+                bit bigger than mine – I don’t think that’s fair!
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="the">
+              <div class="q-text">
+                <span class="q-num">9.</span> He’s easily
+                <input type="text" class="gap-input short-gap" aria-label="9" />
+                most intelligent in the class, in fact maybe he should move into a more advanced group.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+          </ol>
+          <div class="action-bar act-bar">
+            <div class="btn-row">
+              <button type="button" class="action-btn btn-check" onclick="checkActivity('act-1a')">Check Answers</button>
+              <button type="button" class="action-btn btn-reset" onclick="resetActivity('act-1a')">Reset</button>
+            </div>
+            <div class="score-text" id="score-act-1a"></div>
+          </div>
+        </div>
+
+        <!-- Activity 1b -->
+        <div class="activity-box" id="act-1b" data-parent="practice-1">
+          <h4 class="subtask-heading">b. Choose the right word or phrase. Tick (✓) if both are possible.</h4>
+          <div class="example-banner"><strong>Example:</strong> That hotel is much more expensive / far more expensive than ours. ✓</div>
+          <ol class="q-list">
+            <li class="q-item" data-type="select" data-answer="as">
+              <div class="q-text">
+                <span class="q-num">1.</span> There are twice as many cars on the road
+                <select class="gap-select" aria-label="1b">
+                  <option value="">— choose —</option>
+                  <option value="than">than</option>
+                  <option value="as">as</option>
+                </select>
+                there used to be.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="select" data-answer="both">
+              <div class="q-text">
+                <span class="q-num">2.</span> I think our kitchen is
+                <select class="gap-select" aria-label="2b">
+                  <option value="">— choose —</option>
+                  <option value="slightly bigger">slightly bigger</option>
+                  <option value="a bit bigger">a bit bigger</option>
+                  <option value="both">both (✓)</option>
+                </select>
+                than yours.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="select" data-answer="by far">
+              <div class="q-text">
+                <span class="q-num">3.</span> I think her new film was
+                <select class="gap-select" aria-label="3b">
+                  <option value="">— choose —</option>
+                  <option value="by far">by far</option>
+                  <option value="by much">by much</option>
+                </select>
+                her best one.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="select" data-answer="The sooner the better">
+              <div class="q-text">
+                <span class="q-num">4.</span> A: When do you need it by? — B:
+                <select class="gap-select" aria-label="4b">
+                  <option value="">— choose —</option>
+                  <option value="The sooner better">The sooner better</option>
+                  <option value="The sooner the better">The sooner the better</option>
+                </select>.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="select" data-answer="both">
+              <div class="q-text">
+                <span class="q-num">5.</span> Their flat cost
+                <select class="gap-select" aria-label="5b">
+                  <option value="">— choose —</option>
+                  <option value="twice as much as">twice as much as</option>
+                  <option value="twice more than">twice more than</option>
+                  <option value="both">both (✓)</option>
+                </select>
+                ours.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="select" data-answer="both">
+              <div class="q-text">
+                <span class="q-num">6.</span> The harder I try, the
+                <select class="gap-select" aria-label="6b">
+                  <option value="">— choose —</option>
+                  <option value="worse I do it">worse I do it</option>
+                  <option value="I do it worse">I do it worse</option>
+                  <option value="both">both (✓)</option>
+                </select>.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="select" data-answer="easier and easier">
+              <div class="q-text">
+                <span class="q-num">7.</span> It’s getting
+                <select class="gap-select" aria-label="7b">
+                  <option value="">— choose —</option>
+                  <option value="easier and easier">easier and easier</option>
+                  <option value="every time easier">every time easier</option>
+                </select>
+                to do all your shopping online.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="select" data-answer="a few more">
+              <div class="q-text">
+                <span class="q-num">8.</span> We need
+                <select class="gap-select" aria-label="8b">
+                  <option value="">— choose —</option>
+                  <option value="a few more">a few more</option>
+                  <option value="a little more">a little more</option>
+                </select>
+                days to think about what we’re going to do.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="select" data-answer="many more">
+              <div class="q-text">
+                <span class="q-num">9.</span> There were
+                <select class="gap-select" aria-label="9b">
+                  <option value="">— choose —</option>
+                  <option value="many more">many more</option>
+                  <option value="much more">much more</option>
+                </select>
+                people at the concert than we had expected.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+          </ol>
+          <div class="action-bar act-bar">
+            <div class="btn-row">
+              <button type="button" class="action-btn btn-check" onclick="checkActivity('act-1b')">Check Answers</button>
+              <button type="button" class="action-btn btn-reset" onclick="resetActivity('act-1b')">Reset</button>
+            </div>
+            <div class="score-text" id="score-act-1b"></div>
+          </div>
+        </div>
+
+        <!-- Activity 1c -->
+        <div class="activity-box" id="act-1c" data-parent="practice-1">
+          <h4 class="subtask-heading">c. Complete the sentences with the comparative or superlative form of the adjectives in brackets.</h4>
+          <ol class="q-list">
+            <li class="q-item" data-type="text" data-answer="by far the largest">
+              <div class="q-text">
+                <span class="q-num">1.</span> Fiesta Broadway in Los Angeles is
+                <input type="text" class="gap-input inline-gap" aria-label="1c" />
+                (by far / large) Cinco de Mayo celebration in the USA.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="much more crowded">
+              <div class="q-text">
+                <span class="q-num">2.</span> This year it was
+                <input type="text" class="gap-input inline-gap" aria-label="2c" />
+                (much / crowded) than it was last year.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="quite as long as">
+              <div class="q-text">
+                <span class="q-num">3.</span> This year’s parade wasn’t
+                <input type="text" class="gap-input inline-gap" aria-label="3c" />
+                (quite / long) last time.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="a lot more colourful">
+              <div class="q-text">
+                <span class="q-num">4.</span> The costumes were
+                <input type="text" class="gap-input inline-gap" aria-label="4c" />
+                (a lot / colourful) than before.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="far spicier">
+              <div class="q-text">
+                <span class="q-num">5.</span> The food is
+                <input type="text" class="gap-input inline-gap" aria-label="5c" />
+                (far / spicy) than I remembered.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="the easily mildest|easily the mildest">
+              <div class="q-text">
+                <span class="q-num">6.</span> I tried
+                <input type="text" class="gap-input inline-gap" aria-label="6c" />
+                (easily / mild) dish and it still made my mouth burn!
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="just about the worst">
+              <div class="q-text">
+                <span class="q-num">7.</span> And I’m sure I was
+                <input type="text" class="gap-input inline-gap" aria-label="7c" />
+                (just about / bad) dancer there!
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+          </ol>
+          <div class="action-bar act-bar">
+            <div class="btn-row">
+              <button type="button" class="action-btn btn-check" onclick="checkActivity('act-1c')">Check Answers</button>
+              <button type="button" class="action-btn btn-reset" onclick="resetActivity('act-1c')">Reset</button>
+            </div>
+            <div class="score-text" id="score-act-1c"></div>
+          </div>
+        </div>
+
+        <!-- Activity 1d -->
+        <div class="activity-box" id="act-1d" data-parent="practice-1">
+          <h4 class="subtask-heading">d. Complete the second sentence so that it has a similar meaning to the first sentence, using the word given.</h4>
+          <ol class="q-list">
+            <li class="q-item" data-type="text" data-answer="half as strong as|not half as strong as" data-display="half as strong as">
+              <div class="q-text">
+                <span class="q-num">1.</span> I used to be much stronger than I am now. <span class="cue-badge">HALF</span><br />
+                I’m not <input type="text" class="gap-input inline-gap" aria-label="1d" /> I used to be.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="more money people have, the more time">
+              <div class="q-text">
+                <span class="q-num">2.</span> When people have money, they spend a lot of time worrying about it. <span class="cue-badge">MORE</span><br />
+                The <input type="text" class="gap-input wide" aria-label="2d" /> they spend worrying about it.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="nearly the tallest girl">
+              <div class="q-text">
+                <span class="q-num">3.</span> Only one girl in the class is taller than her. <span class="cue-badge">NEARLY</span><br />
+                She’s <input type="text" class="gap-input inline-gap" aria-label="3d" /> in the class.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="louder and louder">
+              <div class="q-text">
+                <span class="q-num">4.</span> As we approached the house, the noise became increasingly loud. <span class="cue-badge">AND</span><br />
+                The noise became <input type="text" class="gap-input inline-gap" aria-label="4d" /> as we approached the house.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="a little more">
+              <div class="q-text">
+                <span class="q-num">5.</span> This year we had slightly less snow than last year. <span class="cue-badge">LITTLE</span><br />
+                Last year we had <input type="text" class="gap-input inline-gap" aria-label="5d" /> snow than this year.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="as expensive as">
+              <div class="q-text">
+                <span class="q-num">6.</span> Our holiday was cheaper than we had expected. <span class="cue-badge">AS</span><br />
+                Our holiday was not <input type="text" class="gap-input inline-gap" aria-label="6d" /> we had expected.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="is much the best">
+              <div class="q-text">
+                <span class="q-num">7.</span> Taking regular exercise is by far the best way to lose weight. <span class="cue-badge">MUCH</span><br />
+                Taking regular exercise <input type="text" class="gap-input inline-gap" aria-label="7d" /> way to lose weight.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="Far more students passed">
+              <div class="q-text">
+                <span class="q-num">8.</span> Far fewer students failed the exam than had been expected. <span class="cue-badge">PASSED</span><br />
+                <input type="text" class="gap-input wide" aria-label="8d" /> the exam than had been expected.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="bigger your car, the higher the road tax">
+              <div class="q-text">
+                <span class="q-num">9.</span> If you have a big car you have to pay higher road tax. <span class="cue-badge">BIGGER</span><br />
+                The <input type="text" class="gap-input wide" aria-label="9d" /> you have to pay.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="more and more difficult">
+              <div class="q-text">
+                <span class="q-num">10.</span> It’s getting harder and harder to find job security nowadays. <span class="cue-badge">DIFFICULT</span><br />
+                It’s getting <input type="text" class="gap-input inline-gap" aria-label="10d" /> to find job security nowadays.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="as much as">
+              <div class="q-text">
+                <span class="q-num">11.</span> The average house in this area is worth more than mine. <span class="cue-badge">MUCH</span><br />
+                My house isn’t worth <input type="text" class="gap-input inline-gap" aria-label="11d" /> the average house in this area.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="longer we waited, the angrier">
+              <div class="q-text">
+                <span class="q-num">12.</span> Our anger grew as we waited. <span class="cue-badge">LONGER</span><br />
+                The <input type="text" class="gap-input wide" aria-label="12d" /> we became.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+          </ol>
+          <div class="action-bar act-bar">
+            <div class="btn-row">
+              <button type="button" class="action-btn btn-check" onclick="checkActivity('act-1d')">Check Answers</button>
+              <button type="button" class="action-btn btn-reset" onclick="resetActivity('act-1d')">Reset</button>
+            </div>
+            <div class="score-text" id="score-act-1d"></div>
+          </div>
+        </div>
+
+        <!-- Activity 1e -->
+        <div class="activity-box" id="act-1e" data-parent="practice-1">
+          <h4 class="subtask-heading">e. Complete the sentences with <em>as</em> or <em>like</em>.</h4>
+          <ol class="q-list">
+            <li class="q-item" data-type="text" data-answer="as">
+              <div class="q-text">
+                <span class="q-num">1.</span> The new series is nowhere near
+                <input type="text" class="gap-input short-gap" aria-label="1e" />
+                good as the first was.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="like">
+              <div class="q-text">
+                <span class="q-num">2.</span> Visiting my childhood home was a lot
+                <input type="text" class="gap-input short-gap" aria-label="2e" />
+                going back into the past; the owners hadn’t changed a thing.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="as">
+              <div class="q-text">
+                <span class="q-num">3.</span> The autobiography of the author was equally
+                <input type="text" class="gap-input short-gap" aria-label="3e" />
+                interesting as the plot of his novel.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="like">
+              <div class="q-text">
+                <span class="q-num">4.</span> My passport picture looks nothing
+                <input type="text" class="gap-input short-gap" aria-label="4e" />
+                I do now – it’s nearly eight years old.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="as">
+              <div class="q-text">
+                <span class="q-num">5.</span> The road was so heavily covered in snow
+                <input type="text" class="gap-input short-gap" aria-label="5e" />
+                to be almost impassable.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="as">
+              <div class="q-text">
+                <span class="q-num">6.</span> It wasn’t so much an invitation to attend the meeting
+                <input type="text" class="gap-input short-gap" aria-label="6e" />
+                an order.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+          </ol>
+          <div class="action-bar act-bar">
+            <div class="btn-row">
+              <button type="button" class="action-btn btn-check" onclick="checkActivity('act-1e')">Check Answers</button>
+              <button type="button" class="action-btn btn-reset" onclick="resetActivity('act-1e')">Reset</button>
+            </div>
+            <div class="score-text" id="score-act-1e"></div>
+          </div>
+        </div>
+
+        <!-- Activity 1f -->
+        <div class="activity-box" id="act-1f" data-parent="practice-1">
+          <h4 class="subtask-heading">f. Match the sentence beginnings (1–5) with the endings (a–e).</h4>
+          <ol class="q-list">
+            <li class="q-item" data-type="select" data-answer="b">
+              <div class="q-text">
+                <span class="q-num">1.</span> You couldn’t find a location any
+                <select class="gap-select" aria-label="1f">
+                  <option value="">— choose ending —</option>
+                  <option value="a">a. a patch on the one we had last year.</option>
+                  <option value="b">b. more peaceful than this one.</option>
+                  <option value="c">c. relieved that we got here safely than disappointed with the place.</option>
+                  <option value="d">d. variance with how it was described online.</option>
+                  <option value="e">e. in size a little, but the views are the same.</option>
+                </select>
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="select" data-answer="a">
+              <div class="q-text">
+                <span class="q-num">2.</span> This holiday cottage isn’t
+                <select class="gap-select" aria-label="2f">
+                  <option value="">— choose ending —</option>
+                  <option value="a">a. a patch on the one we had last year.</option>
+                  <option value="b">b. more peaceful than this one.</option>
+                  <option value="c">c. relieved that we got here safely than disappointed with the place.</option>
+                  <option value="d">d. variance with how it was described online.</option>
+                  <option value="e">e. in size a little, but the views are the same.</option>
+                </select>
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="select" data-answer="c">
+              <div class="q-text">
+                <span class="q-num">3.</span> To tell the truth, I’m more
+                <select class="gap-select" aria-label="3f">
+                  <option value="">— choose ending —</option>
+                  <option value="a">a. a patch on the one we had last year.</option>
+                  <option value="b">b. more peaceful than this one.</option>
+                  <option value="c">c. relieved that we got here safely than disappointed with the place.</option>
+                  <option value="d">d. variance with how it was described online.</option>
+                  <option value="e">e. in size a little, but the views are the same.</option>
+                </select>
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="select" data-answer="d">
+              <div class="q-text">
+                <span class="q-num">4.</span> The cottage and its location are at complete
+                <select class="gap-select" aria-label="4f">
+                  <option value="">— choose ending —</option>
+                  <option value="a">a. a patch on the one we had last year.</option>
+                  <option value="b">b. more peaceful than this one.</option>
+                  <option value="c">c. relieved that we got here safely than disappointed with the place.</option>
+                  <option value="d">d. variance with how it was described online.</option>
+                  <option value="e">e. in size a little, but the views are the same.</option>
+                </select>
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="select" data-answer="e">
+              <div class="q-text">
+                <span class="q-num">5.</span> Take whichever room you like. They differ
+                <select class="gap-select" aria-label="5f">
+                  <option value="">— choose ending —</option>
+                  <option value="a">a. a patch on the one we had last year.</option>
+                  <option value="b">b. more peaceful than this one.</option>
+                  <option value="c">c. relieved that we got here safely than disappointed with the place.</option>
+                  <option value="d">d. variance with how it was described online.</option>
+                  <option value="e">e. in size a little, but the views are the same.</option>
+                </select>
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+          </ol>
+          <div class="action-bar act-bar">
+            <div class="btn-row">
+              <button type="button" class="action-btn btn-check" onclick="checkActivity('act-1f')">Check Answers</button>
+              <button type="button" class="action-btn btn-reset" onclick="resetActivity('act-1f')">Reset</button>
+            </div>
+            <div class="score-text" id="score-act-1f"></div>
+          </div>
+        </div>
+
+        <!-- Activity 1g -->
+        <div class="activity-box" id="act-1g" data-parent="practice-1">
+          <h4 class="subtask-heading">g. Rewrite the second sentence using the word given so that it has the same meaning as the first sentence. Use between four and six words.</h4>
+          <ol class="q-list">
+            <li class="q-item" data-type="text" data-answer="get a painting (any) more lifelike|get a painting any more lifelike|get a painting more lifelike|get a more lifelike painting">
+              <div class="q-text">
+                <span class="q-num">1.</span> This painting is the most lifelike I have seen. <span class="cue-badge">GET</span><br />
+                You couldn’t <input type="text" class="gap-input wide" aria-label="1g" /> than this one.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="at complete variance with">
+              <div class="q-text">
+                <span class="q-num">2.</span> My original job description was very different to what I’m having to do now. <span class="cue-badge">VARIANCE</span><br />
+                What I’m having to do at work now is <input type="text" class="gap-input wide" aria-label="2g" /> my original job description.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="so much his words as">
+              <div class="q-text">
+                <span class="q-num">3.</span> His manner irritated me more than his words. <span class="cue-badge">SO</span><br />
+                It wasn’t <input type="text" class="gap-input wide" aria-label="3g" /> his manner that irritated me.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="claims were so ridiculous as to">
+              <div class="q-text">
+                <span class="q-num">4.</span> He made some claims that were ridiculous and we almost laughed at them. <span class="cue-badge">AS</span><br />
+                His <input type="text" class="gap-input wide" aria-label="4g" /> be almost laughable.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="was easily as exhausting as">
+              <div class="q-text">
+                <span class="q-num">5.</span> We’d been warned that climbing to the top of the tower would be exhausting and it was very true. <span class="cue-badge">EASILY</span><br />
+                Climbing to the top of the tower <input type="text" class="gap-input wide" aria-label="5g" /> we’d been warned.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="that it was a bit like|as to be a bit like">
+              <div class="q-text">
+                <span class="q-num">6.</span> You could compare the dry steak we ate last night to cardboard. <span class="cue-badge">BIT</span><br />
+                That steak last night was so dry <input type="text" class="gap-input wide" aria-label="6g" /> eating cardboard.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+          </ol>
+          <div class="action-bar act-bar">
+            <div class="btn-row">
+              <button type="button" class="action-btn btn-check" onclick="checkActivity('act-1g')">Check Answers</button>
+              <button type="button" class="action-btn btn-reset" onclick="resetActivity('act-1g')">Reset</button>
+            </div>
+            <div class="score-text" id="score-act-1g"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 2: SO & SUCH -->
+    <div class="task-panel" data-panel="sec-so-such" id="sec-so-such" role="tabpanel">
+      <div class="panel-banner">
+        <div>
+          <h2>02. So &amp; Such</h2>
+          <p>Result Clauses, Exclamations, Inversion &amp; Examples</p>
+        </div>
+      </div>
+
+      <!-- Interactive Presentation Deck: So & Such -->
+      <section class="grammar-deck" data-deck="sosuch" aria-label="So and Such Grammar Presentation">
+        <div class="slide-tabs">
+          <button type="button" class="slide-tab active" onclick="goSlide('sosuch', 0)">1. Result Clauses &amp; Quantities</button>
+          <button type="button" class="slide-tab" onclick="goSlide('sosuch', 1)">2. Noun Phrases &amp; Exclamations</button>
+          <button type="button" class="slide-tab" onclick="goSlide('sosuch', 2)">3. Inversion &amp; such as</button>
+        </div>
+
+        <div class="slide-card active" data-slide="0">
+          <div class="slide-header">
+            <h3>So and Such + (that) Clause: Consequence &amp; Effect</h3>
+            <span class="formula-tag">so + adj/adv · so much/many · such a lot of</span>
+          </div>
+          <p style="margin: 0 0 0.85rem; font-size: 0.94rem; color: var(--ink);">We often use <em>so</em> and <em>such</em> followed by a <em>that</em> clause to talk about a consequence or an effect. We often omit <em>that</em> in informal situations.</p>
+          <div class="rule-grid">
+            <div class="rule-box">
+              <strong class="rule-label">so + adjective or adverb</strong>
+              <span class="ex-quote">“It was so cold (that) we decided not to play tennis.” / “Agatha plays so well now (that) it’s very difficult to beat her.”</span>
+            </div>
+            <div class="rule-box accent-cyan">
+              <strong class="rule-label">so much / so many / such a lot of</strong>
+              <ul class="rule-list">
+                <li><strong>so much</strong> + uncountable noun</li>
+              </ul>
+              <span class="ex-quote">“There was so much noise (that) the players couldn’t concentrate.”</span>
+              <ul class="rule-list">
+                <li><strong>so many</strong> + plural noun</li>
+              </ul>
+              <span class="ex-quote">“There were so many people outside the stadium (that) we couldn’t find each other.”</span>
+              <ul class="rule-list">
+                <li><strong>such a lot of</strong> instead of <em>so much / many</em></li>
+              </ul>
+              <span class="ex-quote">“I had such a lot of work / such a lot of things to do (that) I had to stay at the office late.”</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-card" data-slide="1">
+          <div class="slide-header">
+            <h3>Such + Noun Phrases &amp; Exclamations</h3>
+            <span class="formula-tag">such a/an + adj + sing. noun · such + adj + uncount./pl. noun</span>
+          </div>
+          <div class="rule-grid">
+            <div class="rule-box">
+              <strong class="rule-label">such + noun phrase</strong>
+              <ul class="rule-list">
+                <li><strong>such a / an</strong> + adjective + singular countable noun</li>
+              </ul>
+              <span class="ex-quote">“It was such an exciting match (that) I didn’t want it to end.”</span>
+              <ul class="rule-list">
+                <li><strong>such</strong> + adjective + uncountable or plural noun</li>
+              </ul>
+              <span class="ex-quote">“It was such awful weather (that) the match had to be cancelled.” / “They were both such great players (that) everyone wanted to see the final.”</span>
+            </div>
+            <div class="rule-box accent-violet">
+              <strong class="rule-label">Exclamations without a that clause</strong>
+              We often use <strong>so + adjective</strong> and <strong>such + noun or noun phrase</strong> without the <em>that</em> clause as exclamations.
+              <span class="ex-quote">“It was such a lovely day!” / “She’s so mean!” / “They’re such nice people!”</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-card" data-slide="2">
+          <div class="slide-header">
+            <h3>Initial Position &amp; Inversion, plus such as</h3>
+            <span class="formula-tag">So + adj/adv + aux/verb + subject · such as = ‘for example’</span>
+          </div>
+          <div class="rule-grid">
+            <div class="rule-box accent-indigo">
+              <strong class="rule-label">Formal Inversion for Emphasis</strong>
+              We can use <strong>so + adjective / adverb</strong> at the beginning of a clause for emphasis. When we do this the subject and verb are inverted.
+              <span class="ex-quote">“So successful was the first night that people flocked to see the play.” (Much more formal than saying <em>The first night was so successful that...</em>)</span>
+            </div>
+            <div class="rule-box accent-cyan">
+              <strong class="rule-label">such as = ‘for example’</strong>
+              Used to introduce examples.
+              <span class="ex-quote">“He loves winter sports, such as skiing and skating.”</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="deck-footer">
+          <span class="deck-counter" id="counter-sosuch">Slide 1 of 3</span>
+          <div class="deck-nav-btns">
+            <button type="button" class="deck-nav-btn" onclick="stepSlide('sosuch', -1)">← Prev</button>
+            <button type="button" class="deck-nav-btn" onclick="stepSlide('sosuch', 1)">Next →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRACTICE 2 (So & Such: a, b, c) -->
+      <div class="practice-block" id="practice-2">
+        <h3 class="practice-title">So &amp; Such: Practice</h3>
+
+        <!-- Activity 2a -->
+        <div class="activity-box" id="act-2a" data-parent="practice-2">
+          <h4 class="subtask-heading">a. Complete the sentences with <em>so</em>, <em>so much / many</em>, or <em>such (a/an)</em>.</h4>
+          <div class="example-banner"><strong>Example:</strong> Nico is <u>such an</u> inspiring personal trainer that there is a waiting list to be with him.</div>
+          <ol class="q-list">
+            <li class="q-item" data-type="multi-text" data-answer="so|so much">
+              <div class="q-text">
+                <span class="q-num">1.</span> She eats
+                <input type="text" class="gap-input short-gap" aria-label="1a" />
+                healthily and does
+                <input type="text" class="gap-input short-gap" aria-label="1b" />
+                exercise that she never puts on any weight.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="so">
+              <div class="q-text">
+                <span class="q-num">2.</span> The stadium is
+                <input type="text" class="gap-input short-gap" aria-label="2a" />
+                near our house you can hear the roar of the crowd.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="so many">
+              <div class="q-text">
+                <span class="q-num">3.</span> We made
+                <input type="text" class="gap-input short-gap" aria-label="3a" />
+                mistakes in the second half that we didn’t deserve to win.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="such">
+              <div class="q-text">
+                <span class="q-num">4.</span> They’re both
+                <input type="text" class="gap-input short-gap" aria-label="4a" />
+                fantastic players that the final should be a classic.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="so much">
+              <div class="q-text">
+                <span class="q-num">5.</span> There was
+                <input type="text" class="gap-input short-gap" aria-label="5a" />
+                snow on the pitch that the match was postponed.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="such a">
+              <div class="q-text">
+                <span class="q-num">6.</span> It was
+                <input type="text" class="gap-input short-gap" aria-label="6a" />
+                shock to find out that I wasn’t in the team for the next match!
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="so">
+              <div class="q-text">
+                <span class="q-num">7.</span> I’m
+                <input type="text" class="gap-input short-gap" aria-label="7a" />
+                exhausted! I don’t think I can do any more press-ups today.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="such an">
+              <div class="q-text">
+                <span class="q-num">8.</span> Squash is
+                <input type="text" class="gap-input short-gap" aria-label="8a" />
+                intensive sport that people don’t usually play for more than half an hour.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="so many">
+              <div class="q-text">
+                <span class="q-num">9.</span> There are
+                <input type="text" class="gap-input short-gap" aria-label="9a" />
+                sports channels on TV now that you could be watching sport 24 hours a day if you wanted to.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+          </ol>
+          <div class="action-bar act-bar">
+            <div class="btn-row">
+              <button type="button" class="action-btn btn-check" onclick="checkActivity('act-2a')">Check Answers</button>
+              <button type="button" class="action-btn btn-reset" onclick="resetActivity('act-2a')">Reset</button>
+            </div>
+            <div class="score-text" id="score-act-2a"></div>
+          </div>
+        </div>
+
+        <!-- Activity 2b -->
+        <div class="activity-box" id="act-2b" data-parent="practice-2">
+          <h4 class="subtask-heading">b. Rewrite the sentences using the bold word.</h4>
+          <div class="example-banner"><strong>Example:</strong> There was a lot of traffic and we were late for training. <span class="cue-badge">SO</span> → <em>There was so much traffic that we were late for training.</em></div>
+          <ol class="q-list">
+            <li class="q-item" data-type="text" data-answer="It was such a windy day|It was such a windy day that we couldn't play tennis" data-display="It was such a windy day">
+              <div class="q-text">
+                <span class="q-num">1.</span> It was so windy that we couldn’t play tennis. <span class="cue-badge">SUCH</span><br />
+                <input type="text" class="gap-input wide" aria-label="1b-rew" /> that we couldn’t play tennis.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="I have such a lot of things to do|I have such a lot of things to do that I don't have time to do exercise" data-display="I have such a lot of things to do">
+              <div class="q-text">
+                <span class="q-num">2.</span> I have so many things to do that I don’t have time to do exercise. <span class="cue-badge">SUCH</span><br />
+                <input type="text" class="gap-input wide" aria-label="2b-rew" /> that I don’t have time to do exercise.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="The water was so dirty|The water was so dirty that we couldn't drink it" data-display="The water was so dirty">
+              <div class="q-text">
+                <span class="q-num">3.</span> It was such dirty water that we couldn’t drink it. <span class="cue-badge">SO</span><br />
+                <input type="text" class="gap-input wide" aria-label="3b-rew" /> that we couldn’t drink it.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="I have such fantastic colleagues (that)|I have such fantastic colleagues that|I have such fantastic colleagues" data-display="I have such fantastic colleagues (that)">
+              <div class="q-text">
+                <span class="q-num">4.</span> My colleagues are fantastic, so I really enjoy going to work. <span class="cue-badge">SUCH</span><br />
+                <input type="text" class="gap-input wide" aria-label="4b-rew" /> I really enjoy going to work.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="The match was so gripping|The match was so gripping that the crowd were on the edge of their seats" data-display="The match was so gripping">
+              <div class="q-text">
+                <span class="q-num">5.</span> It was such a gripping match that the crowd were on the edge of their seats. <span class="cue-badge">SO</span><br />
+                <input type="text" class="gap-input wide" aria-label="5b-rew" /> that the crowd were on the edge of their seats.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="There was so much noise|There was so much noise that we couldn't have a proper conversation" data-display="There was so much noise">
+              <div class="q-text">
+                <span class="q-num">6.</span> There was such a lot of noise that we couldn’t have a proper conversation. <span class="cue-badge">MUCH</span><br />
+                <input type="text" class="gap-input wide" aria-label="6b-rew" /> that we couldn’t have a proper conversation.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="such as sailing and windsurfing">
+              <div class="q-text">
+                <span class="q-num">7.</span> He does a lot of water sports, for example sailing and windsurfing. <span class="cue-badge">SUCH</span><br />
+                He does a lot of water sports, <input type="text" class="gap-input wide" aria-label="7b-rew" />.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="He drives so dangerously|He drives so dangerously that no one ever wants to go in the car with him" data-display="He drives so dangerously">
+              <div class="q-text">
+                <span class="q-num">8.</span> He’s such a dangerous driver that no one ever wants to go in the car with him. <span class="cue-badge">SO</span><br />
+                <input type="text" class="gap-input wide" aria-label="8b-rew" /> that no one ever wants to go in the car with him.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+          </ol>
+          <div class="action-bar act-bar">
+            <div class="btn-row">
+              <button type="button" class="action-btn btn-check" onclick="checkActivity('act-2b')">Check Answers</button>
+              <button type="button" class="action-btn btn-reset" onclick="resetActivity('act-2b')">Reset</button>
+            </div>
+            <div class="score-text" id="score-act-2b"></div>
+          </div>
+        </div>
+
+        <!-- Activity 2c -->
+        <div class="activity-box" id="act-2c" data-parent="practice-2">
+          <h4 class="subtask-heading">c. Add one word in the right place to make the sentences correct.</h4>
+          <ol class="q-list">
+            <li class="q-item" data-type="text" data-answer="many">
+              <div class="q-text">
+                <span class="q-num">1.</span> They had so
+                <input type="text" class="gap-input short-gap" aria-label="1c-word" />
+                pets that they couldn’t count them all.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="so">
+              <div class="q-text">
+                <span class="q-num">2.</span> She was
+                <input type="text" class="gap-input short-gap" aria-label="2c-word" />
+                tired that she fell asleep at her desk after lunch.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="much">
+              <div class="q-text">
+                <span class="q-num">3.</span> There was so
+                <input type="text" class="gap-input short-gap" aria-label="3c-word" />
+                snow outside that we couldn’t go to school.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="many">
+              <div class="q-text">
+                <span class="q-num">4.</span> I’ve never seen so
+                <input type="text" class="gap-input short-gap" aria-label="4c-word" />
+                vases. You must have at least a hundred of them!
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="a">
+              <div class="q-text">
+                <span class="q-num">5.</span> She gave her ex-boyfriend such
+                <input type="text" class="gap-input short-gap" aria-label="5c-word" />
+                nasty look that he didn’t even dare say hello.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="such">
+              <div class="q-text">
+                <span class="q-num">6.</span> Valuable items
+                <input type="text" class="gap-input short-gap" aria-label="6c-word" />
+                as watches and cameras should be left at reception.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="an">
+              <div class="q-text">
+                <span class="q-num">7.</span> It was such
+                <input type="text" class="gap-input short-gap" aria-label="7c-word" />
+                amazing performance that the crowd were screaming for more.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="so">
+              <div class="q-text">
+                <span class="q-num">8.</span> She speaks
+                <input type="text" class="gap-input short-gap" aria-label="8c-word" />
+                quickly that I never understand a word she’s saying.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="a">
+              <div class="q-text">
+                <span class="q-num">9.</span> There’s such
+                <input type="text" class="gap-input short-gap" aria-label="9c-word" />
+                lot of rubbish on TV these days that I never bother to watch it.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="such">
+              <div class="q-text">
+                <span class="q-num">10.</span> He approaches his job with
+                <input type="text" class="gap-input short-gap" aria-label="10c-word" />
+                great determination that he always succeeds.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="such">
+              <div class="q-text">
+                <span class="q-num">11.</span> He said
+                <input type="text" class="gap-input short-gap" aria-label="11c-word" />
+                hurtful things to her that night that she never called him again.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="so">
+              <div class="q-text">
+                <span class="q-num">12.</span>
+                <input type="text" class="gap-input short-gap" aria-label="12c-word" />
+                thick was the fog all around us that we had absolutely no idea where we were.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+          </ol>
+          <div class="action-bar act-bar">
+            <div class="btn-row">
+              <button type="button" class="action-btn btn-check" onclick="checkActivity('act-2c')">Check Answers</button>
+              <button type="button" class="action-btn btn-reset" onclick="resetActivity('act-2c')">Reset</button>
+            </div>
+            <div class="score-text" id="score-act-2c"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESULTS PANEL -->
+    <div class="task-panel results-panel" data-panel="results" id="results" role="tabpanel">
+      <div class="panel-banner">
+        <div>
+          <h2>📊 Results Panel</h2>
+          <p>Track your progress across the grammar sections.</p>
+        </div>
+      </div>
+      <p class="results-intro">Your provisional average is calculated across completed sections only. A final average of 6.5 or higher is required to pass.</p>
+
+      <div class="results-cards" aria-live="polite">
+        <div class="result-card">
+          <span class="result-label">Average score</span>
+          <strong class="result-value" id="average-score">— / 10</strong>
+        </div>
+        <div class="result-card">
+          <span class="result-label">Completed</span>
+          <strong class="result-value" id="completed-count">0 / 2</strong>
+        </div>
+        <div class="result-card">
+          <span class="result-label">Pending</span>
+          <strong class="result-value" id="pending-count">2 / 2</strong>
+        </div>
+        <div class="result-card">
+          <span class="result-label">Status</span>
+          <strong class="result-value"><span class="status-pill" id="overall-status">PROVISIONAL</span></strong>
+        </div>
+      </div>
+
+      <div class="results-table-wrap">
+        <table class="results-table">
+          <thead>
+            <tr><th>Section</th><th>Status</th><th>Score (/ 10)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>01. Modifiers in Comparisons (Practice 1)</td><td class="task-status" id="status-practice-1">Pending</td><td id="result-practice-1">—</td></tr>
+            <tr><td>02. So &amp; Such (Practice 2)</td><td class="task-status" id="status-practice-2">Pending</td><td id="result-practice-2">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="results-note">Your results are updated whenever you select <strong>Check Answers</strong> in an activity. Resetting an activity updates its section result in this panel.</p>
+
+      <div class="submission-receipt" id="submission-receipt">
+        <div class="receipt-heading"><div><h3>Student Submission Receipt</h3><p>Grammar practice results summary</p></div><div class="receipt-mark">✓</div></div>
+        <div class="receipt-student-grid"><label>Student Full Name<input type="text" id="receipt-student-name" placeholder="Enter your full name"></label><label>Group / Class<input type="text" id="receipt-student-group" placeholder="Enter your group or class"></label></div>
+        <div class="receipt-score-grid"><div><span>Practice 1</span><strong id="receipt-score-practice-1">Pending</strong></div><div><span>Practice 2</span><strong id="receipt-score-practice-2">Pending</strong></div><div><span>Average</span><strong id="receipt-average">— / 10</strong></div><div><span>Status</span><strong id="receipt-status">PROVISIONAL</strong></div></div>
+        <div class="receipt-footer"><span>Exported: <strong id="receipt-date">—</strong></span><span>Keep this receipt for your records.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'blanca_c1_grammar_comparisons_v1';
+    const PRACTICE_IDS = ['practice-1', 'practice-2'];
+    const ACTIVITY_IDS = ['act-1a', 'act-1b', 'act-1c', 'act-1d', 'act-1e', 'act-1f', 'act-1g', 'act-2a', 'act-2b', 'act-2c'];
+    const slideState = { modifiers: 0, sosuch: 0 };
+    let taskScores = {};
+    let actScores = {};
+
+    /* Presentation Deck Controls */
+    function goSlide(deckName, idx) {
+      const deck = document.querySelector(`.grammar-deck[data-deck="${deckName}"]`);
+      if (!deck) return;
+      const cards = deck.querySelectorAll('.slide-card');
+      const tabs = deck.querySelectorAll('.slide-tab');
+      const total = cards.length;
+      const target = ((idx % total) + total) % total;
+      slideState[deckName] = target;
+
+      cards.forEach((c, i) => c.classList.toggle('active', i === target));
+      tabs.forEach((t, i) => t.classList.toggle('active', i === target));
+      const counter = document.getElementById('counter-' + deckName);
+      if (counter) counter.textContent = `Slide ${target + 1} of ${total}`;
+    }
+
+    function stepSlide(deckName, delta) {
+      goSlide(deckName, (slideState[deckName] || 0) + delta);
+    }
+
+    /* Section Tabs */
+    function openTab(tabName) {
+      document.querySelectorAll('.tag-btn').forEach(btn => {
+        const isTarget = btn.dataset.tab === tabName;
+        btn.classList.toggle('active', isTarget);
+        btn.setAttribute('aria-selected', isTarget ? 'true' : 'false');
+      });
+
+      document.querySelectorAll('.task-panel').forEach(panel => {
+        panel.classList.toggle('active', panel.dataset.panel === tabName);
+      });
+    }
+
+    /* Normalization (ignores trailing periods, normalizes apostrophes/punctuation, and treats auxiliary & negative contractions/expanded forms equivalently) */
+    function expandAuxiliaries(str) {
+      return str
+        .replace(/\bwon't\b/g, 'will not')
+        .replace(/\bshan't\b/g, 'shall not')
+        .replace(/\bcan't\b/g, 'can not')
+        .replace(/\bcannot\b/g, 'can not')
+        .replace(/([a-z]+)n't\b/g, (match, verb) => {
+          if (verb === 'do') return 'do not';
+          if (verb === 'does') return 'does not';
+          if (verb === 'did') return 'did not';
+          if (verb === 'is') return 'is not';
+          if (verb === 'are') return 'are not';
+          if (verb === 'was') return 'was not';
+          if (verb === 'were') return 'were not';
+          if (verb === 'have') return 'have not';
+          if (verb === 'has') return 'has not';
+          if (verb === 'had') return 'had not';
+          if (verb === 'will') return 'will not';
+          if (verb === 'would') return 'would not';
+          if (verb === 'could') return 'could not';
+          if (verb === 'should') return 'should not';
+          if (verb === 'must') return 'must not';
+          if (verb === 'need') return 'need not';
+          if (verb === 'dare') return 'dare not';
+          if (verb === 'ought') return 'ought not';
+          return `${verb} not`;
+        })
+        .replace(/\b([a-z]+)'m\b/g, '$1 am')
+        .replace(/\b([a-z]+)'re\b/g, '$1 are')
+        .replace(/\b([a-z]+)'ve\b/g, '$1 have')
+        .replace(/\b([a-z]+)'ll\b/g, '$1 will')
+        .replace(/\b([a-z]+)'s\b/g, (match, subj) => {
+          if (['he', 'she', 'it', 'what', 'who', 'that', 'there', 'here', 'john', 'mary', 'nobody', 'somebody', 'everybody', 'someone', 'everyone', 'everything', 'something', 'nothing', 'this'].includes(subj)) {
+            return `${subj} is`;
+          }
+          return match;
+        })
+        .replace(/\b([a-z]+)'d(\s+)(not\s+)?([a-z]+)\b/g, (match, subj, sp, neg, nextWord) => {
+          const negPart = neg ? 'not ' : '';
+          const w = nextWord.toLowerCase();
+          const pastParticipleLike = /^(been|had|got|gotten|gone|done|seen|taken|given|known|shown|written|spoken|broken|chosen|driven|eaten|fallen|forgotten|forgiven|frozen|hidden|lain|ridden|risen|shaken|stolen|sworn|torn|woken|worn|found|heard|held|kept|left|lost|made|meant|met|paid|read|said|sent|sold|slept|spent|stood|taught|thought|told|understood|won|built|bought|brought|caught|felt|fought|sat|shot|sung|sunk|sprung|stung|struck|swept|swum|wept|wound|[a-z]+ed)$/.test(w);
+          const adverbBeforeParticiple = /^(always|never|already|just|ever|really|also|often|still|recently|finally|almost|hardly|scarcely|barely|probably|certainly|definitely|obviously|clearly|simply|merely)$/.test(w);
+          if (adverbBeforeParticiple || pastParticipleLike) {
+            return `${subj} had${sp}${negPart}${nextWord}`;
+          }
+          return `${subj} would${sp}${negPart}${nextWord}`;
+        })
+        .replace(/\b([a-z]+)'d\b/g, '$1 had')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function norm(str) {
+      const cleaned = (str || '')
+        .replace(/[’‘]/g, "'")
+        .replace(/[()]/g, '')
+        .trim()
+        .replace(/\.+$/g, '')
+        .trim()
+        .toLowerCase();
+      return expandAuxiliaries(cleaned);
+    }
+
+    function checkItem(item) {
+      const type = item.dataset.type;
+      const expectedRaw = item.dataset.answer;
+
+      if (type === 'select') {
+        const sel = item.querySelector('select');
+        const val = sel ? sel.value : '';
+        return {
+          answered: val !== '',
+          correct: norm(val) === norm(expectedRaw),
+          expectedDisplay: expectedRaw === 'both' ? '✓ (both possible)' : expectedRaw
+        };
+      }
+
+      if (type === 'multi-text') {
+        const inputs = Array.from(item.querySelectorAll('input[type="text"]'));
+        const expectedParts = expectedRaw.split('|');
+        const allAnswered = inputs.every(inp => norm(inp.value) !== '');
+        const allCorrect = inputs.every((inp, idx) => norm(inp.value) === norm(expectedParts[idx]));
+        return {
+          answered: allAnswered,
+          correct: allCorrect,
+          expectedDisplay: expectedParts.join(' / ')
+        };
+      }
+
+      const inp = item.querySelector('input[type="text"]');
+      const userVal = norm(inp ? inp.value : '');
+      const rawOptions = expectedRaw.split('|').map(s => s.trim()).filter(Boolean);
+      const validList = rawOptions.map(norm);
+      const isCorrect = userVal !== '' && validList.includes(userVal);
+      const alternatives = isCorrect
+        ? rawOptions.filter(opt => norm(opt) !== userVal)
+        : [];
+      const customDisplay = item.dataset.display || '';
+      return {
+        answered: userVal !== '',
+        correct: isCorrect,
+        expectedDisplay: customDisplay || rawOptions.join(' / '),
+        alsoPossible: customDisplay ? '' : (alternatives.length ? alternatives.join(' / ') : '')
+      };
+    }
+
+    function recalcParentFromActivities(panelId) {
+      const panel = document.getElementById(panelId);
+      if (!panel) return;
+      const acts = Array.from(panel.querySelectorAll('.activity-box'));
+      const totalItems = panel.querySelectorAll('.q-item').length;
+      const checkedActs = acts.filter(a => Object.prototype.hasOwnProperty.call(actScores, a.id));
+
+      if (!checkedActs.length) {
+        delete taskScores[panelId];
+        return;
+      }
+
+      let totalCorrect = 0;
+      checkedActs.forEach(a => {
+        totalCorrect += (actScores[a.id].correct / actScores[a.id].total) * a.querySelectorAll('.q-item').length;
+      });
+      taskScores[panelId] = totalItems ? (totalCorrect / totalItems) * 10 : 0;
+    }
+
+    function checkActivity(actId, skipSave, skipParentRecalc) {
+      const box = document.getElementById(actId);
+      if (!box) return;
+      const items = box.querySelectorAll('.q-item');
+      let correctCount = 0;
+
+      items.forEach(item => {
+        const res = checkItem(item);
+        const badge = item.querySelector('.badge-fb');
+        item.classList.remove('is-correct', 'is-wrong');
+
+        if (res.correct) {
+          item.classList.add('is-correct');
+          if (badge) {
+            badge.textContent = res.alsoPossible
+              ? `✓ Correct (Also possible: ${res.alsoPossible})`
+              : '✓ Correct';
+          }
+          correctCount++;
+        } else {
+          item.classList.add('is-wrong');
+          if (badge) badge.textContent = `✗ ${res.expectedDisplay}`;
+        }
+      });
+
+      const scoreEl = document.getElementById('score-' + actId);
+      if (scoreEl) scoreEl.textContent = `Score: ${correctCount} / ${items.length}`;
+      actScores[actId] = { correct: correctCount, total: items.length };
+
+      if (!skipParentRecalc) {
+        const parentId = box.dataset.parent;
+        if (parentId) recalcParentFromActivities(parentId);
+        updateResults();
+      }
+      if (!skipSave) saveProgress();
+    }
+
+    function resetActivity(actId, skipSave, skipParentRecalc) {
+      const box = document.getElementById(actId);
+      if (!box) return;
+      box.querySelectorAll('.q-item').forEach(item => {
+        item.classList.remove('is-correct', 'is-wrong');
+        const badge = item.querySelector('.badge-fb');
+        if (badge) badge.textContent = '';
+
+        item.querySelectorAll('select').forEach(s => s.selectedIndex = 0);
+        item.querySelectorAll('input[type="text"]').forEach(t => t.value = '');
+        item.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+      });
+
+      const scoreEl = document.getElementById('score-' + actId);
+      if (scoreEl) scoreEl.textContent = '';
+      delete actScores[actId];
+
+      if (!skipParentRecalc) {
+        const parentId = box.dataset.parent;
+        if (parentId) recalcParentFromActivities(parentId);
+        updateResults();
+      }
+      if (!skipSave) saveProgress();
+    }
+
+    function updateResults() {
+      const completed = PRACTICE_IDS.filter(id => Object.prototype.hasOwnProperty.call(taskScores, id));
+      const pending = PRACTICE_IDS.length - completed.length;
+      const average = completed.length
+        ? completed.reduce((acc, id) => acc + taskScores[id], 0) / completed.length
+        : null;
+
+      document.getElementById('average-score').textContent =
+        average === null ? '— / 10' : `${average.toFixed(1)} / 10`;
+
+      const headerAverage = document.getElementById('header-average');
+      const headerProgressFill = document.getElementById('header-progress-fill');
+      const headerProgressTrack = document.getElementById('header-progress-track');
+      const headerStatus = completed.length < PRACTICE_IDS.length
+        ? 'Provisional'
+        : (average >= 6.5 ? 'Passed' : 'Not Passed');
+      const displayedAverage = average === null ? 0 : average;
+
+      headerAverage.textContent = `${displayedAverage.toFixed(1)} / 10 (${headerStatus})`;
+      headerProgressFill.style.width = `${Math.max(0, Math.min(100, displayedAverage * 10))}%`;
+      headerProgressTrack.setAttribute('aria-valuenow', displayedAverage.toFixed(1));
+
+      document.getElementById('completed-count').textContent = `${completed.length} / ${PRACTICE_IDS.length}`;
+      document.getElementById('pending-count').textContent = `${pending} / ${PRACTICE_IDS.length}`;
+
+      const status = document.getElementById('overall-status');
+      status.className = 'status-pill';
+      if (completed.length < PRACTICE_IDS.length) {
+        status.textContent = 'PROVISIONAL';
+      } else if (average >= 6.5) {
+        status.textContent = 'PASSED';
+        status.classList.add('pass');
+      } else {
+        status.textContent = 'NOT PASSED';
+        status.classList.add('fail');
+      }
+
+      PRACTICE_IDS.forEach(id => {
+        const statusCell = document.getElementById('status-' + id);
+        const scoreCell = document.getElementById('result-' + id);
+        if (Object.prototype.hasOwnProperty.call(taskScores, id)) {
+          statusCell.textContent = 'Completed';
+          statusCell.classList.add('done');
+          scoreCell.textContent = `${taskScores[id].toFixed(1)} / 10`;
+        } else {
+          statusCell.textContent = 'Pending';
+          statusCell.classList.remove('done');
+          scoreCell.textContent = '—';
+        }
+      });
+
+      updateSubmissionReceipt(average, headerStatus);
+      syncScorm(average, completed.length === PRACTICE_IDS.length);
+    }
+
+    function updateSubmissionReceipt(average, statusText) {
+      PRACTICE_IDS.forEach(id => {
+        const el = document.getElementById('receipt-score-' + id);
+        if (el) el.textContent = Object.prototype.hasOwnProperty.call(taskScores, id) ? `${taskScores[id].toFixed(1)} / 10` : 'Pending';
+      });
+      const avg = document.getElementById('receipt-average');
+      const status = document.getElementById('receipt-status');
+      if (avg) avg.textContent = average === null ? '— / 10' : `${average.toFixed(1)} / 10`;
+      if (status) status.textContent = (statusText || 'Provisional').toUpperCase();
+    }
+
+    function exportFullPDF() {
+      const now = new Date();
+      const dateEl = document.getElementById('receipt-date');
+      if (dateEl) dateEl.textContent = now.toLocaleString(undefined, { year:'numeric', month:'short', day:'2-digit', hour:'2-digit', minute:'2-digit' });
+      document.querySelectorAll('#sec-modifiers input, #sec-modifiers select, #sec-modifiers textarea, #sec-so-such input, #sec-so-such select, #sec-so-such textarea').forEach(field => {
+        if (field.type === 'radio' || field.type === 'checkbox') {
+          if (!field.checked) return;
+          const span = document.createElement('span'); span.className='print-field-value'; span.textContent=field.value || 'Selected';
+          field.insertAdjacentElement('afterend', span); span.dataset.printGenerated='1'; return;
+        }
+        const span = document.createElement('span'); span.className='print-field-value';
+        span.textContent = field.tagName === 'SELECT' ? (field.selectedOptions[0]?.textContent || '—') : (field.value || '—');
+        field.insertAdjacentElement('afterend', span); field.classList.add('print-source'); field.dataset.printGenerated='1';
+      });
+      ['name','group'].forEach(key => {
+        const input=document.getElementById('receipt-student-'+key); if (!input) return;
+        let span=document.getElementById('receipt-print-'+key);
+        if (!span) { span=document.createElement('span'); span.id='receipt-print-'+key; span.className='receipt-print-value'; input.insertAdjacentElement('afterend',span); }
+        span.textContent=input.value || '—';
+      });
+      window.print();
+      setTimeout(() => { document.querySelectorAll('[data-print-generated="1"]').forEach(el => {
+        if (el.classList.contains('print-field-value')) el.remove(); else { el.classList.remove('print-source'); delete el.dataset.printGenerated; }
+      }); }, 1000);
+    }
+
+    /* Persistence (localStorage + SCORM 1.2 Hook Layer) */
+    function serializeState() {
+      const inputs = {};
+      PRACTICE_IDS.forEach(pid => {
+        const panel = document.getElementById(pid);
+        inputs[pid] = Array.from(panel.querySelectorAll('.q-item')).map(item => ({
+          selects: Array.from(item.querySelectorAll('select')).map(s => s.value),
+          texts: Array.from(item.querySelectorAll('input[type="text"]')).map(t => t.value)
+        }));
+      });
+      return { taskScores, actScores, inputs };
+    }
+
+    function saveProgress() {
+      const payload = JSON.stringify(serializeState());
+      try { localStorage.setItem(STORAGE_KEY, payload); } catch (e) {}
+      if (scormAPI) {
+        try {
+          scormAPI.LMSSetValue('cmi.suspend_data', payload);
+          scormAPI.LMSCommit('');
+        } catch (e) {}
+      }
+    }
+
+    function restoreProgress() {
+      let raw = null;
+      if (scormAPI) {
+        try { raw = scormAPI.LMSGetValue('cmi.suspend_data'); } catch (e) {}
+      }
+      if (!raw) {
+        try { raw = localStorage.getItem(STORAGE_KEY); } catch (e) {}
+      }
+      if (!raw) return;
+
+      try {
+        const data = JSON.parse(raw);
+        if (data.inputs) {
+          PRACTICE_IDS.forEach(pid => {
+            const panel = document.getElementById(pid);
+            const items = panel.querySelectorAll('.q-item');
+            (data.inputs[pid] || []).forEach((saved, idx) => {
+              const item = items[idx];
+              if (!item) return;
+              item.querySelectorAll('select').forEach((s, i) => { if (saved.selects && saved.selects[i] !== undefined) s.value = saved.selects[i]; });
+              item.querySelectorAll('input[type="text"]').forEach((t, i) => { if (saved.texts && saved.texts[i] !== undefined) t.value = saved.texts[i]; });
+            });
+          });
+        }
+        if (data.actScores) {
+          Object.keys(data.actScores).forEach(aid => {
+            if (ACTIVITY_IDS.includes(aid)) checkActivity(aid, true, true);
+          });
+        }
+        PRACTICE_IDS.forEach(pid => recalcParentFromActivities(pid));
+      } catch (e) {}
+    }
+
+    /* Modular SCORM 1.2 Integration */
+    let scormAPI = null;
+    const sessionStart = Date.now();
+
+    function findScormAPI(win) {
+      let attempts = 0;
+      while (win && !win.API && win.parent && win.parent !== win && attempts < 10) {
+        attempts++;
+        win = win.parent;
+      }
+      return win && win.API ? win.API : null;
+    }
+
+    function initScorm() {
+      scormAPI = findScormAPI(window);
+      if (!scormAPI) return;
+      try {
+        scormAPI.LMSInitialize('');
+        scormAPI.LMSSetValue('cmi.core.score.min', '0');
+        scormAPI.LMSSetValue('cmi.core.score.max', '10');
+        const status = scormAPI.LMSGetValue('cmi.core.lesson_status');
+        if (!status || status === 'not attempted') {
+          scormAPI.LMSSetValue('cmi.core.lesson_status', 'incomplete');
+        }
+        scormAPI.LMSCommit('');
+      } catch (e) {}
+    }
+
+    function syncScorm(average, allDone) {
+      if (!scormAPI) return;
+      try {
+        if (average !== null) {
+          scormAPI.LMSSetValue('cmi.core.score.raw', average.toFixed(1));
+        }
+        const lessonStatus = !allDone ? 'incomplete' : (average >= 6.5 ? 'passed' : 'failed');
+        scormAPI.LMSSetValue('cmi.core.lesson_status', lessonStatus);
+        scormAPI.LMSCommit('');
+      } catch (e) {}
+    }
+
+    window.addEventListener('beforeunload', () => {
+      saveProgress();
+      if (scormAPI) {
+        try {
+          const secs = Math.floor((Date.now() - sessionStart) / 1000);
+          const hh = String(Math.floor(secs / 3600)).padStart(2, '0');
+          const mm = String(Math.floor((secs % 3600) / 60)).padStart(2, '0');
+          const ss = String(secs % 60).padStart(2, '0');
+          scormAPI.LMSSetValue('cmi.core.session_time', `${hh}:${mm}:${ss}`);
+          scormAPI.LMSSetValue('cmi.core.exit', 'suspend');
+          scormAPI.LMSFinish('');
+        } catch (e) {}
+      }
+    });
+
+    document.addEventListener('change', saveProgress);
+
+    initScorm();
+    restoreProgress();
+    updateResults();
+  </script>
+</body>
+</html>

@@ -1,0 +1,2353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Passive Voice — Advanced Grammar</title>
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #eff6ff 0%, #f0f9ff 48%, #fdf4ff 100%);
+      --surface: #ffffff;
+      --ink: #1e293b;
+      --muted: #475569;
+
+      /* Blue-led Vivid Palette */
+      --blue-deep: #1e3a8a;
+      --blue-royal: #2563eb;
+      --cyan: #0ea5e9;
+      --indigo: #4f46e5;
+      --violet: #7c3aed;
+      --magenta: #ec4899;
+      --orange: #f97316;
+      --emerald: #10b981;
+
+      --correct-bg: #dcfce7;
+      --correct-border: #16a34a;
+      --correct-text: #14532d;
+
+      --wrong-bg: #fee2e2;
+      --wrong-border: #ef4444;
+      --wrong-text: #7f1d1d;
+
+      --radius: 18px;
+      --shadow: 0 12px 32px rgba(30, 58, 138, 0.11);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Segoe UI', Roboto, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-gradient);
+      color: var(--ink);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Blue-Led Vivid Header */
+    header {
+      position: relative;
+      z-index: 1;
+      background: linear-gradient(125deg, #0f172a 0%, #1d4ed8 42%, #0284c7 76%, #7c3aed 100%);
+      color: #ffffff;
+      padding: 2.4rem 1.5rem 2.2rem;
+      box-shadow: 0 8px 28px rgba(29, 78, 216, 0.28);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .header-text {
+      text-align: left;
+      flex: 1 1 360px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #38bdf8;
+      color: #0f172a;
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 0.5rem;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
+    }
+
+    header .author {
+      margin-top: 0.35rem;
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: #e0f2fe;
+    }
+
+    .header-progress {
+      flex: 0 1 350px;
+      min-width: 265px;
+      padding: 1rem 1.15rem;
+      border: 1.5px solid rgba(255,255,255,0.3);
+      border-radius: 16px;
+      background: rgba(15, 23, 42, 0.28);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.14);
+      text-align: left;
+    }
+
+    .header-progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.65rem;
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .header-progress-score {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.25);
+    }
+
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #38bdf8, #fde047);
+      transition: width 0.35s ease;
+    }
+
+    @media (max-width: 640px) {
+      .header-inner { justify-content: center; }
+      .header-text { text-align: center; flex-basis: 100%; }
+      .header-progress { flex: 1 1 100%; max-width: 420px; }
+    }
+
+    /* Main Container */
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 980px;
+      margin: 2rem auto 4rem;
+      padding: 0 1.25rem;
+    }
+
+    /* Navigation Tabs */
+    .task-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .tag-btn {
+      flex: 1 1 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.85rem 1rem;
+      border-radius: 14px;
+      border: 2.5px solid transparent;
+      background: #ffffff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(30, 58, 138, 0.08);
+      transition: all 0.2s ease;
+    }
+
+    .tag-btn .tag-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 28px;
+      padding: 0 6px;
+      border-radius: 8px;
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 900;
+    }
+
+    .tag-btn[data-tab="sec-overview"] .tag-num { background: #2563eb; }
+    .tag-btn[data-tab="sec-distancing"] .tag-num { background: #0ea5e9; }
+    .tag-btn[data-tab="sec-causative"] .tag-num { background: #7c3aed; }
+    .tag-btn[data-tab="results"] .tag-num { background: #ec4899; }
+
+    .tag-btn:hover {
+      transform: translateY(-2px);
+      border-color: #93c5fd;
+    }
+
+    .tag-btn.active[data-tab="sec-overview"] {
+      background: linear-gradient(135deg, #eff6ff, #dbeafe);
+      border-color: #2563eb;
+      color: #1e3a8a;
+    }
+
+    .tag-btn.active[data-tab="sec-distancing"] {
+      background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+      border-color: #0ea5e9;
+      color: #075985;
+    }
+
+    .tag-btn.active[data-tab="sec-causative"] {
+      background: linear-gradient(135deg, #f5f3ff, #ede9fe);
+      border-color: #7c3aed;
+      color: #4c1d95;
+    }
+
+    .tag-btn.active[data-tab="results"] {
+      background: linear-gradient(135deg, #fdf2f8, #fce7f3);
+      border-color: #ec4899;
+      color: #9d174d;
+    }
+
+    /* Panels */
+    .task-panel {
+      display: none;
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      border-top: 6px solid var(--blue-royal);
+      animation: fadeIn 0.22s ease;
+    }
+
+    .task-panel.active { display: block; }
+    .task-panel[data-panel="sec-overview"] { border-top-color: #2563eb; }
+    .task-panel[data-panel="sec-distancing"] { border-top-color: #0ea5e9; }
+    .task-panel[data-panel="sec-causative"] { border-top-color: #7c3aed; }
+    .task-panel[data-panel="results"] { border-top-color: #ec4899; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .panel-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      background: linear-gradient(135deg, #eff6ff, #f5f3ff);
+      border: 1.5px solid #bfdbfe;
+      border-radius: 14px;
+      padding: 1.1rem 1.3rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .panel-banner h2 {
+      margin: 0;
+      font-size: 1.45rem;
+      color: var(--blue-deep);
+    }
+
+    .panel-banner p {
+      margin: 0.2rem 0 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    /* Interactive Grammar Presentation Deck */
+    .grammar-deck {
+      background: linear-gradient(145deg, #0f172a 0%, #1e3a8a 58%, #0369a1 100%);
+      color: #f8fafc;
+      border-radius: 16px;
+      padding: 1.4rem 1.5rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.2);
+    }
+
+    .slide-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .slide-tab {
+      background: rgba(255, 255, 255, 0.12);
+      color: #e0f2fe;
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      border-radius: 10px;
+      padding: 0.45rem 0.85rem;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .slide-tab.active {
+      background: #ffffff;
+      color: #1e3a8a;
+      border-color: #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+    }
+
+    .slide-card {
+      display: none;
+      background: rgba(255, 255, 255, 0.97);
+      color: var(--ink);
+      border-radius: 14px;
+      padding: 1.35rem 1.45rem;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .slide-card.active { display: block; }
+
+    .slide-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .slide-header h3 {
+      margin: 0;
+      font-size: 1.15rem;
+      color: #1e3a8a;
+    }
+
+    .formula-tag {
+      background: #dbeafe;
+      color: #1e3a8a;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 0.24rem 0.72rem;
+      border-radius: 8px;
+      border: 1px solid #93c5fd;
+    }
+
+    .rule-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+      gap: 0.85rem;
+      margin-top: 0.65rem;
+    }
+
+    .rule-box {
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-left: 4px solid #2563eb;
+      border-radius: 11px;
+      padding: 0.85rem 1rem;
+      font-size: 0.93rem;
+    }
+
+    .rule-box.accent-cyan { border-left-color: #0ea5e9; }
+    .rule-box.accent-violet { border-left-color: #7c3aed; }
+    .rule-box.accent-indigo { border-left-color: #4f46e5; background: #f5f3ff; border-color: #ddd6fe; }
+
+    .rule-box strong.rule-label {
+      display: block;
+      color: #1e3a8a;
+      font-size: 0.96rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .ex-quote {
+      display: block;
+      margin-top: 0.45rem;
+      padding: 0.45rem 0.7rem;
+      background: #eff6ff;
+      border-radius: 8px;
+      color: #1e40af;
+      font-style: italic;
+      font-size: 0.9rem;
+    }
+
+    .warn-note {
+      display: inline-block;
+      margin-top: 0.35rem;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #b91c1c;
+    }
+
+    .deck-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 1rem;
+      font-size: 0.86rem;
+      color: #bae6fd;
+    }
+
+    .deck-nav-btns {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .deck-nav-btn {
+      background: rgba(255,255,255,0.16);
+      color: #ffffff;
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 8px;
+      padding: 0.35rem 0.8rem;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .deck-nav-btn:hover { background: rgba(255,255,255,0.28); }
+
+    /* Online Practice Reference Box */
+    .online-links-box {
+      background: linear-gradient(135deg, #f0f9ff, #eff6ff);
+      border: 1.5px solid #bae6fd;
+      border-radius: 14px;
+      padding: 1.15rem 1.35rem;
+      margin-top: 1.4rem;
+    }
+
+    .online-links-box h4 {
+      margin: 0 0 0.5rem;
+      color: #1e3a8a;
+      font-size: 1.02rem;
+    }
+
+    .online-links-list {
+      margin: 0.4rem 0 0;
+      padding-left: 1.25rem;
+      font-size: 0.93rem;
+    }
+
+    .online-links-list li {
+      margin-bottom: 0.35rem;
+    }
+
+    .online-links-list a {
+      color: #1d4ed8;
+      font-weight: 700;
+      word-break: break-all;
+    }
+
+    /* Practice Blocks */
+    .practice-block {
+      border: 1.5px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 1.4rem 1.5rem;
+      margin-bottom: 1.75rem;
+      background: #ffffff;
+    }
+
+    .practice-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 0 0 0.35rem;
+      font-size: 1.22rem;
+      color: var(--blue-deep);
+    }
+
+    .subtask-heading {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin: 1.35rem 0 0.35rem;
+      padding-left: 0.65rem;
+      border-left: 4px solid #0ea5e9;
+    }
+
+    .subtask-desc {
+      margin: 0.25rem 0 0.85rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .example-banner {
+      background: #f0f9ff;
+      border: 1px dashed #7dd3fc;
+      border-radius: 10px;
+      padding: 0.6rem 0.95rem;
+      font-size: 0.92rem;
+      color: #0369a1;
+      margin-bottom: 0.85rem;
+    }
+
+    /* Inline Cloze Paragraph Styling */
+    .cloze-box {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 1.15rem 1.35rem;
+      font-size: 0.98rem;
+      line-height: 2.05;
+      text-align: left;
+    }
+
+    .cloze-box h4 {
+      margin: 0 0 0.65rem;
+      font-size: 1.15rem;
+      color: #1e3a8a;
+      line-height: 1.4;
+    }
+
+    .cloze-box p {
+      display: block;
+      margin: 0 0 1rem;
+    }
+
+    .cloze-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .cloze-gap,
+    span.cloze-gap.q-item {
+      display: inline;
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      padding: 0;
+      margin: 0;
+      gap: 0;
+      white-space: nowrap;
+    }
+
+    span.cloze-gap.q-item.is-correct,
+    span.cloze-gap.q-item.is-wrong {
+      background: transparent;
+      border: none;
+    }
+
+    .cloze-num {
+      display: inline;
+      font-weight: 900;
+      color: var(--blue-royal);
+      font-size: 0.86rem;
+      margin-right: 0.2rem;
+    }
+
+    input.cloze-input {
+      display: inline-block;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--blue-deep);
+      background: #ffffff;
+      border: 1.8px solid #93c5fd;
+      border-radius: 6px;
+      padding: 0.08rem 0.42rem;
+      width: 148px;
+      vertical-align: baseline;
+    }
+
+    input.cloze-input.short {
+      width: 96px;
+    }
+
+    input.cloze-input:focus {
+      outline: none;
+      border-color: var(--blue-royal);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+    }
+
+    .cloze-gap.is-correct input.cloze-input {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: var(--correct-text);
+    }
+
+    .cloze-gap.is-wrong input.cloze-input {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      color: var(--wrong-text);
+    }
+
+    .cloze-fb {
+      display: none;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 0.06rem 0.42rem;
+      border-radius: 5px;
+      margin-left: 0.2rem;
+      vertical-align: baseline;
+    }
+
+    .cloze-gap.is-correct .cloze-fb {
+      display: inline;
+      background: #bbf7d0;
+      color: var(--correct-text);
+    }
+
+    .cloze-gap.is-wrong .cloze-fb {
+      display: inline;
+      background: #fecaca;
+      color: var(--wrong-text);
+    }
+
+    /* Question Lists */
+    .q-list {
+      list-style: none;
+      padding: 0;
+      margin: 0.6rem 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .q-item {
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 0.85rem 1.1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      transition: all 0.2s ease;
+    }
+
+    .q-text {
+      flex: 1 1 460px;
+      font-size: 0.99rem;
+    }
+
+    .q-num {
+      font-weight: 900;
+      color: var(--blue-royal);
+      margin-right: 0.35rem;
+    }
+
+    .lead-sentence {
+      display: block;
+      color: #334155;
+      margin-bottom: 0.3rem;
+    }
+
+    input.gap-input {
+      font-family: inherit;
+      font-size: 0.93rem;
+      font-weight: 700;
+      color: var(--blue-deep);
+      background: #ffffff;
+      border: 2px solid #93c5fd;
+      border-radius: 8px;
+      padding: 0.24rem 0.6rem;
+      width: 195px;
+      margin: 0.1rem 0.2rem;
+    }
+
+    input.gap-input.inline-short {
+      width: 128px;
+    }
+
+    input.gap-input.inline-med {
+      width: 225px;
+    }
+
+    input.gap-input.wide {
+      width: min(100%, 540px);
+      margin-top: 0.25rem;
+    }
+
+    input.gap-input:focus {
+      outline: none;
+      border-color: var(--blue-royal);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+    }
+
+    /* Feedback States */
+    .q-item.is-correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+    }
+
+    .q-item.is-wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+    }
+
+    .badge-fb {
+      display: none;
+      font-size: 0.83rem;
+      font-weight: 800;
+      padding: 0.24rem 0.68rem;
+      border-radius: 7px;
+    }
+
+    .q-item.is-correct .badge-fb {
+      display: inline-block;
+      background: #bbf7d0;
+      color: var(--correct-text);
+    }
+
+    .q-item.is-wrong .badge-fb {
+      display: inline-block;
+      background: #fecaca;
+      color: var(--wrong-text);
+    }
+
+    
+    .radio-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.45rem;
+    }
+
+    .radio-opt {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .radio-opt:hover {
+      border-color: var(--blue-royal);
+      background: #eff6ff;
+    }
+
+    .radio-opt input[type="radio"] {
+      accent-color: var(--blue-royal);
+      margin: 0;
+    }
+
+    /* Action Bar */
+    .activity-box {
+      margin-top: 1rem;
+      padding-bottom: 0.4rem;
+    }
+
+    .activity-box + .activity-box {
+      margin-top: 1.6rem;
+      padding-top: 1.15rem;
+      border-top: 1.5px solid #e2e8f0;
+    }
+
+    .activity-box > .subtask-heading:first-child {
+      margin-top: 0;
+    }
+
+    .action-bar.act-bar {
+      margin-top: 0.85rem;
+      padding-top: 0.75rem;
+      border-top: 1px dashed #cbd5e1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+
+    button.action-btn {
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 800;
+      padding: 0.66rem 1.25rem;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.2s ease;
+    }
+
+    button.action-btn:hover { transform: translateY(-1px); }
+
+    .btn-check {
+      background: linear-gradient(135deg, #1d4ed8, #0ea5e9);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.28);
+    }
+
+    .btn-reset {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1.5px solid #cbd5e1;
+    }
+
+    .score-text {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--blue-deep);
+    }
+
+    /* Results Panel */
+    .results-intro {
+      color: var(--muted);
+      margin: 0.25rem 0 1.4rem;
+      font-size: 1rem;
+    }
+
+    .results-cards {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .result-card {
+      background: linear-gradient(135deg, #eff6ff, #f8fafc);
+      border: 1.5px solid #bfdbfe;
+      border-radius: 14px;
+      padding: 1rem 1.1rem;
+    }
+
+    .result-card:nth-child(2) { background: linear-gradient(135deg, #f0f9ff, #ecfeff); border-color: #bae6fd; }
+    .result-card:nth-child(3) { background: linear-gradient(135deg, #fff7ed, #fffbeb); border-color: #fed7aa; }
+    .result-card:nth-child(4) { background: linear-gradient(135deg, #fdf2f8, #fff1f2); border-color: #fbcfe8; }
+
+    .result-label {
+      display: block;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.045em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    .result-value {
+      display: block;
+      color: var(--ink);
+      font-size: clamp(1.3rem, 3vw, 1.75rem);
+      font-weight: 900;
+    }
+
+    .status-pill {
+      display: inline-block;
+      border-radius: 999px;
+      padding: 0.35rem 0.8rem;
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 0.88rem;
+      font-weight: 900;
+    }
+
+    .status-pill.pass { background: var(--correct-bg); color: var(--correct-text); }
+    .status-pill.fail { background: var(--wrong-bg); color: var(--wrong-text); }
+
+    .results-table-wrap { overflow-x: auto; }
+
+    .results-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 440px;
+    }
+
+    .results-table th, .results-table td {
+      text-align: left;
+      padding: 0.85rem 0.75rem;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .results-table th {
+      color: var(--blue-deep);
+      font-weight: 900;
+    }
+
+    .task-status { font-weight: 700; color: var(--muted); }
+    .task-status.done { color: var(--correct-text); }
+
+    .results-note {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin: 1rem 0 0;
+    }
+
+    @media (max-width: 720px) {
+      .results-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .pdf-download-btn {
+      flex: 0 0 auto; display:inline-flex; align-items:center; gap:.5rem;
+      border:1.5px solid #93c5fd; border-radius:14px; padding:.8rem 1.2rem;
+      background:#dbeafe; color:#1e40af; font:inherit; font-size:.93rem;
+      font-weight:800; cursor:pointer; box-shadow:0 4px 14px rgba(30,64,175,.18);
+      transition:all .2s ease; white-space:nowrap;
+    }
+    .pdf-download-btn:hover { background:#bfdbfe; border-color:#60a5fa; transform:translateY(-1px); }
+    .pdf-download-btn svg { width:18px; height:18px; flex-shrink:0; }
+    .submission-receipt { margin-top:2rem; padding:1.5rem; border:2px solid #bfdbfe; border-radius:16px; background:linear-gradient(135deg,#eff6ff,#f8fafc); break-inside:avoid; }
+    .receipt-heading { display:flex; justify-content:space-between; align-items:center; gap:1rem; margin-bottom:1.2rem; }
+    .receipt-heading h3 { margin:0; color:#1e3a8a; font-size:1.25rem; }
+    .receipt-heading p { margin:.15rem 0 0; color:#64748b; }
+    .receipt-mark { display:grid; place-items:center; width:38px; height:38px; border-radius:50%; background:#dbeafe; color:#1d4ed8; font-weight:900; }
+    .receipt-student-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin-bottom:1rem; }
+    .receipt-student-grid label { display:flex; flex-direction:column; gap:.35rem; color:#334155; font-size:.88rem; font-weight:800; }
+    .receipt-student-grid input { width:100%; padding:.65rem .75rem; border:1.5px solid #93c5fd; border-radius:8px; font:inherit; background:#fff; }
+    .receipt-score-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.7rem; }
+    .receipt-score-grid div { padding:.8rem; border:1px solid #bfdbfe; border-radius:10px; background:#fff; }
+    .receipt-score-grid span { display:block; color:#64748b; font-size:.75rem; font-weight:850; text-transform:uppercase; }
+    .receipt-score-grid strong { display:block; margin-top:.3rem; color:#1e3a8a; font-size:1.05rem; }
+    .receipt-footer { display:flex; justify-content:space-between; flex-wrap:wrap; gap:.7rem; padding-top:.9rem; margin-top:1rem; border-top:1px solid #bfdbfe; color:#475569; font-size:.88rem; }
+    @media print {
+      @page { size:A4; margin:13mm 12mm; }
+      html, body { background:#fff !important; color:#111827 !important; overflow:visible !important; }
+      body { -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; }
+      .pdf-download-btn, .task-tags, .slide-tabs, .deck-footer, .action-bar, button, .word-bank { display:none !important; }
+      .container { max-width:none !important; margin:0 !important; padding:0 !important; }
+      .task-panel, .task-panel.active { display:block !important; visibility:visible !important; margin:0 !important; padding:1rem !important; box-shadow:none !important; border-radius:0 !important; animation:none !important; background:#fff !important; }
+      header { box-shadow:none !important; break-after:page !important; page-break-after:always !important; }
+      #sec-overview { break-before:auto !important; page-break-before:auto !important; }
+      #sec-distancing, #sec-causative, #results { break-before:page !important; page-break-before:always !important; }
+      .grammar-deck { background:#eaf2ff !important; color:#111827 !important; box-shadow:none !important; }
+      .slide-card, .slide-card.active { display:block !important; visibility:visible !important; margin:0 0 .8rem !important; break-inside:avoid-page !important; page-break-inside:avoid !important; animation:none !important; background:#fff !important; border:1px solid #cbd5e1 !important; }
+      .slide-header { break-after:avoid-page !important; page-break-after:avoid !important; }
+      .slide-card .slide-header h3 { color:#1e3a8a !important; }
+      .rule-grid, .rule-box, .practice-block, .activity-box, .q-item { break-inside:avoid-page !important; page-break-inside:avoid !important; }
+      /* Fine-tuned pagination for Sections 2 and 3: let long theory/practice
+         containers flow naturally instead of being pushed wholesale to a new page. */
+      #sec-distancing .grammar-deck,
+      #sec-distancing .slide-card,
+      #sec-distancing .rule-grid,
+      #sec-distancing .practice-block,
+      #sec-distancing .activity-box,
+      #sec-causative .practice-block,
+      #sec-causative .activity-box {
+        break-inside:auto !important;
+        page-break-inside:auto !important;
+      }
+      #sec-distancing .slide-card .slide-header,
+      #sec-distancing .rule-box,
+      #sec-distancing .q-item,
+      #sec-causative .q-item {
+        break-inside:avoid-page !important;
+        page-break-inside:avoid !important;
+      }
+      #sec-distancing .slide-header { break-after:avoid-page !important; page-break-after:avoid !important; }
+      /* Keep the Section 3 practice heading with its activity on the next page. */
+      #practice-3 { break-before:page !important; page-break-before:always !important; }
+      input.print-source, select.print-source, textarea.print-source { display:none !important; }
+      .print-field-value { display:inline !important; font-weight:800; color:#1e3a8a; }
+      .receipt-student-grid input { display:none !important; }
+      .receipt-print-value { display:block !important; min-height:1.7rem; padding:.35rem .5rem; border:1px solid #cbd5e1; border-radius:6px; background:#fff; color:#1e3a8a; }
+      .submission-receipt { margin-top:1rem !important; break-inside:avoid-page !important; }
+      .results-table-wrap { overflow:visible !important; } .results-table { min-width:0 !important; }
+      .tag-btn, .slide-tab { display:none !important; }
+      .panel-banner { break-after:avoid-page; page-break-after:avoid; }
+    }
+    @media screen { .print-field-value, .receipt-print-value { display:none; } }
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="header-text">
+        <div class="badge">Advanced Grammar</div>
+        <h1>Passive Voice</h1>
+        <div class="author">Blanca Climent Domínguez</div>
+      </div>
+      <button type="button" class="pdf-download-btn" onclick="exportFullPDF()" aria-label="Download complete grammar PDF" title="Download complete grammar worksheet and results as PDF">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+        <span>Download PDF</span>
+      </button>
+      <div class="header-progress" aria-label="Overall grammar progress">
+        <div class="header-progress-top">
+          <span>Grammar Average:</span>
+          <span class="header-progress-score" id="header-average">0.0 / 10 (Provisional)</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-label="Average score out of 10" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="header-progress-track">
+          <div class="progress-fill" id="header-progress-fill"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Navigation Tabs -->
+    <div class="task-tags" role="tablist" aria-label="Grammar sections">
+      <button type="button" class="tag-btn active" data-tab="sec-overview" role="tab" aria-selected="true" onclick="openTab('sec-overview')">
+        <span class="tag-num">01</span>
+        <span>Passive – Overview</span>
+      </button>
+      <button type="button" class="tag-btn" data-tab="sec-distancing" role="tab" aria-selected="false" onclick="openTab('sec-distancing')">
+        <span class="tag-num">02</span>
+        <span>Distancing</span>
+      </button>
+      <button type="button" class="tag-btn" data-tab="sec-causative" role="tab" aria-selected="false" onclick="openTab('sec-causative')">
+        <span class="tag-num">03</span>
+        <span>Have Something Done</span>
+      </button>
+      <button type="button" class="tag-btn" data-tab="results" role="tab" aria-selected="false" onclick="openTab('results')">
+        <span class="tag-num">📊</span>
+        <span>Results Panel</span>
+      </button>
+    </div>
+
+    <!-- SECTION 1: PASSIVE – OVERVIEW -->
+    <div class="task-panel active" data-panel="sec-overview" id="sec-overview" role="tabpanel">
+      <div class="panel-banner">
+        <div>
+          <h2>01. Passive – Overview</h2>
+          <p>Active and passive verb forms in context</p>
+        </div>
+      </div>
+
+      <div class="practice-block" id="practice-1">
+        <h3 class="practice-title">Practice 1 — Passive: Thank you, and goodbye</h3>
+
+        <div class="activity-box" id="act-1" data-parent="practice-1">
+          <p class="subtask-desc">Complete the text with the correct form of the verbs in brackets. Use the active or passive voice as appropriate.</p>
+          <div class="cloze-box">
+            <h4>Thank you, and goodbye</h4>
+            <p>
+              It’s not just employees who <span class="cloze-gap q-item" data-type="text" data-answer="are caught out"><span class="cloze-num">(1)</span><input type="text" class="cloze-input" /> <strong>(catch out)</strong><span class="cloze-fb"></span></span> on social media and find their jobs in peril. Company managers need to be wary of who sees their posts and how they <span class="cloze-gap q-item" data-type="text" data-answer="might be interpreted"><span class="cloze-num">(2)</span><input type="text" class="cloze-input" /> <strong>(might interpret)</strong><span class="cloze-fb"></span></span>. Managers <span class="cloze-gap q-item" data-type="text" data-answer="have been exposed"><span class="cloze-num">(3)</span><input type="text" class="cloze-input" /> <strong>(expose)</strong><span class="cloze-fb"></span></span> boasting about getting workers to do overtime without getting paid and competing with other managers for who <span class="cloze-gap q-item" data-type="text" data-answer="have spent"><span class="cloze-num">(4)</span><input type="text" class="cloze-input" /> <strong>(spend)</strong><span class="cloze-fb"></span></span> the fewest hours in the office. In one remarkable example, a department store manager <span class="cloze-gap q-item" data-type="text" data-answer="videoed"><span class="cloze-num">(5)</span><input type="text" class="cloze-input" /> <strong>(video)</strong><span class="cloze-fb"></span></span> himself posing as a shoplifter in the very store he worked in, and <span class="cloze-gap q-item" data-type="text" data-answer="made"><span class="cloze-num">(6)</span><input type="text" class="cloze-input" /> <strong>(make)</strong><span class="cloze-fb"></span></span> it into a ‘how-to’ video uploaded for public viewing. The security department of the store <span class="cloze-gap q-item" data-type="text" data-answer="was informed"><span class="cloze-num">(7)</span><input type="text" class="cloze-input" /> <strong>(inform)</strong><span class="cloze-fb"></span></span> and used the content of the video to <span class="cloze-gap q-item" data-type="text" data-answer="improve"><span class="cloze-num">(8)</span><input type="text" class="cloze-input" /> <strong>(improve)</strong><span class="cloze-fb"></span></span> their anti-theft measures. The store’s owner was appreciative – a thank-you note to the manager <span class="cloze-gap q-item" data-type="text" data-answer="was included"><span class="cloze-num">(9)</span><input type="text" class="cloze-input" /> <strong>(include)</strong><span class="cloze-fb"></span></span> along with the notice informing him that his employment <span class="cloze-gap q-item" data-type="text" data-answer="was terminated"><span class="cloze-num">(10)</span><input type="text" class="cloze-input" /> <strong>(terminate)</strong><span class="cloze-fb"></span></span>, effective immediately. There’s a great deal <span class="cloze-gap q-item" data-type="text" data-answer="to be gained"><span class="cloze-num">(11)</span><input type="text" class="cloze-input" /> <strong>(gain)</strong><span class="cloze-fb"></span></span> by thinking twice before pressing the ‘upload’ button. <span class="cloze-gap q-item" data-type="text" data-answer="Getting sacked"><span class="cloze-num">(12)</span><input type="text" class="cloze-input" /> <strong>(sack)</strong><span class="cloze-fb"></span></span> for something so obviously irresponsible is perhaps not too high a price to pay.
+            </p>
+          </div>
+          <div class="action-bar act-bar">
+            <div class="btn-row">
+              <button type="button" class="action-btn btn-check" onclick="checkActivity('act-1')">Check Answers</button>
+              <button type="button" class="action-btn btn-reset" onclick="resetActivity('act-1')">Reset</button>
+            </div>
+            <div class="score-text" id="score-act-1"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 2: DISTANCING -->
+    <div class="task-panel" data-panel="sec-distancing" id="sec-distancing" role="tabpanel">
+      <div class="panel-banner">
+        <div>
+          <h2>02. Distancing</h2>
+          <p>The passive with verbs of saying and reporting · seem / appear · other distancing expressions</p>
+        </div>
+      </div>
+
+      <!-- Interactive Presentation Deck: Distancing -->
+      <section class="grammar-deck" data-deck="distancing" aria-label="Distancing Grammar Presentation">
+        <div class="slide-tabs">
+          <button type="button" class="slide-tab active" onclick="goSlide('distancing', 0)">1. Passive Reporting Verbs</button>
+          <button type="button" class="slide-tab" onclick="goSlide('distancing', 1)">2. seem / appear</button>
+          <button type="button" class="slide-tab" onclick="goSlide('distancing', 2)">3. Other Expressions</button>
+        </div>
+
+        <div class="slide-card active" data-slide="0">
+          <div class="slide-header">
+            <h3>The Passive with Verbs of Saying and Reporting</h3>
+            <span class="formula-tag">It + passive + that · Subject + passive + to + inf</span>
+          </div>
+          <p style="margin: 0 0 0.7rem; font-size: 0.93rem; color: var(--muted);">Another way of distancing ourselves from the facts, especially in formal written English, is to use the passive form of verbs like <em>say</em>, <em>think</em>, etc. to introduce them. We can use:</p>
+          <div class="rule-grid">
+            <div class="rule-box">
+              <strong class="rule-label">1. It + passive verb + that + clause</strong>
+              Verbs commonly used in this pattern are: <em>agree, announce, believe, claim, expect, hope, say, suggest,</em> and <em>think</em>.
+              <span class="ex-quote">“<strong>It is said that</strong> using a washing machine saves people on average 47 minutes a day.”<br />“<strong>It has been announced by</strong> a spokesperson <strong>that</strong> the President has been taken to hospital.”</span>
+            </div>
+            <div class="rule-box accent-cyan">
+              <strong class="rule-label">2. subject + passive verb + to + infinitive</strong>
+              Verbs commonly used in this pattern are: <em>believe, consider, expect, report, say, think,</em> and <em>understand</em>.
+              <span class="ex-quote">“The company director <strong>is expected to resign</strong> in the next few days.”<br />“The missing couple <strong>are understood to have been living</strong> in Panama for the last five years.”</span>
+            </div>
+            <div class="rule-box accent-violet">
+              <strong class="rule-label">3. There + passive verb + to + infinitive</strong>
+              <em>There</em> can also be used + passive verb + <em>to</em> + infinitive. Compare:
+              <span class="ex-quote">“<strong>It is said that there are</strong> more than five million people living in poverty in this country.”<br />“<strong>There are said to be</strong> more than five million people living in poverty in this country.”<br />“There <strong>are thought to be</strong> over a thousand species in danger of extinction.”</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-card" data-slide="1">
+          <div class="slide-header">
+            <h3>Other Structures: seem / appear</h3>
+            <span class="formula-tag">It seems / appears · It would seem / appear</span>
+          </div>
+          <div class="rule-grid">
+            <div class="rule-box">
+              <strong class="rule-label">1. seem / appear</strong>
+              We often use <em>seem</em> and <em>appear</em> to give information without stating that we definitely know it is true, in this way distancing ourselves from the information.<br />
+              We can use <em>It seems / appears + that</em> + clause, or subject + <em>seem / appear</em> + infinitive.
+              <span class="ex-quote">“<strong>It seems / appears that</strong> when older people stay busy, they are in fact much healthier.”<br />“The new Head of Department <strong>seems / appears to be</strong> quite friendly.”<br />“Excuse me. <strong>There seems / appears to be</strong> a mistake with the bill.”</span>
+            </div>
+            <div class="rule-box accent-indigo">
+              <strong class="rule-label">2. It would seem / appear + that + clause</strong>
+              We use <em>It would seem / appear + that</em> + clause to distance ourselves even further from the information, making it sound even less sure. This is more formal than <em>It seems / appears...</em>
+              <span class="ex-quote">“<strong>It would seem / appear that</strong> Mr Young had been using the company’s assets to pay off his private debts.”</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-card" data-slide="2">
+          <div class="slide-header">
+            <h3>Other Distancing Expressions: apparently, according to, may / might, claim</h3>
+            <span class="formula-tag">Adverb · Preposition · Modal · Reporting Verb</span>
+          </div>
+          <div class="rule-grid">
+            <div class="rule-box">
+              <strong class="rule-label">1. apparently</strong>
+              We use <em>apparently</em> (usually either at the beginning or the end of a phrase) to mean that we have heard / read something, but that it may not be true. This is very common in informal conversation.
+              <span class="ex-quote">“<strong>Apparently</strong>, Jeff and Katie have separated.”</span>
+            </div>
+            <div class="rule-box accent-cyan">
+              <strong class="rule-label">2. according to</strong>
+              We use <em>according to</em> to specify where information has come from. We use it to attribute opinions to somebody else.
+              <span class="ex-quote">“<strong>According to</strong> new research, the idea that we have to drink two litres of water a day is a myth.”</span>
+              <span class="warn-note">NOT According to me...</span>
+            </div>
+            <div class="rule-box accent-violet">
+              <strong class="rule-label">3. may / might</strong>
+              Using <em>may / might</em> also suggests that something is a possibility, but not necessarily true.
+              <span class="ex-quote">“Dinosaurs <strong>may have died out</strong> due to extremely rapid climate change.”<br />“There are rumours that the band, who broke up ten years ago, <strong>might be planning</strong> to reform and record a new album.”</span>
+            </div>
+            <div class="rule-box accent-indigo">
+              <strong class="rule-label">4. claim</strong>
+              We can say that somebody <em>claims</em> something when there is some doubt about whether it is true.
+              <span class="ex-quote">“The health minister <strong>claims</strong> to have reduced waiting times.”</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="deck-footer">
+          <span class="deck-counter" id="counter-distancing">Slide 1 of 3</span>
+          <div class="deck-nav-btns">
+            <button type="button" class="deck-nav-btn" onclick="stepSlide('distancing', -1)">← Prev</button>
+            <button type="button" class="deck-nav-btn" onclick="stepSlide('distancing', 1)">Next →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRACTICE 2 (Distancing: a, b, c, d, e) -->
+      <div class="practice-block" id="practice-2">
+        <h3 class="practice-title">Practice 2 — Distancing: Practice</h3>
+
+        <!-- 2a -->
+        <div class="activity-box" id="act-2a" data-parent="practice-2">
+          <h4 class="subtask-heading">a. Complete the sentences with one word to distance the speaker from the information. Sometimes more than one answer is possible.</h4>
+          <div class="example-banner"><strong>Example:</strong> <u>Apparently</u>, people who multitask often have concentration problems.</div>
+
+          <ol class="q-list">
+            <li class="q-item" data-type="text" data-answer="seems|appears">
+              <div class="q-text">
+                <span class="q-num">1</span> It <input type="text" class="gap-input inline-short" /> that the less children sleep, the more likely they are to behave badly.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="would">
+              <div class="q-text">
+                <span class="q-num">2</span> It <input type="text" class="gap-input inline-short" /> appear that someone has been stealing personal items from the changing rooms.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="seems|appears">
+              <div class="q-text">
+                <span class="q-num">3</span> Matt <input type="text" class="gap-input inline-short" /> to have aged a lot over the last year.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="said|thought|believed">
+              <div class="q-text">
+                <span class="q-num">4</span> He may not look it, but he is <input type="text" class="gap-input inline-short" /> to be one of the wealthiest people in the country.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="According">
+              <div class="q-text">
+                <span class="q-num">5</span> <input type="text" class="gap-input inline-short" /> to some sources, the latest research is seriously flawed.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="said|thought|believed|understood">
+              <div class="q-text">
+                <span class="q-num">6</span> Despite the fact that there will be an autopsy, his death is <input type="text" class="gap-input inline-short" /> to have been from natural causes.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="There">
+              <div class="q-text">
+                <span class="q-num">7</span> <input type="text" class="gap-input inline-short" /> are thought to be several reasons why the experiment failed.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="to">
+              <div class="q-text">
+                <span class="q-num">8</span> The troubled celebrity is believed <input type="text" class="gap-input inline-short" /> have had financial difficulties.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="that">
+              <div class="q-text">
+                <span class="q-num">9</span> It is understood <input type="text" class="gap-input inline-short" /> the minister will be resigning in the near future.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+          </ol>
+          <div class="action-bar act-bar">
+            <div class="btn-row">
+              <button type="button" class="action-btn btn-check" onclick="checkActivity('act-2a')">Check Answers</button>
+              <button type="button" class="action-btn btn-reset" onclick="resetActivity('act-2a')">Reset</button>
+            </div>
+            <div class="score-text" id="score-act-2a"></div>
+          </div>
+        </div>
+
+        <!-- 2b -->
+        <div class="activity-box" id="act-2b" data-parent="practice-2">
+          <h4 class="subtask-heading">b. Complete the second sentence so that it means the same as the first.</h4>
+          <div class="example-banner"><strong>Example:</strong> People say that mindfulness helps people to deal with stressful work environments.<br />It is <u>said that mindfulness helps people to deal with stressful work environments.</u></div>
+
+          <ol class="q-list">
+            <li class="q-item" data-type="text" data-answer="seem that people who work night shifts|appear that people who work night shifts" data-display="seem / appear that people who work night shifts">
+              <div class="q-text">
+                <span class="q-num">1</span> <span class="lead-sentence">Apparently, people who work night shifts die younger.</span>
+                It would <input type="text" class="gap-input inline-med" /> die younger.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="have escaped">
+              <div class="q-text">
+                <span class="q-num">2</span> <span class="lead-sentence">It is possible that the prisoners escaped to France.</span>
+                The prisoners may <input type="text" class="gap-input inline-med" /> to France.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="expected to make a statement">
+              <div class="q-text">
+                <span class="q-num">3</span> <span class="lead-sentence">We expect that the Prime Minister will make a statement this afternoon.</span>
+                The Prime Minister is <input type="text" class="gap-input inline-med" /> this afternoon.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="has been announced by the company that the new drug|has been announced that the new drug" data-display="has been announced (by the company) that the new drug">
+              <div class="q-text">
+                <span class="q-num">4</span> <span class="lead-sentence">The company has announced that the new drug will go on sale shortly.</span>
+                It <input type="text" class="gap-input inline-med" /> will go on sale shortly.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="is believed to be responsible">
+              <div class="q-text">
+                <span class="q-num">5</span> <span class="lead-sentence">People believe that stress is responsible for many common skin complaints.</span>
+                Stress <input type="text" class="gap-input inline-med" /> for many common skin complaints.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="to the instructions, the battery lasts|to the instructions the battery lasts" data-display="to the instructions, the battery lasts">
+              <div class="q-text">
+                <span class="q-num">6</span> <span class="lead-sentence">The instructions say that the battery lasts for at least 12 hours.</span>
+                According <input type="text" class="gap-input inline-med" /> for at least 12 hours.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="appears to be intending to lower|seems to be intending to lower" data-display="appears / seems to be intending to lower">
+              <div class="q-text">
+                <span class="q-num">7</span> <span class="lead-sentence">It appears that the government is intending to lower the top rate of income tax.</span>
+                The government <input type="text" class="gap-input inline-med" /> the top rate of income tax.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="has been suggested that birth order has">
+              <div class="q-text">
+                <span class="q-num">8</span> <span class="lead-sentence">People have suggested that birth order has a strong influence on children’s personalities.</span>
+                It <input type="text" class="gap-input inline-med" /> a strong influence on children’s personalities.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="seem to be more cyclists on the roads|appear to be more cyclists on the roads|seem to be more cyclists on the road|appear to be more cyclists on the road" data-display="seem / appear to be more cyclists on the roads">
+              <div class="q-text">
+                <span class="q-num">9</span> <span class="lead-sentence">It seems that there are more cyclists on the road than there used to be.</span>
+                There <input type="text" class="gap-input inline-med" /> than there used to be.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+          </ol>
+          <div class="action-bar act-bar">
+            <div class="btn-row">
+              <button type="button" class="action-btn btn-check" onclick="checkActivity('act-2b')">Check Answers</button>
+              <button type="button" class="action-btn btn-reset" onclick="resetActivity('act-2b')">Reset</button>
+            </div>
+            <div class="score-text" id="score-act-2b"></div>
+          </div>
+        </div>
+
+        <!-- 2c -->
+        <div class="activity-box" id="act-2c" data-parent="practice-2">
+          <h4 class="subtask-heading">c. Change these sentences into the passive voice. (Use an infinitive construction)</h4>
+          <div class="example-banner"><strong>Example:</strong> People say that the monument is over 2000 years old.<br /><em>The monument is said to be over 2000 years old.</em></div>
+
+          <ol class="q-list">
+            <li class="q-item" data-type="text" data-answer="The president is expected to resign.">
+              <div class="q-text">
+                <span class="q-num">1.</span> <span class="lead-sentence">People expect that the president will resign.</span>
+                <input type="text" class="gap-input wide" placeholder="Write the passive sentence..." />
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="The fire is thought to have started at about 8 o'clock.">
+              <div class="q-text">
+                <span class="q-num">2.</span> <span class="lead-sentence">People think that the fire started at about 8 o’clock.</span>
+                <input type="text" class="gap-input wide" placeholder="Write the passive sentence..." />
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="Seven people were reported to have been injured in the fire.">
+              <div class="q-text">
+                <span class="q-num">3.</span> <span class="lead-sentence">Journalists reported that seven people had been injured in the fire.</span>
+                <input type="text" class="gap-input wide" placeholder="Write the passive sentence..." />
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="The new film is said to be very violent.">
+              <div class="q-text">
+                <span class="q-num">4.</span> <span class="lead-sentence">People say that the new film is very violent.</span>
+                <input type="text" class="gap-input wide" placeholder="Write the passive sentence..." />
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="Those cars are said to be rather unreliable.|Those cars are supposed to be rather unreliable." data-display="Those cars are said / supposed to be rather unreliable.">
+              <div class="q-text">
+                <span class="q-num">5.</span> <span class="lead-sentence">People say that those cars are rather unreliable.</span>
+                <input type="text" class="gap-input wide" placeholder="Write the passive sentence..." />
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="He is said to have moved to New York last year.|He is said to have moved to NY last year." data-display="He is said to have moved to NY / New York last year.">
+              <div class="q-text">
+                <span class="q-num">6.</span> <span class="lead-sentence">People say that he moved to New York last year.</span>
+                <input type="text" class="gap-input wide" placeholder="Write the passive sentence..." />
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="The new restaurant is said to be very expensive.">
+              <div class="q-text">
+                <span class="q-num">7.</span> <span class="lead-sentence">People say that the new restaurant is very expensive.</span>
+                <input type="text" class="gap-input wide" placeholder="Write the passive sentence..." />
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="The concert is thought to have been very good.|The concert is supposed to have been very good." data-display="The concert is thought / supposed to have been very good.">
+              <div class="q-text">
+                <span class="q-num">8.</span> <span class="lead-sentence">People think that the concert was very good.</span>
+                <input type="text" class="gap-input wide" placeholder="Write the passive sentence..." />
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="The electricity supply industry is expected to be running into surplus capacity next year.">
+              <div class="q-text">
+                <span class="q-num">9.</span> <span class="lead-sentence">They expect that the electricity supply industry will be running into surplus capacity next year.</span>
+                <input type="text" class="gap-input wide" placeholder="Write the passive sentence..." />
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="Several Japanese manufacturers are reported to be planning to set up plants overseas.">
+              <div class="q-text">
+                <span class="q-num">10.</span> <span class="lead-sentence">They report that several Japanese manufacturers are planning to set up plants overseas.</span>
+                <input type="text" class="gap-input wide" placeholder="Write the passive sentence..." />
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="The drug was claimed to have produced no undesirable side-effects.|The drug was claimed to have produced no undesirable side effects.">
+              <div class="q-text">
+                <span class="q-num">11.</span> <span class="lead-sentence">They claimed that the drug produced no undesirable side-effects.</span>
+                <input type="text" class="gap-input wide" placeholder="Write the passive sentence..." />
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="The Prime Minister was alleged to have misled the House.">
+              <div class="q-text">
+                <span class="q-num">12.</span> <span class="lead-sentence">They alleged that the Prime Minister misled the House.</span>
+                <input type="text" class="gap-input wide" placeholder="Write the passive sentence..." />
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="The explosion was believed to have been caused.|The explosion was believed to have been caused by a mine." data-display="The explosion was believed to have been caused (by a mine).">
+              <div class="q-text">
+                <span class="q-num">13.</span> <span class="lead-sentence">He believed that the explosion had been caused by a mine.</span>
+                <input type="text" class="gap-input wide" placeholder="Write the passive sentence..." />
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="The ship's radio equipment is presumed to have been put out of action.|The ship's radio equipment is presumed to have been put out of action during the fire." data-display="The ship's radio equipment is presumed to have been put out of action (during the fire).">
+              <div class="q-text">
+                <span class="q-num">14.</span> <span class="lead-sentence">He presumes that the ship’s radio equipment was put out of action during the fire.</span>
+                <input type="text" class="gap-input wide" placeholder="Write the passive sentence..." />
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="The driver is thought to have had both legs broken in the crash.">
+              <div class="q-text">
+                <span class="q-num">15.</span> <span class="lead-sentence">My mother thinks that the driver had both legs broken in the crash.</span>
+                <input type="text" class="gap-input wide" placeholder="Write the passive sentence..." />
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+          </ol>
+          <div class="action-bar act-bar">
+            <div class="btn-row">
+              <button type="button" class="action-btn btn-check" onclick="checkActivity('act-2c')">Check Answers</button>
+              <button type="button" class="action-btn btn-reset" onclick="resetActivity('act-2c')">Reset</button>
+            </div>
+            <div class="score-text" id="score-act-2c"></div>
+          </div>
+        </div>
+
+        <!-- 2d -->
+        <div class="activity-box" id="act-2d" data-parent="practice-2">
+          <h4 class="subtask-heading">d. Rewrite the sentences with <em>It</em> + clause.</h4>
+          <div class="example-banner"><strong>Example:</strong> The government appears to be planning to raise taxes.<br /><em>It appears that the government is planning to raise taxes.</em><br /><small>(Note: <em>would seem / appear</em> is also possible where the context is more formal. You can enter the full sentence or just the <em>It seems/appears (would seem/appear) that</em> verb phrase.)</small></div>
+
+          <ol class="q-list">
+            <li class="q-item" data-type="text" data-answer="It seems that men are more at risk from this disease than women.|It would seem that men are more at risk from this disease than women.|It seems that|It would seem that" data-display="It seems that men are more at risk from this disease than women. (Verb phrase: It seems / would seem that)">
+              <div class="q-text">
+                <span class="q-num">1</span> <span class="lead-sentence">Men seem to be more at risk from this disease than women.</span>
+                <input type="text" class="gap-input wide" placeholder="Rewrite with It + clause (or enter It seems / would seem that)..." />
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="It appears that she has changed her mind since I last spoke to her.|It would appear that she has changed her mind since I last spoke to her.|It appears that|It would appear that" data-display="It appears that she has changed her mind since I last spoke to her. (Verb phrase: It appears / would appear that)">
+              <div class="q-text">
+                <span class="q-num">2</span> <span class="lead-sentence">She appears to have changed her mind since I last spoke to her.</span>
+                <input type="text" class="gap-input wide" placeholder="Rewrite with It + clause (or enter It appears / would appear that)..." />
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="It seems that you are unable to deal with this problem effectively.|It would seem that you are unable to deal with this problem effectively.|It seems that|It would seem that" data-display="It seems that you are unable to deal with this problem effectively. (Verb phrase: It seems / would seem that)">
+              <div class="q-text">
+                <span class="q-num">3</span> <span class="lead-sentence">You seem to be unable to deal with this problem effectively.</span>
+                <input type="text" class="gap-input wide" placeholder="Rewrite with It + clause (or enter It seems / would seem that)..." />
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="It seems that the weather is about to improve.|It would seem that the weather is about to improve.|It seems that|It would seem that" data-display="It seems that the weather is about to improve. (Verb phrase: It seems / would seem that)">
+              <div class="q-text">
+                <span class="q-num">4</span> <span class="lead-sentence">The weather seems to be about to improve.</span>
+                <input type="text" class="gap-input wide" placeholder="Rewrite with It + clause (or enter It seems / would seem that)..." />
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="It appears that the robbers were wearing face masks.|It would appear that the robbers were wearing face masks.|It appears that|It would appear that" data-display="It appears that the robbers were wearing face masks. (Verb phrase: It appears / would appear that)">
+              <div class="q-text">
+                <span class="q-num">5</span> <span class="lead-sentence">The robbers appear to have been wearing face masks.</span>
+                <input type="text" class="gap-input wide" placeholder="Rewrite with It + clause (or enter It appears / would appear that)..." />
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+          </ol>
+          <div class="action-bar act-bar">
+            <div class="btn-row">
+              <button type="button" class="action-btn btn-check" onclick="checkActivity('act-2d')">Check Answers</button>
+              <button type="button" class="action-btn btn-reset" onclick="resetActivity('act-2d')">Reset</button>
+            </div>
+            <div class="score-text" id="score-act-2d"></div>
+          </div>
+        </div>
+
+        <!-- 2e -->
+        <div class="activity-box" id="act-2e" data-parent="practice-2">
+          <h4 class="subtask-heading">e. Rewrite the sentences beginning with the bold phrases.</h4>
+          <div class="example-banner"><strong>Example:</strong> It is thought that <strong>the finance minister</strong> is about to resign from his post.<br /><em>The finance minister is thought to be about to resign from his post.</em></div>
+
+          <ol class="q-list">
+            <li class="q-item" data-type="text" data-answer="A spokesperson is expected to make an announcement later today.">
+              <div class="q-text">
+                <span class="q-num">1</span> <span class="lead-sentence">It is expected that <strong>a spokesperson</strong> will make an announcement later today.</span>
+                <input type="text" class="gap-input wide" placeholder="Begin with the bold phrase..." />
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="More than half of the population is believed to suffer from headaches.">
+              <div class="q-text">
+                <span class="q-num">2</span> <span class="lead-sentence">It is believed that <strong>more than half of the population</strong> suffers from headaches.</span>
+                <input type="text" class="gap-input wide" placeholder="Begin with the bold phrase..." />
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="St Petersburg is said to be one of the most majestic cities in the world.">
+              <div class="q-text">
+                <span class="q-num">3</span> <span class="lead-sentence">It is said that <strong>St Petersburg</strong> is one of the most majestic cities in the world.</span>
+                <input type="text" class="gap-input wide" placeholder="Begin with the bold phrase..." />
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="At least 70 people are understood to have been injured as a result of the explosion.">
+              <div class="q-text">
+                <span class="q-num">4</span> <span class="lead-sentence">It is understood that <strong>at least 70 people</strong> have been injured as a result of the explosion.</span>
+                <input type="text" class="gap-input wide" placeholder="Begin with the bold phrase..." />
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="There are reported to be around 250 fake universities in the UK.">
+              <div class="q-text">
+                <span class="q-num">5</span> <span class="lead-sentence">It is reported that <strong>there are</strong> around 250 fake universities in the UK.</span>
+                <input type="text" class="gap-input wide" placeholder="Begin with the bold phrase..." />
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+          </ol>
+          <div class="action-bar act-bar">
+            <div class="btn-row">
+              <button type="button" class="action-btn btn-check" onclick="checkActivity('act-2e')">Check Answers</button>
+              <button type="button" class="action-btn btn-reset" onclick="resetActivity('act-2e')">Reset</button>
+            </div>
+            <div class="score-text" id="score-act-2e"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- SECTION 3: HAVE SOMETHING DONE -->
+    <div class="task-panel" data-panel="sec-causative" id="sec-causative" role="tabpanel">
+      <div class="panel-banner">
+        <div>
+          <h2>03. Have Something Done</h2>
+          <p>HAVE + OBJECT + PAST PARTICIPLE</p>
+        </div>
+      </div>
+
+      <!-- Interactive Presentation Deck: Have Something Done -->
+      <section class="grammar-deck" data-deck="causative" aria-label="Have Something Done Grammar Presentation">
+        <div class="slide-tabs">
+          <button type="button" class="slide-tab active" onclick="goSlide('causative', 0)">1. Do Something vs. Have / Get Done</button>
+          <button type="button" class="slide-tab" onclick="goSlide('causative', 1)">2. Two Different Meanings</button>
+          <button type="button" class="slide-tab" onclick="goSlide('causative', 2)">3. Negatives &amp; Questions</button>
+        </div>
+
+        <div class="slide-card active" data-slide="0">
+          <div class="slide-header">
+            <h3>Have Something Done: Structure &amp; Comparison</h3>
+            <span class="formula-tag">HAVE + OBJECT + PAST PARTICIPLE</span>
+          </div>
+          <div class="rule-grid">
+            <div class="rule-box">
+              <strong class="rule-label">DO SOMETHING (= YOU DO IT YOURSELF)</strong>
+              You perform the action yourself.
+              <span class="ex-quote">“I’m cutting my hair.” (= I’m doing it myself.)<br />“I painted my house.” (= I did it myself.)</span>
+            </div>
+            <div class="rule-box accent-cyan">
+              <strong class="rule-label">HAVE SOMETHING DONE (= SOMEONE DOES IT FOR YOU)</strong>
+              Someone else performs the action for you.
+              <span class="ex-quote">“I’m having my hair cut.” (= Someone else is doing it.)<br />“I had my house painted.” (= Someone did it for me.)</span>
+            </div>
+            <div class="rule-box accent-violet">
+              <strong class="rule-label">GET SOMETHING DONE (= HAVE SOMETHING DONE)</strong>
+              Informal alternative to <em>have something done</em>.
+              <span class="ex-quote">“I should get my eyes tested.”<br />“I’ve got my car repaired.”<br /><strong>(INFORMAL)</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-card" data-slide="1">
+          <div class="slide-header">
+            <h3>Two Different Meanings</h3>
+            <span class="formula-tag">Arranged Service vs. Unfortunate Experience</span>
+          </div>
+          <div class="rule-grid">
+            <div class="rule-box">
+              <strong class="rule-label">1. PAY / ASK SOMEONE TO DO SOMETHING FOR US</strong>
+              Used when we arrange for another person to perform a service for us.
+              <span class="ex-quote">“I’m having my computer repaired.”<br />“We’ve had our kitchen redecorated.”</span>
+            </div>
+            <div class="rule-box accent-indigo">
+              <strong class="rule-label">2. EXPERIENCE SOMETHING BAD</strong>
+              Used when something unfortunate or unwanted happens to us or our possessions.
+              <span class="ex-quote">“We had our car stolen.”<br />“They had their house destroyed by the fire.”</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-card" data-slide="2">
+          <div class="slide-header">
+            <h3>HAVE Is Not an Auxiliary Verb</h3>
+            <span class="formula-tag">USE DO / DID IF THERE IS NO AUXILIARY VERB</span>
+          </div>
+          <div class="rule-grid">
+            <div class="rule-box">
+              <strong class="rule-label">Negatives with HAVE SOMETHING DONE</strong>
+              Use <em>do / did</em> in negatives when there is no auxiliary verb.
+              <span class="warn-note">✗ We hadn’t our house painted.</span>
+              <span class="ex-quote">✓ We didn’t have our house painted.</span>
+            </div>
+            <div class="rule-box accent-cyan">
+              <strong class="rule-label">Questions with HAVE SOMETHING DONE</strong>
+              Use <em>do / did</em> in questions when there is no auxiliary verb.
+              <span class="warn-note">✗ Had you your house painted?</span>
+              <span class="ex-quote">✓ Did you have your house painted?</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="deck-footer">
+          <span class="deck-counter" id="counter-causative">Slide 1 of 3</span>
+          <div class="deck-nav-btns">
+            <button type="button" class="deck-nav-btn" onclick="stepSlide('causative', -1)">← Prev</button>
+            <button type="button" class="deck-nav-btn" onclick="stepSlide('causative', 1)">Next →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRACTICE 3 (Have Something Done) -->
+      <div class="practice-block" id="practice-3">
+        <h3 class="practice-title">Practice 3 — Have Something Done</h3>
+
+        <div class="activity-box" id="act-3" data-parent="practice-3">
+          <p class="subtask-desc">Choose the correct option to complete each sentence using the causative structure (<em>have / get something done</em>).</p>
+          <ol class="q-list">
+            <li class="q-item" data-type="radio" data-answer="A" data-display="A. Going to get my hair cut">
+              <div class="q-text">
+                <span class="q-num">1.</span> I’m ... at the new hairdresser’s tomorrow.
+                <div class="radio-options">
+                  <label class="radio-opt"><input type="radio" name="q3_1" value="A" /> A. Going to get my hair cut</label>
+                  <label class="radio-opt"><input type="radio" name="q3_1" value="B" /> B. Going to cut my hair</label>
+                  <label class="radio-opt"><input type="radio" name="q3_1" value="C" /> C. Cutting my hair</label>
+                </div>
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="radio" data-answer="B" data-display="B. Have her car repaired">
+              <div class="q-text">
+                <span class="q-num">2.</span> She needs to .... It doesn’t work properly.
+                <div class="radio-options">
+                  <label class="radio-opt"><input type="radio" name="q3_2" value="A" /> A. Have her car repair</label>
+                  <label class="radio-opt"><input type="radio" name="q3_2" value="B" /> B. Have her car repaired</label>
+                  <label class="radio-opt"><input type="radio" name="q3_2" value="C" /> C. Repair her car</label>
+                </div>
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="radio" data-answer="A" data-display="A. Get / fixed">
+              <div class="q-text">
+                <span class="q-num">3.</span> I must ... the central heating ... I will call the service.
+                <div class="radio-options">
+                  <label class="radio-opt"><input type="radio" name="q3_3" value="A" /> A. Get / fixed</label>
+                  <label class="radio-opt"><input type="radio" name="q3_3" value="B" /> B. Get / fix</label>
+                  <label class="radio-opt"><input type="radio" name="q3_3" value="C" /> C. Fix / got</label>
+                </div>
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="radio" data-answer="A" data-display="A. Have / replaced">
+              <div class="q-text">
+                <span class="q-num">4.</span> They ought to ... the broken windows ...
+                <div class="radio-options">
+                  <label class="radio-opt"><input type="radio" name="q3_4" value="A" /> A. Have / replaced</label>
+                  <label class="radio-opt"><input type="radio" name="q3_4" value="B" /> B. Have / replace</label>
+                  <label class="radio-opt"><input type="radio" name="q3_4" value="C" /> C. Replace</label>
+                </div>
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="radio" data-answer="B" data-display="B. Had his flat burgled">
+              <div class="q-text">
+                <span class="q-num">5.</span> He ... while he was away on holiday last summer.
+                <div class="radio-options">
+                  <label class="radio-opt"><input type="radio" name="q3_5" value="A" /> A. Burgled his flat</label>
+                  <label class="radio-opt"><input type="radio" name="q3_5" value="B" /> B. Had his flat burgled</label>
+                  <label class="radio-opt"><input type="radio" name="q3_5" value="C" /> C. Have his flat burgled</label>
+                </div>
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="radio" data-answer="B" data-display="B. Had / repaired">
+              <div class="q-text">
+                <span class="q-num">6.</span> I ... my phone ... yesterday.
+                <div class="radio-options">
+                  <label class="radio-opt"><input type="radio" name="q3_6" value="A" /> A. Have / repaired</label>
+                  <label class="radio-opt"><input type="radio" name="q3_6" value="B" /> B. Had / repaired</label>
+                  <label class="radio-opt"><input type="radio" name="q3_6" value="C" /> C. Repaired</label>
+                </div>
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="radio" data-answer="B" data-display="B. Get her purchase changed">
+              <div class="q-text">
+                <span class="q-num">7.</span> She didn’t have time to get to the shops and ...
+                <div class="radio-options">
+                  <label class="radio-opt"><input type="radio" name="q3_7" value="A" /> A. Have her purchase change</label>
+                  <label class="radio-opt"><input type="radio" name="q3_7" value="B" /> B. Get her purchase changed</label>
+                </div>
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="radio" data-answer="B" data-display="B. Had / serviced">
+              <div class="q-text">
+                <span class="q-num">8.</span> I have just ... my car ... by the mechanic.
+                <div class="radio-options">
+                  <label class="radio-opt"><input type="radio" name="q3_8" value="A" /> A. Have / serviced</label>
+                  <label class="radio-opt"><input type="radio" name="q3_8" value="B" /> B. Had / serviced</label>
+                </div>
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="radio" data-answer="B" data-display="B. Get / washed">
+              <div class="q-text">
+                <span class="q-num">9.</span> I usually ... my car ... at the weekend.
+                <div class="radio-options">
+                  <label class="radio-opt"><input type="radio" name="q3_9" value="A" /> A. Got / washed</label>
+                  <label class="radio-opt"><input type="radio" name="q3_9" value="B" /> B. Get / washed</label>
+                  <label class="radio-opt"><input type="radio" name="q3_9" value="C" /> C. Get / wash</label>
+                </div>
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="radio" data-answer="B" data-display="B. Had / taken">
+              <div class="q-text">
+                <span class="q-num">10.</span> He ... movie tickets ... to his home address yesterday.
+                <div class="radio-options">
+                  <label class="radio-opt"><input type="radio" name="q3_10" value="A" /> A. Has / taken</label>
+                  <label class="radio-opt"><input type="radio" name="q3_10" value="B" /> B. Had / taken</label>
+                  <label class="radio-opt"><input type="radio" name="q3_10" value="C" /> C. Have / taken</label>
+                </div>
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="radio" data-answer="A" data-display="A. Have the washing machine fixed">
+              <div class="q-text">
+                <span class="q-num">11.</span> You should ... ! You can’t have all your clothes dirty for so long!
+                <div class="radio-options">
+                  <label class="radio-opt"><input type="radio" name="q3_11" value="A" /> A. Have the washing machine fixed</label>
+                  <label class="radio-opt"><input type="radio" name="q3_11" value="B" /> B. Had the washing machine fixed</label>
+                  <label class="radio-opt"><input type="radio" name="q3_11" value="C" /> C. Have the washing machine fix</label>
+                </div>
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="radio" data-answer="B" data-display="B. Get / fixed">
+              <div class="q-text">
+                <span class="q-num">12.</span> I’m going to ... the lights ... by an electrician next Friday.
+                <div class="radio-options">
+                  <label class="radio-opt"><input type="radio" name="q3_12" value="A" /> A. Got / fixed</label>
+                  <label class="radio-opt"><input type="radio" name="q3_12" value="B" /> B. Get / fixed</label>
+                  <label class="radio-opt"><input type="radio" name="q3_12" value="C" /> C. Fix</label>
+                </div>
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="radio" data-answer="A" data-display="A. Have / done">
+              <div class="q-text">
+                <span class="q-num">13.</span> We ... the washing up ... by the maid every day.
+                <div class="radio-options">
+                  <label class="radio-opt"><input type="radio" name="q3_13" value="A" /> A. Have / done</label>
+                  <label class="radio-opt"><input type="radio" name="q3_13" value="B" /> B. Had / done</label>
+                </div>
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="radio" data-answer="A" data-display="A. Had / stolen">
+              <div class="q-text">
+                <span class="q-num">14.</span> I ... my driving license and passport ... while I was at the airport last Monday.
+                <div class="radio-options">
+                  <label class="radio-opt"><input type="radio" name="q3_14" value="A" /> A. Had / stolen</label>
+                  <label class="radio-opt"><input type="radio" name="q3_14" value="B" /> B. Have / stolen</label>
+                  <label class="radio-opt"><input type="radio" name="q3_14" value="C" /> C. Get / stolen</label>
+                </div>
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="radio" data-answer="A" data-display="A. Would have / redecorated">
+              <div class="q-text">
+                <span class="q-num">15.</span> I ... the house ... if I could afford it.
+                <div class="radio-options">
+                  <label class="radio-opt"><input type="radio" name="q3_15" value="A" /> A. Would have / redecorated</label>
+                  <label class="radio-opt"><input type="radio" name="q3_15" value="B" /> B. Would have had / redecorated</label>
+                </div>
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="radio" data-answer="B" data-display="B. Get / cleaned">
+              <div class="q-text">
+                <span class="q-num">16.</span> You should ... your suit ... for the wedding next weekend.
+                <div class="radio-options">
+                  <label class="radio-opt"><input type="radio" name="q3_16" value="A" /> A. Get / clean</label>
+                  <label class="radio-opt"><input type="radio" name="q3_16" value="B" /> B. Get / cleaned</label>
+                  <label class="radio-opt"><input type="radio" name="q3_16" value="C" /> C. Got / cleaned</label>
+                </div>
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="radio" data-answer="A" data-display="A. Have / dyed">
+              <div class="q-text">
+                <span class="q-num">17.</span> I am going to ... my hair ... tomorrow at the hairdresser’s.
+                <div class="radio-options">
+                  <label class="radio-opt"><input type="radio" name="q3_17" value="A" /> A. Have / dyed</label>
+                  <label class="radio-opt"><input type="radio" name="q3_17" value="B" /> B. Had / dyed</label>
+                  <label class="radio-opt"><input type="radio" name="q3_17" value="C" /> C. Get / dye</label>
+                </div>
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="radio" data-answer="A" data-display="A. Had / loaded">
+              <div class="q-text">
+                <span class="q-num">18.</span> He ... his bags ... onto the train by a porter a few minutes ago.
+                <div class="radio-options">
+                  <label class="radio-opt"><input type="radio" name="q3_18" value="A" /> A. Had / loaded</label>
+                  <label class="radio-opt"><input type="radio" name="q3_18" value="B" /> B. Get / load</label>
+                </div>
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="radio" data-answer="B" data-display="B. Had / serviced">
+              <div class="q-text">
+                <span class="q-num">19.</span> I ... my car ... three months ago.
+                <div class="radio-options">
+                  <label class="radio-opt"><input type="radio" name="q3_19" value="A" /> A. Have / service</label>
+                  <label class="radio-opt"><input type="radio" name="q3_19" value="B" /> B. Had / serviced</label>
+                  <label class="radio-opt"><input type="radio" name="q3_19" value="C" /> C. Will have / serviced</label>
+                </div>
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="radio" data-answer="B" data-display="B. Have / fixed">
+              <div class="q-text">
+                <span class="q-num">20.</span> I’m going to ... my bike ... tomorrow.
+                <div class="radio-options">
+                  <label class="radio-opt"><input type="radio" name="q3_20" value="A" /> A. Have / fix</label>
+                  <label class="radio-opt"><input type="radio" name="q3_20" value="B" /> B. Have / fixed</label>
+                </div>
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+          </ol>
+          <div class="action-bar act-bar">
+            <div class="btn-row">
+              <button type="button" class="action-btn btn-check" onclick="checkActivity('act-3')">Check Answers</button>
+              <button type="button" class="action-btn btn-reset" onclick="resetActivity('act-3')">Reset</button>
+            </div>
+            <div class="score-text" id="score-act-3"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RESULTS PANEL -->
+    <div class="task-panel results-panel" data-panel="results" id="results" role="tabpanel">
+      <div class="panel-banner">
+        <div>
+          <h2>📊 Results Panel</h2>
+          <p>Track your progress across the grammar sections.</p>
+        </div>
+      </div>
+      <p class="results-intro">Your provisional average is calculated across completed sections only. A final average of 6.5 or higher is required to pass.</p>
+
+      <div class="results-cards" aria-live="polite">
+        <div class="result-card">
+          <span class="result-label">Average score</span>
+          <strong class="result-value" id="average-score">— / 10</strong>
+        </div>
+        <div class="result-card">
+          <span class="result-label">Completed</span>
+          <strong class="result-value" id="completed-count">0 / 3</strong>
+        </div>
+        <div class="result-card">
+          <span class="result-label">Pending</span>
+          <strong class="result-value" id="pending-count">3 / 3</strong>
+        </div>
+        <div class="result-card">
+          <span class="result-label">Status</span>
+          <strong class="result-value"><span class="status-pill" id="overall-status">PROVISIONAL</span></strong>
+        </div>
+      </div>
+
+      <div class="results-table-wrap">
+        <table class="results-table">
+          <thead>
+            <tr><th>Section</th><th>Status</th><th>Score (/ 10)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>01. Passive – Overview (Practice 1)</td><td class="task-status" id="status-practice-1">Pending</td><td id="result-practice-1">—</td></tr>
+            <tr><td>02. Distancing (Practice 2)</td><td class="task-status" id="status-practice-2">Pending</td><td id="result-practice-2">—</td></tr>
+            <tr><td>03. Have Something Done (Practice 3)</td><td class="task-status" id="status-practice-3">Pending</td><td id="result-practice-3">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="results-note">Your results are updated whenever you select <strong>Check Answers</strong> in an activity. Resetting an activity updates its section result in this panel.</p>
+
+      <div class="submission-receipt" id="submission-receipt">
+        <div class="receipt-heading"><div><h3>Student Submission Receipt</h3><p>Grammar practice results summary</p></div><div class="receipt-mark">✓</div></div>
+        <div class="receipt-student-grid">
+          <label>Student Full Name<input type="text" id="receipt-student-name" placeholder="Enter your full name"></label>
+          <label>Group / Class<input type="text" id="receipt-student-group" placeholder="Enter your group or class"></label>
+        </div>
+        <div class="receipt-score-grid">
+          <div><span>Practice 1</span><strong id="receipt-score-practice-1">Pending</strong></div>
+          <div><span>Practice 2</span><strong id="receipt-score-practice-2">Pending</strong></div>
+          <div><span>Practice 3</span><strong id="receipt-score-practice-3">Pending</strong></div>
+          <div><span>Average</span><strong id="receipt-average">— / 10</strong></div>
+          <div><span>Status</span><strong id="receipt-status">PROVISIONAL</strong></div>
+        </div>
+        <div class="receipt-footer"><span>Exported: <strong id="receipt-date">—</strong></span><span>Keep this receipt for your records.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'blanca_c1_grammar_passive_voice_v1';
+    const PRACTICE_IDS = ['practice-1', 'practice-2', 'practice-3'];
+    const slideState = { overview: 0, distancing: 0, causative: 0 };
+    let taskScores = {};
+
+    /* Presentation Deck Controls */
+    function goSlide(deckName, idx) {
+      const deck = document.querySelector(`.grammar-deck[data-deck="${deckName}"]`);
+      if (!deck) return;
+      const cards = deck.querySelectorAll('.slide-card');
+      const tabs = deck.querySelectorAll('.slide-tab');
+      const total = cards.length;
+      const target = ((idx % total) + total) % total;
+      slideState[deckName] = target;
+
+      cards.forEach((c, i) => c.classList.toggle('active', i === target));
+      tabs.forEach((t, i) => t.classList.toggle('active', i === target));
+      const counter = document.getElementById('counter-' + deckName);
+      if (counter) counter.textContent = `Slide ${target + 1} of ${total}`;
+    }
+
+    function stepSlide(deckName, delta) {
+      goSlide(deckName, (slideState[deckName] || 0) + delta);
+    }
+
+    /* Section Tabs */
+    function openTab(tabName) {
+      document.querySelectorAll('.tag-btn').forEach(btn => {
+        const isTarget = btn.dataset.tab === tabName;
+        btn.classList.toggle('active', isTarget);
+        btn.setAttribute('aria-selected', isTarget ? 'true' : 'false');
+      });
+
+      document.querySelectorAll('.task-panel').forEach(panel => {
+        panel.classList.toggle('active', panel.dataset.panel === tabName);
+      });
+    }
+
+    /* Normalization:
+       - Treats contracted and expanded auxiliary & "to be" forms equivalently
+       - Ignores commas and trailing periods
+       - Normalizes curly apostrophes, whitespace, and casing */
+    function expandAuxiliaries(str) {
+      return str
+        .replace(/\bwon't\b/g, 'will not')
+        .replace(/\bshan't\b/g, 'shall not')
+        .replace(/\bcan't\b/g, 'can not')
+        .replace(/\bcannot\b/g, 'can not')
+        .replace(/([a-z]+)n't\b/g, (match, verb) => {
+          if (verb === 'do') return 'do not';
+          if (verb === 'does') return 'does not';
+          if (verb === 'did') return 'did not';
+          if (verb === 'is') return 'is not';
+          if (verb === 'are') return 'are not';
+          if (verb === 'was') return 'was not';
+          if (verb === 'were') return 'were not';
+          if (verb === 'have') return 'have not';
+          if (verb === 'has') return 'has not';
+          if (verb === 'had') return 'had not';
+          if (verb === 'will') return 'will not';
+          if (verb === 'would') return 'would not';
+          if (verb === 'could') return 'could not';
+          if (verb === 'should') return 'should not';
+          if (verb === 'must') return 'must not';
+          if (verb === 'need') return 'need not';
+          if (verb === 'dare') return 'dare not';
+          if (verb === 'ought') return 'ought not';
+          return `${verb} not`;
+        })
+        .replace(/\b([a-z]+)'m\b/g, '$1 am')
+        .replace(/\b([a-z]+)'re\b/g, '$1 are')
+        .replace(/\b([a-z]+)'ve\b/g, '$1 have')
+        .replace(/\b([a-z]+)'ll\b/g, '$1 will')
+        .replace(/\b([a-z]+)'s\b/g, (match, subj) => {
+          if (['he', 'she', 'it', 'what', 'who', 'that', 'there', 'here', 'nobody', 'somebody', 'everybody', 'someone', 'everyone', 'everything', 'something', 'nothing', 'this'].includes(subj)) {
+            return `${subj} is`;
+          }
+          return match;
+        })
+        .replace(/\b([a-z]+)'d(\s+)(not\s+)?([a-z]+)\b/g, (match, subj, sp, neg, nextWord) => {
+          const negPart = neg ? 'not ' : '';
+          const w = nextWord.toLowerCase();
+          const pastParticipleLike = /^(been|had|got|gotten|gone|done|seen|taken|given|known|shown|written|spoken|broken|chosen|driven|eaten|fallen|forgotten|forgiven|frozen|hidden|lain|ridden|risen|shaken|stolen|sworn|torn|woken|worn|found|heard|held|kept|left|lost|made|meant|met|paid|read|said|sent|sold|slept|spent|stood|taught|thought|told|understood|won|built|bought|brought|caught|felt|fought|sat|shot|sung|sunk|sprung|stung|struck|swept|swum|wept|wound|[a-z]+ed)$/.test(w);
+          const adverbBeforeParticiple = /^(always|never|already|just|ever|really|also|often|still|recently|finally|almost|hardly|scarcely|barely|probably|certainly|definitely|obviously|clearly|simply|merely)$/.test(w);
+          if (adverbBeforeParticiple || pastParticipleLike) {
+            return `${subj} had${sp}${negPart}${nextWord}`;
+          }
+          return `${subj} would${sp}${negPart}${nextWord}`;
+        })
+        .replace(/\b([a-z]+)'d\b/g, '$1 had')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function norm(str) {
+      const cleaned = (str || '')
+        .replace(/[’‘]/g, "'")
+        .replace(/,/g, '')
+        .trim()
+        .replace(/\.+$/g, '')
+        .trim()
+        .toLowerCase();
+      return expandAuxiliaries(cleaned);
+    }
+
+    function checkItem(item) {
+      const expectedRaw = item.dataset.answer;
+      const customDisplay = item.dataset.display || '';
+      if (item.dataset.type === 'radio') {
+        const checked = item.querySelector('input[type="radio"]:checked');
+        const userVal = checked ? checked.value.trim().toUpperCase() : '';
+        const expected = expectedRaw.trim().toUpperCase();
+        return {
+          answered: userVal !== '',
+          correct: userVal !== '' && userVal === expected,
+          expectedDisplay: customDisplay || expected,
+          alsoPossible: ''
+        };
+      }
+      const inp = item.querySelector('input[type="text"]');
+      const userVal = norm(inp ? inp.value : '');
+      const rawOptions = expectedRaw.split('|').map(s => s.trim()).filter(Boolean);
+      const validList = rawOptions.map(norm);
+      const isCorrect = userVal !== '' && validList.includes(userVal);
+      const alternatives = isCorrect
+        ? rawOptions.filter(opt => norm(opt) !== userVal)
+        : [];
+      return {
+        answered: userVal !== '',
+        correct: isCorrect,
+        expectedDisplay: customDisplay || rawOptions.join(' / '),
+        alsoPossible: customDisplay ? '' : (alternatives.length ? alternatives.join(' / ') : '')
+      };
+    }
+
+    const ACTIVITY_IDS = ['act-1', 'act-2a', 'act-2b', 'act-2c', 'act-2d', 'act-2e', 'act-3'];
+    let actScores = {};
+
+    function recalcParentFromActivities(panelId) {
+      const panel = document.getElementById(panelId);
+      if (!panel) return;
+      const acts = Array.from(panel.querySelectorAll('.activity-box'));
+      const totalItems = panel.querySelectorAll('.q-item').length;
+      const checkedActs = acts.filter(a => Object.prototype.hasOwnProperty.call(actScores, a.id));
+
+      if (!checkedActs.length) {
+        delete taskScores[panelId];
+        return;
+      }
+
+      let totalCorrect = 0;
+      checkedActs.forEach(a => {
+        totalCorrect += (actScores[a.id].correct / actScores[a.id].total) * a.querySelectorAll('.q-item').length;
+      });
+      taskScores[panelId] = totalItems ? (totalCorrect / totalItems) * 10 : 0;
+    }
+
+    function checkActivity(actId, skipSave, skipParentRecalc) {
+      const box = document.getElementById(actId);
+      if (!box) return;
+      const items = box.querySelectorAll('.q-item');
+      let correctCount = 0;
+
+      items.forEach(item => {
+        const res = checkItem(item);
+        const badge = item.querySelector('.badge-fb') || item.querySelector('.cloze-fb');
+        item.classList.remove('is-correct', 'is-wrong');
+
+        if (res.correct) {
+          item.classList.add('is-correct');
+          if (badge) {
+            badge.textContent = res.alsoPossible
+              ? `✓ Correct (Also possible: ${res.alsoPossible})`
+              : '✓ Correct';
+          }
+          correctCount++;
+        } else {
+          item.classList.add('is-wrong');
+          if (badge) badge.textContent = `✗ ${res.expectedDisplay}`;
+        }
+      });
+
+      const scoreEl = document.getElementById('score-' + actId);
+      if (scoreEl) scoreEl.textContent = `Score: ${correctCount} / ${items.length}`;
+      actScores[actId] = { correct: correctCount, total: items.length };
+
+      if (!skipParentRecalc) {
+        const parentId = box.dataset.parent;
+        if (parentId) recalcParentFromActivities(parentId);
+        updateResults();
+      }
+      if (!skipSave) saveProgress();
+    }
+
+    function resetActivity(actId, skipSave, skipParentRecalc) {
+      const box = document.getElementById(actId);
+      if (!box) return;
+      box.querySelectorAll('.q-item').forEach(item => {
+        item.classList.remove('is-correct', 'is-wrong');
+        const badge = item.querySelector('.badge-fb') || item.querySelector('.cloze-fb');
+        if (badge) badge.textContent = '';
+
+        item.querySelectorAll('select').forEach(s => s.selectedIndex = 0);
+        item.querySelectorAll('input[type="text"]').forEach(t => t.value = '');
+        item.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+      });
+
+      const scoreEl = document.getElementById('score-' + actId);
+      if (scoreEl) scoreEl.textContent = '';
+      delete actScores[actId];
+
+      if (!skipParentRecalc) {
+        const parentId = box.dataset.parent;
+        if (parentId) recalcParentFromActivities(parentId);
+        updateResults();
+      }
+      if (!skipSave) saveProgress();
+    }
+
+    function updateResults() {
+      const completed = PRACTICE_IDS.filter(id => Object.prototype.hasOwnProperty.call(taskScores, id));
+      const pending = PRACTICE_IDS.length - completed.length;
+      const average = completed.length
+        ? completed.reduce((acc, id) => acc + taskScores[id], 0) / completed.length
+        : null;
+
+      document.getElementById('average-score').textContent =
+        average === null ? '— / 10' : `${average.toFixed(1)} / 10`;
+
+      const headerAverage = document.getElementById('header-average');
+      const headerProgressFill = document.getElementById('header-progress-fill');
+      const headerProgressTrack = document.getElementById('header-progress-track');
+      const headerStatus = completed.length < PRACTICE_IDS.length
+        ? 'Provisional'
+        : (average >= 6.5 ? 'Passed' : 'Not Passed');
+      const displayedAverage = average === null ? 0 : average;
+
+      headerAverage.textContent = `${displayedAverage.toFixed(1)} / 10 (${headerStatus})`;
+      headerProgressFill.style.width = `${Math.max(0, Math.min(100, displayedAverage * 10))}%`;
+      headerProgressTrack.setAttribute('aria-valuenow', displayedAverage.toFixed(1));
+
+      document.getElementById('completed-count').textContent = `${completed.length} / ${PRACTICE_IDS.length}`;
+      document.getElementById('pending-count').textContent = `${pending} / ${PRACTICE_IDS.length}`;
+
+      const status = document.getElementById('overall-status');
+      status.className = 'status-pill';
+      if (completed.length < PRACTICE_IDS.length) {
+        status.textContent = 'PROVISIONAL';
+      } else if (average >= 6.5) {
+        status.textContent = 'PASSED';
+        status.classList.add('pass');
+      } else {
+        status.textContent = 'NOT PASSED';
+        status.classList.add('fail');
+      }
+
+      PRACTICE_IDS.forEach(id => {
+        const statusCell = document.getElementById('status-' + id);
+        const scoreCell = document.getElementById('result-' + id);
+        if (Object.prototype.hasOwnProperty.call(taskScores, id)) {
+          statusCell.textContent = 'Completed';
+          statusCell.classList.add('done');
+          scoreCell.textContent = `${taskScores[id].toFixed(1)} / 10`;
+        } else {
+          statusCell.textContent = 'Pending';
+          statusCell.classList.remove('done');
+          scoreCell.textContent = '—';
+        }
+      });
+
+      updateSubmissionReceipt(average, headerStatus);
+      syncScorm(average, completed.length === PRACTICE_IDS.length);
+    }
+
+    function updateSubmissionReceipt(average, statusText) {
+      PRACTICE_IDS.forEach(id => {
+        const el = document.getElementById('receipt-score-' + id);
+        if (el) el.textContent = Object.prototype.hasOwnProperty.call(taskScores, id) ? `${taskScores[id].toFixed(1)} / 10` : 'Pending';
+      });
+      const avg = document.getElementById('receipt-average');
+      const status = document.getElementById('receipt-status');
+      if (avg) avg.textContent = average === null ? '— / 10' : `${average.toFixed(1)} / 10`;
+      if (status) status.textContent = (statusText || 'Provisional').toUpperCase();
+    }
+
+    function exportFullPDF() {
+      const now = new Date();
+      const dateEl = document.getElementById('receipt-date');
+      if (dateEl) dateEl.textContent = now.toLocaleString(undefined, { year:'numeric', month:'short', day:'2-digit', hour:'2-digit', minute:'2-digit' });
+      document.querySelectorAll('#sec-overview input, #sec-overview select, #sec-overview textarea, #sec-distancing input, #sec-distancing select, #sec-distancing textarea, #sec-causative input, #sec-causative select, #sec-causative textarea').forEach(field => {
+        if (field.type === 'radio' || field.type === 'checkbox') {
+          if (!field.checked) return;
+          const span = document.createElement('span'); span.className='print-field-value'; span.textContent=field.value || 'Selected';
+          field.insertAdjacentElement('afterend', span); span.dataset.printGenerated='1'; return;
+        }
+        const span = document.createElement('span'); span.className='print-field-value';
+        span.textContent = field.tagName === 'SELECT' ? (field.selectedOptions[0]?.textContent || '—') : (field.value || '—');
+        field.insertAdjacentElement('afterend', span); field.classList.add('print-source'); field.dataset.printGenerated='1';
+      });
+      ['name','group'].forEach(key => {
+        const input=document.getElementById('receipt-student-'+key); if (!input) return;
+        let span=document.getElementById('receipt-print-'+key);
+        if (!span) { span=document.createElement('span'); span.id='receipt-print-'+key; span.className='receipt-print-value'; input.insertAdjacentElement('afterend',span); }
+        span.textContent=input.value || '—';
+      });
+      window.print();
+      setTimeout(() => { document.querySelectorAll('[data-print-generated="1"]').forEach(el => {
+        if (el.classList.contains('print-field-value')) el.remove(); else { el.classList.remove('print-source'); delete el.dataset.printGenerated; }
+      }); }, 1000);
+    }
+
+    /* Persistence (localStorage + SCORM 1.2 Hook Layer) */
+    function serializeState() {
+      const inputs = {};
+      PRACTICE_IDS.forEach(pid => {
+        const panel = document.getElementById(pid);
+        inputs[pid] = Array.from(panel.querySelectorAll('.q-item')).map(item => {
+          const checked = item.querySelector('input[type="radio"]:checked');
+          return {
+            texts: Array.from(item.querySelectorAll('input[type="text"]')).map(t => t.value),
+            radio: checked ? checked.value : ''
+          };
+        });
+      });
+      return { taskScores, actScores, inputs };
+    }
+
+    function saveProgress() {
+      const payload = JSON.stringify(serializeState());
+      try { localStorage.setItem(STORAGE_KEY, payload); } catch (e) {}
+      if (scormAPI) {
+        try {
+          scormAPI.LMSSetValue('cmi.suspend_data', payload);
+          scormAPI.LMSCommit('');
+        } catch (e) {}
+      }
+    }
+
+    function restoreProgress() {
+      let raw = null;
+      if (scormAPI) {
+        try { raw = scormAPI.LMSGetValue('cmi.suspend_data'); } catch (e) {}
+      }
+      if (!raw) {
+        try { raw = localStorage.getItem(STORAGE_KEY); } catch (e) {}
+      }
+      if (!raw) return;
+
+      try {
+        const data = JSON.parse(raw);
+        if (data.inputs) {
+          PRACTICE_IDS.forEach(pid => {
+            const panel = document.getElementById(pid);
+            const items = panel.querySelectorAll('.q-item');
+            (data.inputs[pid] || []).forEach((saved, idx) => {
+              const item = items[idx];
+              if (!item) return;
+              item.querySelectorAll('input[type="text"]').forEach((t, i) => {
+                if (saved.texts && saved.texts[i] !== undefined) t.value = saved.texts[i];
+              });
+              if (saved.radio) {
+                const rad = item.querySelector(`input[type="radio"][value="${saved.radio}"]`);
+                if (rad) rad.checked = true;
+              }
+            });
+          });
+        }
+        if (data.actScores) {
+          Object.keys(data.actScores).forEach(aid => {
+            if (ACTIVITY_IDS.includes(aid)) checkActivity(aid, true, true);
+          });
+        }
+        PRACTICE_IDS.forEach(pid => recalcParentFromActivities(pid));
+      } catch (e) {}
+    }
+
+    /* Modular SCORM 1.2 Integration */
+    let scormAPI = null;
+    const sessionStart = Date.now();
+
+    function findScormAPI(win) {
+      let attempts = 0;
+      while (win && !win.API && win.parent && win.parent !== win && attempts < 10) {
+        attempts++;
+        win = win.parent;
+      }
+      return win && win.API ? win.API : null;
+    }
+
+    function initScorm() {
+      scormAPI = findScormAPI(window);
+      if (!scormAPI) return;
+      try {
+        scormAPI.LMSInitialize('');
+        scormAPI.LMSSetValue('cmi.core.score.min', '0');
+        scormAPI.LMSSetValue('cmi.core.score.max', '10');
+        const status = scormAPI.LMSGetValue('cmi.core.lesson_status');
+        if (!status || status === 'not attempted') {
+          scormAPI.LMSSetValue('cmi.core.lesson_status', 'incomplete');
+        }
+        scormAPI.LMSCommit('');
+      } catch (e) {}
+    }
+
+    function syncScorm(average, allDone) {
+      if (!scormAPI) return;
+      try {
+        if (average !== null) {
+          scormAPI.LMSSetValue('cmi.core.score.raw', average.toFixed(1));
+        }
+        const lessonStatus = !allDone ? 'incomplete' : (average >= 6.5 ? 'passed' : 'failed');
+        scormAPI.LMSSetValue('cmi.core.lesson_status', lessonStatus);
+        scormAPI.LMSCommit('');
+      } catch (e) {}
+    }
+
+    window.addEventListener('beforeunload', () => {
+      saveProgress();
+      if (scormAPI) {
+        try {
+          const secs = Math.floor((Date.now() - sessionStart) / 1000);
+          const hh = String(Math.floor(secs / 3600)).padStart(2, '0');
+          const mm = String(Math.floor((secs % 3600) / 60)).padStart(2, '0');
+          const ss = String(secs % 60).padStart(2, '0');
+          scormAPI.LMSSetValue('cmi.core.session_time', `${hh}:${mm}:${ss}`);
+          scormAPI.LMSSetValue('cmi.core.exit', 'suspend');
+          scormAPI.LMSFinish('');
+        } catch (e) {}
+      }
+    });
+
+    document.addEventListener('change', saveProgress);
+
+    initScorm();
+    restoreProgress();
+    updateResults();
+  </script>
+</body>
+</html>

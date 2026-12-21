@@ -1,0 +1,2324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conditionals — Advanced Grammar</title>
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #eff6ff 0%, #f0f9ff 48%, #fdf4ff 100%);
+      --surface: #ffffff;
+      --ink: #1e293b;
+      --muted: #475569;
+
+      /* Blue-led Vivid Palette */
+      --blue-deep: #1e3a8a;
+      --blue-royal: #2563eb;
+      --cyan: #0ea5e9;
+      --indigo: #4f46e5;
+      --violet: #7c3aed;
+      --magenta: #ec4899;
+      --orange: #f97316;
+      --emerald: #10b981;
+
+      --correct-bg: #dcfce7;
+      --correct-border: #16a34a;
+      --correct-text: #14532d;
+
+      --wrong-bg: #fee2e2;
+      --wrong-border: #ef4444;
+      --wrong-text: #7f1d1d;
+
+      --radius: 18px;
+      --shadow: 0 12px 32px rgba(30, 58, 138, 0.11);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Segoe UI', Roboto, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-gradient);
+      color: var(--ink);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Blue-Led Vivid Header */
+    header {
+      position: relative;
+      z-index: 1;
+      background: linear-gradient(125deg, #0f172a 0%, #1d4ed8 42%, #0284c7 76%, #7c3aed 100%);
+      color: #ffffff;
+      padding: 2.4rem 1.5rem 2.2rem;
+      box-shadow: 0 8px 28px rgba(29, 78, 216, 0.28);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .header-text {
+      text-align: left;
+      flex: 1 1 360px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #38bdf8;
+      color: #0f172a;
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 0.5rem;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
+    }
+
+    header .author {
+      margin-top: 0.35rem;
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: #e0f2fe;
+    }
+
+    .header-progress {
+      flex: 0 1 350px;
+      min-width: 265px;
+      padding: 1rem 1.15rem;
+      border: 1.5px solid rgba(255,255,255,0.3);
+      border-radius: 16px;
+      background: rgba(15, 23, 42, 0.28);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.14);
+      text-align: left;
+    }
+
+    .header-progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.65rem;
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .header-progress-score {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.25);
+    }
+
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #38bdf8, #818cf8);
+      transition: width 0.35s ease;
+    }
+
+    @media (max-width: 640px) {
+      .header-inner { justify-content: center; }
+      .header-text { text-align: center; flex-basis: 100%; }
+      .header-progress { flex: 1 1 100%; max-width: 420px; }
+    }
+
+    /* Main Container */
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 980px;
+      margin: 2rem auto 4rem;
+      padding: 0 1.25rem;
+    }
+
+    /* Navigation Tabs */
+    .task-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .tag-btn {
+      flex: 1 1 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.85rem 1rem;
+      border-radius: 14px;
+      border: 2.5px solid transparent;
+      background: #ffffff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(30, 58, 138, 0.08);
+      transition: all 0.2s ease;
+    }
+
+    .tag-btn .tag-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 28px;
+      padding: 0 6px;
+      border-radius: 8px;
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 900;
+    }
+
+    .tag-btn[data-tab="sec-cond"] .tag-num { background: #2563eb; }
+    .tag-btn[data-tab="sec-adv"] .tag-num { background: #0ea5e9; }
+    .tag-btn[data-tab="results"] .tag-num { background: #ec4899; }
+
+    .tag-btn:hover {
+      transform: translateY(-2px);
+      border-color: #93c5fd;
+    }
+
+    .tag-btn.active[data-tab="sec-cond"] {
+      background: linear-gradient(135deg, #eff6ff, #dbeafe);
+      border-color: #2563eb;
+      color: #1e3a8a;
+    }
+
+    .tag-btn.active[data-tab="sec-adv"] {
+      background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+      border-color: #0ea5e9;
+      color: #075985;
+    }
+
+    .tag-btn.active[data-tab="results"] {
+      background: linear-gradient(135deg, #fdf2f8, #fce7f3);
+      border-color: #ec4899;
+      color: #9d174d;
+    }
+
+    /* Panels */
+    .task-panel {
+      display: none;
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      border-top: 6px solid var(--blue-royal);
+      animation: fadeIn 0.22s ease;
+    }
+
+    .task-panel.active { display: block; }
+    .task-panel[data-panel="sec-cond"] { border-top-color: #2563eb; }
+    .task-panel[data-panel="sec-adv"] { border-top-color: #0ea5e9; }
+    .task-panel[data-panel="results"] { border-top-color: #ec4899; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .panel-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      background: linear-gradient(135deg, #eff6ff, #f5f3ff);
+      border: 1.5px solid #bfdbfe;
+      border-radius: 14px;
+      padding: 1.1rem 1.3rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .panel-banner h2 {
+      margin: 0;
+      font-size: 1.45rem;
+      color: var(--blue-deep);
+    }
+
+    .panel-banner p {
+      margin: 0.2rem 0 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    /* Interactive Grammar Presentation Deck */
+    .grammar-deck {
+      background: linear-gradient(145deg, #0f172a 0%, #1e3a8a 58%, #0369a1 100%);
+      color: #f8fafc;
+      border-radius: 16px;
+      padding: 1.4rem 1.5rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.2);
+    }
+
+    .slide-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .slide-tab {
+      background: rgba(255, 255, 255, 0.12);
+      color: #e0f2fe;
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      border-radius: 10px;
+      padding: 0.45rem 0.85rem;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .slide-tab.active {
+      background: #ffffff;
+      color: #1e3a8a;
+      border-color: #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+    }
+
+    .slide-card {
+      display: none;
+      background: rgba(255, 255, 255, 0.97);
+      color: var(--ink);
+      border-radius: 14px;
+      padding: 1.35rem 1.45rem;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .slide-card.active { display: block; }
+
+    .slide-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .slide-header h3 {
+      margin: 0;
+      font-size: 1.15rem;
+      color: #1e3a8a;
+    }
+
+    .formula-tag {
+      background: #dbeafe;
+      color: #1e3a8a;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 0.24rem 0.72rem;
+      border-radius: 8px;
+      border: 1px solid #93c5fd;
+    }
+
+    .rule-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.85rem;
+      margin-top: 0.65rem;
+    }
+
+    /* Alternative Forms layout: "should" box on left, two smaller boxes stacked on right */
+    .alt-forms-grid {
+      grid-template-columns: minmax(290px, 1.15fr) minmax(260px, 1fr);
+      align-items: stretch;
+    }
+
+    .alt-forms-grid .box-should {
+      grid-column: 1;
+      grid-row: 1 / span 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .alt-forms-grid .box-if-not-for {
+      grid-column: 2;
+      grid-row: 1;
+      padding: 0.68rem 0.88rem;
+      font-size: 0.88rem;
+    }
+
+    .alt-forms-grid .box-were-to {
+      grid-column: 2;
+      grid-row: 2;
+      padding: 0.68rem 0.88rem;
+      font-size: 0.88rem;
+    }
+
+    .alt-forms-grid .box-if-not-for .ex-quote,
+    .alt-forms-grid .box-were-to .ex-quote {
+      margin-top: 0.35rem;
+      padding: 0.35rem 0.6rem;
+      font-size: 0.84rem;
+    }
+
+    @media (max-width: 680px) {
+      .alt-forms-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .alt-forms-grid .box-should,
+      .alt-forms-grid .box-if-not-for,
+      .alt-forms-grid .box-were-to {
+        grid-column: 1;
+        grid-row: auto;
+      }
+    }
+
+    .rule-box {
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-left: 4px solid #2563eb;
+      border-radius: 11px;
+      padding: 0.85rem 1rem;
+      font-size: 0.93rem;
+    }
+
+    .rule-box.accent-cyan { border-left-color: #0ea5e9; }
+    .rule-box.accent-violet { border-left-color: #7c3aed; }
+    .rule-box.accent-indigo { border-left-color: #4f46e5; background: #f5f7ff; border-color: #c7d2fe; }
+    .rule-box.accent-teal { border-left-color: #0d9488; }
+
+    .rule-box strong.rule-label {
+      display: block;
+      color: #1e3a8a;
+      font-size: 0.96rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .slide-intro { margin: 0.55rem 0 0.25rem; color: var(--muted); font-size: 0.93rem; }
+
+    .ex-quote {
+      display: block;
+      margin-top: 0.45rem;
+      padding: 0.45rem 0.7rem;
+      background: #eff6ff;
+      border-radius: 8px;
+      color: #1e40af;
+      font-style: italic;
+      font-size: 0.9rem;
+    }
+
+    .ex-quote b {
+      font-style: normal;
+      color: #0f172a;
+    }
+
+    .overview-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      margin-top: 0.5rem;
+    }
+
+    .overview-table th {
+      background: #1e3a8a;
+      color: #ffffff;
+      text-align: left;
+      padding: 0.55rem 0.7rem;
+      font-weight: 800;
+    }
+
+    .overview-table td {
+      padding: 0.6rem 0.7rem;
+      border-bottom: 1px solid #cbd5e1;
+      vertical-align: top;
+      background: #ffffff;
+    }
+
+    .overview-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    .type-pill {
+      display: inline-block;
+      background: #2563eb;
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 0.76rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 6px;
+    }
+
+    .deck-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 1rem;
+      font-size: 0.86rem;
+      color: #bae6fd;
+    }
+
+    .deck-nav-btns {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .deck-nav-btn {
+      background: rgba(255,255,255,0.16);
+      color: #ffffff;
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 8px;
+      padding: 0.35rem 0.8rem;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .deck-nav-btn:hover { background: rgba(255,255,255,0.28); }
+
+    /* Practice Blocks */
+    .practice-block {
+      border: 1.5px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 1.4rem 1.5rem;
+      margin-bottom: 1.75rem;
+      background: #ffffff;
+    }
+
+    .practice-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 0 0 0.35rem;
+      font-size: 1.22rem;
+      color: var(--blue-deep);
+    }
+
+    .subtask-heading {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin: 1.35rem 0 0.35rem;
+      padding-left: 0.65rem;
+      border-left: 4px solid #0ea5e9;
+    }
+
+    .example-banner {
+      background: #f0f9ff;
+      border: 1px dashed #7dd3fc;
+      border-radius: 10px;
+      padding: 0.6rem 0.95rem;
+      font-size: 0.92rem;
+      color: #0369a1;
+      margin-bottom: 0.85rem;
+    }
+
+    /* Dialogue / Cloze Paragraph Styling */
+    .cloze-box {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 1.1rem 1.35rem;
+      font-size: 0.98rem;
+      line-height: 1.95;
+      text-align: left;
+    }
+
+    .cloze-box p {
+      display: block;
+      margin: 0 0 0.85rem;
+    }
+
+    .cloze-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .speaker-tag {
+      display: inline-block;
+      min-width: 54px;
+      font-weight: 900;
+      color: var(--blue-deep);
+    }
+
+    .cloze-gap,
+    span.cloze-gap.q-item {
+      display: inline;
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      padding: 0;
+      margin: 0;
+      gap: 0;
+      white-space: nowrap;
+    }
+
+    span.cloze-gap.q-item.is-correct,
+    span.cloze-gap.q-item.is-wrong {
+      background: transparent;
+      border: none;
+    }
+
+    .cloze-num {
+      display: inline;
+      font-weight: 900;
+      color: var(--blue-royal);
+      font-size: 0.86rem;
+      margin-right: 0.15rem;
+    }
+
+    input.cloze-input {
+      display: inline-block;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--blue-deep);
+      background: #ffffff;
+      border: 1.8px solid #93c5fd;
+      border-radius: 6px;
+      padding: 0.05rem 0.38rem;
+      width: 155px;
+      vertical-align: baseline;
+    }
+
+    input.cloze-input.short {
+      width: 105px;
+    }
+
+    input.cloze-input:focus {
+      outline: none;
+      border-color: var(--blue-royal);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+    }
+
+    .cloze-gap.is-correct input.cloze-input {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: var(--correct-text);
+    }
+
+    .cloze-gap.is-wrong input.cloze-input {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      color: var(--wrong-text);
+    }
+
+    .cloze-fb {
+      display: none;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 0.06rem 0.4rem;
+      border-radius: 5px;
+      margin-left: 0.2rem;
+      vertical-align: baseline;
+    }
+
+    .cloze-gap.is-correct .cloze-fb {
+      display: inline;
+      background: #bbf7d0;
+      color: var(--correct-text);
+    }
+
+    .cloze-gap.is-wrong .cloze-fb {
+      display: inline;
+      background: #fecaca;
+      color: var(--wrong-text);
+    }
+
+    /* Question Lists */
+    .q-list {
+      list-style: none;
+      padding: 0;
+      margin: 0.6rem 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .q-item {
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 0.85rem 1.1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      transition: all 0.2s ease;
+    }
+
+    .q-text {
+      flex: 1 1 460px;
+      font-size: 0.99rem;
+    }
+
+    .q-num {
+      font-weight: 900;
+      color: var(--blue-royal);
+      margin-right: 0.35rem;
+    }
+
+    .hl-phrase {
+      background: #dbeafe;
+      color: #1e3a8a;
+      font-weight: 700;
+      padding: 0.06rem 0.34rem;
+      border-radius: 6px;
+    }
+
+    .cue-badge {
+      display: inline-block;
+      background: #e0e7ff;
+      color: #3730a3;
+      font-weight: 800;
+      font-size: 0.84rem;
+      padding: 0.12rem 0.55rem;
+      border-radius: 6px;
+      margin-left: 0.35rem;
+    }
+
+    input.gap-input {
+      font-family: inherit;
+      font-size: 0.93rem;
+      font-weight: 700;
+      color: var(--blue-deep);
+      background: #ffffff;
+      border: 2px solid #93c5fd;
+      border-radius: 8px;
+      padding: 0.22rem 0.6rem;
+      width: 145px;
+    }
+
+    input.gap-input.wide {
+      width: min(100%, 490px);
+      margin-top: 0.35rem;
+    }
+
+    input.gap-input:focus {
+      outline: none;
+      border-color: var(--blue-royal);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+    }
+
+    /* Right / Wrong toggle + conditional correction input */
+    .rw-controls {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: 0.45rem;
+    }
+
+    .rw-btn-group {
+      display: inline-flex;
+      background: #e0f2fe;
+      padding: 3px;
+      border-radius: 9px;
+      gap: 2px;
+    }
+
+    .rw-btn {
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 800;
+      border: none;
+      border-radius: 7px;
+      padding: 0.24rem 0.72rem;
+      cursor: pointer;
+      background: transparent;
+      color: #1e3a8a;
+      transition: all 0.15s ease;
+    }
+
+    .rw-btn.active-right {
+      background: #16a34a;
+      color: #ffffff;
+    }
+
+    .rw-btn.active-wrong {
+      background: #dc2626;
+      color: #ffffff;
+    }
+
+    .wrong-correction-wrap {
+      display: none;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .wrong-correction-wrap.visible {
+      display: inline-flex;
+    }
+
+    .wrong-correction-wrap input.gap-input.wide {
+      margin-top: 0;
+    }
+
+    /* Feedback States */
+    .q-item.is-correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+    }
+
+    .q-item.is-wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+    }
+
+    .badge-fb {
+      display: none;
+      font-size: 0.83rem;
+      font-weight: 800;
+      padding: 0.24rem 0.68rem;
+      border-radius: 7px;
+    }
+
+    .q-item.is-correct .badge-fb {
+      display: inline-block;
+      background: #bbf7d0;
+      color: var(--correct-text);
+    }
+
+    .q-item.is-wrong .badge-fb {
+      display: inline-block;
+      background: #fecaca;
+      color: var(--wrong-text);
+    }
+
+    /* Action Bar */
+    .activity-box {
+      margin-top: 1rem;
+      padding-bottom: 0.4rem;
+    }
+
+    .activity-box + .activity-box {
+      margin-top: 1.6rem;
+      padding-top: 1.15rem;
+      border-top: 1.5px solid #e2e8f0;
+    }
+
+    .activity-box > .subtask-heading:first-child {
+      margin-top: 0;
+    }
+
+    .action-bar.act-bar {
+      margin-top: 0.85rem;
+      padding-top: 0.75rem;
+      border-top: 1px dashed #cbd5e1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+
+    button.action-btn {
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 800;
+      padding: 0.66rem 1.25rem;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.2s ease;
+    }
+
+    button.action-btn:hover { transform: translateY(-1px); }
+
+    .btn-check {
+      background: linear-gradient(135deg, #1d4ed8, #0ea5e9);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.28);
+    }
+
+    .btn-reset {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1.5px solid #cbd5e1;
+    }
+
+    .score-text {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--blue-deep);
+    }
+
+    /* Results Panel */
+    .results-intro {
+      color: var(--muted);
+      margin: 0.25rem 0 1.4rem;
+      font-size: 1rem;
+    }
+
+    .results-cards {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .result-card {
+      background: linear-gradient(135deg, #eff6ff, #f8fafc);
+      border: 1.5px solid #bfdbfe;
+      border-radius: 14px;
+      padding: 1rem 1.1rem;
+    }
+
+    .result-card:nth-child(2) { background: linear-gradient(135deg, #f0f9ff, #ecfeff); border-color: #bae6fd; }
+    .result-card:nth-child(3) { background: linear-gradient(135deg, #f5f3ff, #eef2ff); border-color: #c7d2fe; }
+    .result-card:nth-child(4) { background: linear-gradient(135deg, #fdf2f8, #fff1f2); border-color: #fbcfe8; }
+
+    .result-label {
+      display: block;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.045em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    .result-value {
+      display: block;
+      color: var(--ink);
+      font-size: clamp(1.3rem, 3vw, 1.75rem);
+      font-weight: 900;
+    }
+
+    .status-pill {
+      display: inline-block;
+      border-radius: 999px;
+      padding: 0.35rem 0.8rem;
+      background: #e0f2fe;
+      color: #075985;
+      font-size: 0.88rem;
+      font-weight: 900;
+    }
+
+    .status-pill.pass { background: var(--correct-bg); color: var(--correct-text); }
+    .status-pill.fail { background: var(--wrong-bg); color: var(--wrong-text); }
+
+    .results-table-wrap { overflow-x: auto; }
+
+    .results-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 440px;
+    }
+
+    .results-table th, .results-table td {
+      text-align: left;
+      padding: 0.85rem 0.75rem;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .results-table th {
+      color: var(--blue-deep);
+      font-weight: 900;
+    }
+
+    .task-status { font-weight: 700; color: var(--muted); }
+    .task-status.done { color: var(--correct-text); }
+
+    .results-note {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin: 1rem 0 0;
+    }
+
+    @media (max-width: 720px) {
+      .results-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .pdf-download-btn {
+      flex: 0 0 auto; display:inline-flex; align-items:center; gap:.5rem;
+      border:1.5px solid #93c5fd; border-radius:14px; padding:.8rem 1.2rem;
+      background:#dbeafe; color:#1e40af; font:inherit; font-size:.93rem;
+      font-weight:800; cursor:pointer; box-shadow:0 4px 14px rgba(30,64,175,.18);
+      transition:all .2s ease; white-space:nowrap;
+    }
+    .pdf-download-btn:hover { background:#bfdbfe; border-color:#60a5fa; transform:translateY(-1px); }
+    .pdf-download-btn svg { width:18px; height:18px; flex-shrink:0; }
+    .submission-receipt { margin-top:2rem; padding:1.5rem; border:2px solid #bfdbfe; border-radius:16px; background:linear-gradient(135deg,#eff6ff,#f8fafc); break-inside:avoid; }
+    .receipt-heading { display:flex; justify-content:space-between; align-items:center; gap:1rem; margin-bottom:1.2rem; }
+    .receipt-heading h3 { margin:0; color:#1e3a8a; font-size:1.25rem; }
+    .receipt-heading p { margin:.15rem 0 0; color:#64748b; }
+    .receipt-mark { display:grid; place-items:center; width:38px; height:38px; border-radius:50%; background:#dbeafe; color:#1d4ed8; font-weight:900; }
+    .receipt-student-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin-bottom:1rem; }
+    .receipt-student-grid label { display:flex; flex-direction:column; gap:.35rem; color:#334155; font-size:.88rem; font-weight:800; }
+    .receipt-student-grid input { width:100%; padding:.65rem .75rem; border:1.5px solid #93c5fd; border-radius:8px; font:inherit; background:#fff; }
+    .receipt-score-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.7rem; }
+    .receipt-score-grid div { padding:.8rem; border:1px solid #bfdbfe; border-radius:10px; background:#fff; }
+    .receipt-score-grid span { display:block; color:#64748b; font-size:.75rem; font-weight:850; text-transform:uppercase; }
+    .receipt-score-grid strong { display:block; margin-top:.3rem; color:#1e3a8a; font-size:1.05rem; }
+    .receipt-footer { display:flex; justify-content:space-between; flex-wrap:wrap; gap:.7rem; padding-top:.9rem; margin-top:1rem; border-top:1px solid #bfdbfe; color:#475569; font-size:.88rem; }
+    @media print {
+      @page { size:A4; margin:13mm 12mm; }
+      html, body { background:#fff !important; color:#111827 !important; overflow:visible !important; }
+      body { -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; }
+      .pdf-download-btn, .task-tags, .slide-tabs, .deck-footer, .action-bar, button, .word-bank { display:none !important; }
+      .container { max-width:none !important; margin:0 !important; padding:0 !important; }
+      .task-panel, .task-panel.active { display:block !important; visibility:visible !important; margin:0 !important; padding:1rem !important; box-shadow:none !important; border-radius:0 !important; animation:none !important; background:#fff !important; }
+      header { box-shadow:none !important; break-after:page !important; page-break-after:always !important; }
+      #sec-cond { break-before:auto !important; page-break-before:auto !important; }
+      #sec-adv, #results { break-before:page !important; page-break-before:always !important; }
+      .grammar-deck { background:#eaf2ff !important; color:#111827 !important; box-shadow:none !important; }
+      .slide-card, .slide-card.active { display:block !important; visibility:visible !important; margin:0 0 .8rem !important; break-inside:avoid-page !important; page-break-inside:avoid !important; animation:none !important; background:#fff !important; border:1px solid #cbd5e1 !important; }
+      .slide-header { break-after:avoid-page !important; page-break-after:avoid !important; }
+      .slide-card .slide-header h3 { color:#1e3a8a !important; }
+      .rule-grid, .rule-box, .practice-block, .activity-box, .q-item { break-inside:avoid-page !important; page-break-inside:avoid !important; }
+      /* Keep each theory slide heading with its explanation; allow practice blocks to flow naturally. */
+      #sec-cond .grammar-deck, #sec-cond .slide-card,
+      #sec-cond .rule-grid, #sec-cond .practice-block,
+      #sec-cond .activity-box, #sec-adv .grammar-deck,
+      #sec-adv .slide-card, #sec-adv .rule-grid,
+      #sec-adv .practice-block, #sec-adv .activity-box {
+        break-inside:auto !important; page-break-inside:auto !important;
+      }
+      .slide-header, .slide-header h3 { break-after:avoid-page !important; page-break-after:avoid !important; }
+      input.print-source, select.print-source, textarea.print-source { display:none !important; }
+      .print-field-value { display:inline !important; font-weight:800; color:#1e3a8a; }
+      .receipt-student-grid input { display:none !important; }
+      .receipt-print-value { display:block !important; min-height:1.7rem; padding:.35rem .5rem; border:1px solid #cbd5e1; border-radius:6px; background:#fff; color:#1e3a8a; }
+      .submission-receipt { margin-top:1rem !important; break-inside:avoid-page !important; }
+      .results-table-wrap { overflow:visible !important; } .results-table { min-width:0 !important; }
+      .tag-btn, .slide-tab { display:none !important; }
+      .panel-banner { break-after:avoid-page; page-break-after:avoid; }
+    }
+    @media screen { .print-field-value, .receipt-print-value { display:none; } }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="header-text">
+        <div class="badge">Advanced Grammar</div>
+        <h1>CONDITIONALS</h1>
+        <div class="author">Blanca Climent Domínguez</div>
+      </div>
+      <button type="button" class="pdf-download-btn" onclick="exportFullPDF()" aria-label="Download complete PDF">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg><span>Download PDF</span>
+      </button>
+      <div class="header-progress" aria-label="Overall grammar progress">
+        <div class="header-progress-top">
+          <span>Grammar Average:</span>
+          <span class="header-progress-score" id="header-average">0.0 / 10 (Provisional)</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-label="Average score out of 10" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="header-progress-track">
+          <div class="progress-fill" id="header-progress-fill"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Navigation Tabs -->
+    <div class="task-tags" role="tablist" aria-label="Grammar sections">
+      <button type="button" class="tag-btn active" data-tab="sec-cond" role="tab" aria-selected="true" onclick="openTab('sec-cond')">
+        <span class="tag-num">01</span>
+        <span>Conditionals</span>
+      </button>
+      <button type="button" class="tag-btn" data-tab="sec-adv" role="tab" aria-selected="false" onclick="openTab('sec-adv')">
+        <span class="tag-num">02</span>
+        <span>Advanced Conditionals</span>
+      </button>
+      <button type="button" class="tag-btn" data-tab="results" role="tab" aria-selected="false" onclick="openTab('results')">
+        <span class="tag-num">📊</span>
+        <span>Results Panel</span>
+      </button>
+    </div>
+
+    <!-- SECTION 01: CONDITIONALS -->
+    <div class="task-panel active" data-panel="sec-cond" id="sec-cond" role="tabpanel">
+      <div class="panel-banner">
+        <div>
+          <h2>01. Conditionals</h2>
+          <p>Real, Unreal &amp; Mixed Conditionals — Rules, Overview &amp; Practice</p>
+        </div>
+      </div>
+
+      <!-- Interactive Presentation Deck: Conditionals -->
+      <section class="grammar-deck" data-deck="cond" aria-label="Conditionals Grammar Presentation">
+        <div class="slide-card active" data-slide="0">
+          <div class="slide-header">
+            <h3>Conditionals (Overview)</h3>
+            <span class="formula-tag">Zero · First · Second · Third · Mixed</span>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="overview-table">
+              <thead>
+                <tr>
+                  <th>Type</th>
+                  <th>If-Clause (Condition)</th>
+                  <th>Main Clause (Result)</th>
+                  <th>Use</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="type-pill">0</span> <strong>Zero</strong></td>
+                  <td><strong style="color:#0284c7;">Present (simple, continuous, perfect)</strong><br /><em>1. If the food <b>is</b> out of date<br />2. If I<b>’ve drunk</b><br />3. If you <b>are talking</b></em></td>
+                  <td><strong style="color:#0284c7;">Present (simple, continuous, perfect)</strong><br /><em>I <b>don’t eat</b> it.<br />I <b>don’t drive</b>.<br />I <b>can’t concentrate</b>.</em></td>
+                  <td>To talk about things that are always true or that normally happen</td>
+                </tr>
+                <tr>
+                  <td><span class="type-pill">1</span> <strong>First</strong></td>
+                  <td><strong style="color:#2563eb;">Present (simple, continuous, perfect)</strong><br /><em>1. If you <b>study</b><br />2. If he <b>doesn’t call</b> you<br />3. If you<b>’ve come</b> to class</em></td>
+                  <td><strong style="color:#2563eb;">Future / Imperative / <em>can, must, might, may</em></strong><br /><em>you <b>will pass</b> the exam.<br /><b>tell</b> me immediately.<br />the exam <b>is going to be</b> easy.</em></td>
+                  <td>To talk about a probable event happening in the future.</td>
+                </tr>
+                <tr>
+                  <td><span class="type-pill">2</span> <strong>Second</strong></td>
+                  <td><strong style="color:#0891b2;">Past (simple, continuous)</strong><br /><em>1. If I <b>won</b> the lottery<br />2. If you <b>weren’t talking</b><br />3. If I <b>were</b> you</em></td>
+                  <td><strong style="color:#0891b2;"><em>would / could / might</em> + infinitive</strong><br /><em>I <b>would buy</b> a yacht.<br />I <b>could concentrate</b>.<br />I <b>might wait</b> before making a decision.</em></td>
+                  <td>To talk about present or future hypothetical or unreal situations</td>
+                </tr>
+                <tr>
+                  <td><span class="type-pill">3</span> <strong>Third</strong></td>
+                  <td><strong style="color:#3730a3;">Past perfect (simple, continuous)</strong><br /><em>1. If you <b>had come</b> to class<br />2. If I <b>hadn’t been wearing</b> a helmet</em></td>
+                  <td><strong style="color:#3730a3;"><em>would / could / might</em> + <em>have</em> + past participle</strong><br /><em>you <b>would have passed</b> the exam.<br />I <b>could have died</b>.</em></td>
+                  <td>To talk about past hypothetical or unreal situations</td>
+                </tr>
+                <tr>
+                  <td><span class="type-pill">3/2</span> <strong>Mixed</strong></td>
+                  <td><strong style="color:#9333ea;">Past perfect (simple, continuous)</strong><br /><em>1. If I <b>had won</b> the lottery<br />2. If I <b>hadn’t been wearing</b> a helmet</em></td>
+                  <td><strong style="color:#9333ea;"><em>would / could / might</em> + infinitive</strong><br /><em>now I <b>would be</b> rich.<br />I <b>might be</b> dead now.</em></td>
+                  <td>Past hypothetical or unreal situation with a present result</td>
+                </tr>
+                <tr>
+                  <td><span class="type-pill">2/3</span> <strong>Mixed</strong></td>
+                  <td><strong style="color:#c026d3;">Past (simple, continuous)</strong><br /><em>1. If I <b>spoke</b> German more fluently<br />2. If I <b>weren’t</b> a woman</em></td>
+                  <td><strong style="color:#c026d3;"><em>would / could / might</em> + <em>have</em> + past participle</strong><br /><em>I <b>might not have had</b> such problems.<br />They <b>would have given</b> me the job.</em></td>
+                  <td>Present hypothetical or unreal situation with a past result</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRACTICE 1: CONDITIONALS PRACTICE -->
+      <div class="practice-block" id="practice-1">
+        <h3 class="practice-title">Conditionals: Practice</h3>
+
+        <!-- Activity 1 -->
+        <div class="activity-box" id="act-c1" data-parent="practice-1">
+          <h4 class="subtask-heading">Activity 1 — Right (✓) or wrong (✗)? Correct the mistakes in the highlighted phrases.</h4>
+          <div class="example-banner"><strong>Example:</strong> If you hadn’t been here last night, I don’t know <span class="hl-phrase">what I would do</span>. → <strong>Wrong (✗)</strong>: <em>If you hadn’t been here last night, I don’t know what I would have done.</em></div>
+
+          <ol class="q-list">
+            <li class="q-item" data-type="rw-correction" data-rw="right" data-answer="">
+              <div class="q-text">
+                <span class="q-num">1.</span> <span class="hl-phrase">They wouldn’t have made you Marketing Manager</span> if they didn’t think you were right for the job.
+                <div class="rw-controls">
+                  <div class="rw-btn-group">
+                    <button type="button" class="rw-btn" data-val="right" onclick="setRwState(this, 'right')">Right (✓)</button>
+                    <button type="button" class="rw-btn" data-val="wrong" onclick="setRwState(this, 'wrong')">Wrong (✗)</button>
+                  </div>
+                  <span class="wrong-correction-wrap">
+                    <input type="text" class="gap-input wide" placeholder="Write the corrected part or sentence..." />
+                  </span>
+                </div>
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+
+            <li class="q-item" data-type="rw-correction" data-rw="wrong" data-answer="if the camp wasn't so crowded|if the camp weren't so crowded|The government would accept more refugees if the camp wasn't so crowded|The government would accept more refugees if the camp weren't so crowded" data-display="Wrong — if the camp wasn’t / weren’t so crowded">
+              <div class="q-text">
+                <span class="q-num">2.</span> The government would accept more refugees <span class="hl-phrase">if the camp isn’t so crowded</span>.
+                <div class="rw-controls">
+                  <div class="rw-btn-group">
+                    <button type="button" class="rw-btn" data-val="right" onclick="setRwState(this, 'right')">Right (✓)</button>
+                    <button type="button" class="rw-btn" data-val="wrong" onclick="setRwState(this, 'wrong')">Wrong (✗)</button>
+                  </div>
+                  <span class="wrong-correction-wrap">
+                    <input type="text" class="gap-input wide" placeholder="Write the corrected part or sentence..." />
+                  </span>
+                </div>
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+
+            <li class="q-item" data-type="rw-correction" data-rw="right" data-answer="">
+              <div class="q-text">
+                <span class="q-num">3.</span> <span class="hl-phrase">If you’ve done all your homework</span>, you can go out this evening.
+                <div class="rw-controls">
+                  <div class="rw-btn-group">
+                    <button type="button" class="rw-btn" data-val="right" onclick="setRwState(this, 'right')">Right (✓)</button>
+                    <button type="button" class="rw-btn" data-val="wrong" onclick="setRwState(this, 'wrong')">Wrong (✗)</button>
+                  </div>
+                  <span class="wrong-correction-wrap">
+                    <input type="text" class="gap-input wide" placeholder="Write the corrected part or sentence..." />
+                  </span>
+                </div>
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+
+            <li class="q-item" data-type="rw-correction" data-rw="right" data-answer="">
+              <div class="q-text">
+                <span class="q-num">4.</span> <span class="hl-phrase">We wouldn’t be living in Singapore now</span> if my company hadn’t been taken over by a multinational.
+                <div class="rw-controls">
+                  <div class="rw-btn-group">
+                    <button type="button" class="rw-btn" data-val="right" onclick="setRwState(this, 'right')">Right (✓)</button>
+                    <button type="button" class="rw-btn" data-val="wrong" onclick="setRwState(this, 'wrong')">Wrong (✗)</button>
+                  </div>
+                  <span class="wrong-correction-wrap">
+                    <input type="text" class="gap-input wide" placeholder="Write the corrected part or sentence..." />
+                  </span>
+                </div>
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+
+            <li class="q-item" data-type="rw-correction" data-rw="wrong" data-answer="if she hadn't got injured last month|if she hadn't gotten injured last month|Louisa would be in the team if she hadn't got injured last month|Louisa would be in the team if she hadn't gotten injured last month" data-display="Wrong — if she hadn’t got injured last month">
+              <div class="q-text">
+                <span class="q-num">5.</span> Louisa would be in the team <span class="hl-phrase">if she didn’t get injured last month</span>.
+                <div class="rw-controls">
+                  <div class="rw-btn-group">
+                    <button type="button" class="rw-btn" data-val="right" onclick="setRwState(this, 'right')">Right (✓)</button>
+                    <button type="button" class="rw-btn" data-val="wrong" onclick="setRwState(this, 'wrong')">Wrong (✗)</button>
+                  </div>
+                  <span class="wrong-correction-wrap">
+                    <input type="text" class="gap-input wide" placeholder="Write the corrected part or sentence..." />
+                  </span>
+                </div>
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+
+            <li class="q-item" data-type="rw-correction" data-rw="right" data-answer="">
+              <div class="q-text">
+                <span class="q-num">6.</span> If you’ve ever been to New York, <span class="hl-phrase">you will know exactly what I’m talking about</span>.
+                <div class="rw-controls">
+                  <div class="rw-btn-group">
+                    <button type="button" class="rw-btn" data-val="right" onclick="setRwState(this, 'right')">Right (✓)</button>
+                    <button type="button" class="rw-btn" data-val="wrong" onclick="setRwState(this, 'wrong')">Wrong (✗)</button>
+                  </div>
+                  <span class="wrong-correction-wrap">
+                    <input type="text" class="gap-input wide" placeholder="Write the corrected part or sentence..." />
+                  </span>
+                </div>
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+
+            <li class="q-item" data-type="rw-correction" data-rw="wrong" data-answer="They would have got divorced ages ago|They would have gotten divorced ages ago|They would have got divorced ages ago if they didn't have young children|They would have gotten divorced ages ago if they didn't have young children" data-display="Wrong — They would have got divorced ages ago">
+              <div class="q-text">
+                <span class="q-num">7.</span> <span class="hl-phrase">They would get divorced ages ago</span> if they didn’t have young children.
+                <div class="rw-controls">
+                  <div class="rw-btn-group">
+                    <button type="button" class="rw-btn" data-val="right" onclick="setRwState(this, 'right')">Right (✓)</button>
+                    <button type="button" class="rw-btn" data-val="wrong" onclick="setRwState(this, 'wrong')">Wrong (✗)</button>
+                  </div>
+                  <span class="wrong-correction-wrap">
+                    <input type="text" class="gap-input wide" placeholder="Write the corrected part or sentence..." />
+                  </span>
+                </div>
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+
+            <li class="q-item" data-type="rw-correction" data-rw="wrong" data-answer="If the storm hadn't been at night|If the storm hadn't been at night, more people would have died" data-display="Wrong — If the storm hadn’t been at night">
+              <div class="q-text">
+                <span class="q-num">8.</span> <span class="hl-phrase">If the storm wasn’t at night</span>, more people would have died.
+                <div class="rw-controls">
+                  <div class="rw-btn-group">
+                    <button type="button" class="rw-btn" data-val="right" onclick="setRwState(this, 'right')">Right (✓)</button>
+                    <button type="button" class="rw-btn" data-val="wrong" onclick="setRwState(this, 'wrong')">Wrong (✗)</button>
+                  </div>
+                  <span class="wrong-correction-wrap">
+                    <input type="text" class="gap-input wide" placeholder="Write the corrected part or sentence..." />
+                  </span>
+                </div>
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+
+            <li class="q-item" data-type="rw-correction" data-rw="right" data-answer="">
+              <div class="q-text">
+                <span class="q-num">9.</span> If their flight hasn’t been delayed, <span class="hl-phrase">they will have arrived by now</span>.
+                <div class="rw-controls">
+                  <div class="rw-btn-group">
+                    <button type="button" class="rw-btn" data-val="right" onclick="setRwState(this, 'right')">Right (✓)</button>
+                    <button type="button" class="rw-btn" data-val="wrong" onclick="setRwState(this, 'wrong')">Wrong (✗)</button>
+                  </div>
+                  <span class="wrong-correction-wrap">
+                    <input type="text" class="gap-input wide" placeholder="Write the corrected part or sentence..." />
+                  </span>
+                </div>
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+
+            <li class="q-item" data-type="rw-correction" data-rw="wrong" data-answer="if I'd known I was going to have so many problems with it|if I had known I was going to have so many problems with it|if I'd known|if I had known|I wouldn't have bought the flat if I'd known I was going to have so many problems with it|I wouldn't have bought the flat if I had known I was going to have so many problems with it" data-display="Wrong — if I’d / had known I was going to have so many problems with it">
+              <div class="q-text">
+                <span class="q-num">10.</span> I wouldn’t have bought the flat <span class="hl-phrase">if I knew I was going to have so many problems with it</span>.
+                <div class="rw-controls">
+                  <div class="rw-btn-group">
+                    <button type="button" class="rw-btn" data-val="right" onclick="setRwState(this, 'right')">Right (✓)</button>
+                    <button type="button" class="rw-btn" data-val="wrong" onclick="setRwState(this, 'wrong')">Wrong (✗)</button>
+                  </div>
+                  <span class="wrong-correction-wrap">
+                    <input type="text" class="gap-input wide" placeholder="Write the corrected part or sentence..." />
+                  </span>
+                </div>
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+          </ol>
+
+          <div class="action-bar act-bar">
+            <div class="btn-row">
+              <button type="button" class="action-btn btn-check" onclick="checkActivity('act-c1')">Check Answers</button>
+              <button type="button" class="action-btn btn-reset" onclick="resetActivity('act-c1')">Reset</button>
+            </div>
+            <div class="score-text" id="score-act-c1"></div>
+          </div>
+        </div>
+
+        <!-- Activity 2 -->
+        <div class="activity-box" id="act-c2" data-parent="practice-1">
+          <h4 class="subtask-heading">Activity 2 — Write mixed conditional sentences about these situations. Start each sentence with <em>if</em>.</h4>
+          <div class="example-banner"><strong>Example:</strong> I didn’t go to bed early last night. I’m exhausted now. → <em>If I’d gone to bed early last night, I wouldn’t be exhausted now.</em></div>
+
+          <ol class="q-list">
+            <li class="q-item" data-type="text" data-answer="If I didn't have to go to a conference later, I would have stayed up late last night|If I didn't have to go to a conference later, I'd have stayed up late last night" data-display="If I didn’t have to go to a conference later, I would have stayed up late last night.">
+              <div class="q-text">
+                <span class="q-num">1.</span> I have to go to a conference later. I didn’t stay up late last night.<br />
+                <input type="text" class="gap-input wide" placeholder="If..." />
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+
+            <li class="q-item" data-type="text" data-answer="If I'd learnt Spanish at school, I'd be able to communicate with the locals here|If I had learnt Spanish at school, I'd be able to communicate with the locals here|If I'd learnt Spanish at school, I would be able to communicate with the locals here|If I had learnt Spanish at school, I would be able to communicate with the locals here|If I'd learnt Spanish at school, I could communicate with the locals here|If I had learnt Spanish at school, I could communicate with the locals here|If I'd learned Spanish at school, I'd be able to communicate with the locals here|If I had learned Spanish at school, I would be able to communicate with the locals here|If I'd learned Spanish at school, I could communicate with the locals here|If I had learned Spanish at school, I could communicate with the locals here" data-display="If I’d learnt Spanish at school, I’d be able to / could communicate with the locals here.">
+              <div class="q-text">
+                <span class="q-num">2.</span> I didn’t learn Spanish at school. I can’t communicate with the locals here.<br />
+                <input type="text" class="gap-input wide" placeholder="If..." />
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+
+            <li class="q-item" data-type="text" data-answer="If Lara enjoyed superhero films, she'd have gone to see the latest Avengers film last night|If Lara enjoyed superhero films, she would have gone to see the latest Avengers film last night" data-display="If Lara enjoyed superhero films, she’d have gone to see the latest Avengers film last night.">
+              <div class="q-text">
+                <span class="q-num">3.</span> Lara doesn’t enjoy superhero films. She didn’t go to see the latest <em>Avengers</em> film last night.<br />
+                <input type="text" class="gap-input wide" placeholder="If..." />
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+
+            <li class="q-item" data-type="text" data-answer="If the tap hadn't been leaking all night, the whole floor wouldn't be wet today" data-display="If the tap hadn’t been leaking all night, the whole floor wouldn’t be wet today.">
+              <div class="q-text">
+                <span class="q-num">4.</span> The tap was leaking all night and today the whole floor is wet.<br />
+                <input type="text" class="gap-input wide" placeholder="If..." />
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+
+            <li class="q-item" data-type="text" data-answer="If Oliver didn't have a really good singing voice, he wouldn't have entered the TV talent show" data-display="If Oliver didn’t have a really good singing voice, he wouldn’t have entered the TV talent show.">
+              <div class="q-text">
+                <span class="q-num">5.</span> Oliver has a really good singing voice. He entered the TV talent show.<br />
+                <input type="text" class="gap-input wide" placeholder="If..." />
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+
+            <li class="q-item" data-type="text" data-answer="If we hadn't gone swimming in cold water yesterday, I wouldn't be sneezing a lot this morning" data-display="If we hadn’t gone swimming in cold water yesterday, I wouldn’t be sneezing a lot this morning.">
+              <div class="q-text">
+                <span class="q-num">6.</span> We went swimming in cold water yesterday and I’m sneezing a lot this morning.<br />
+                <input type="text" class="gap-input wide" placeholder="If..." />
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+          </ol>
+
+          <div class="action-bar act-bar">
+            <div class="btn-row">
+              <button type="button" class="action-btn btn-check" onclick="checkActivity('act-c2')">Check Answers</button>
+              <button type="button" class="action-btn btn-reset" onclick="resetActivity('act-c2')">Reset</button>
+            </div>
+            <div class="score-text" id="score-act-c2"></div>
+          </div>
+        </div>
+
+        <!-- Activity 3 -->
+        <div class="activity-box" id="act-c3" data-parent="practice-1">
+          <h4 class="subtask-heading">Activity 3 — Complete the conversation with the correct form of the verb in brackets.</h4>
+
+          <div class="cloze-box">
+            <p><span class="speaker-tag">Sara</span> What are you up to, Rosie?</p>
+            <p><span class="speaker-tag">Rosie</span> I’m just having a look at some vegetarian recipes. I was reading somewhere recently that if everyone <sup>1</sup><strong>gave up</strong> (give up) eating meat, the world’s carbon emissions <span class="cloze-gap q-item" data-type="text" data-answer="would go down|could go down"><span class="cloze-num">2</span><input type="text" class="cloze-input" /> (go down)<span class="cloze-fb"></span></span> by about 60%.</p>
+            <p><span class="speaker-tag">Sara</span> Wow! So does that mean you and Ben are becoming vegetarians?</p>
+            <p><span class="speaker-tag">Rosie</span> No, but we’re going to have a go at not eating meat on Mondays. Today’s the first day!</p>
+            <p><span class="speaker-tag">Sara</span> Oh, good on you! If I <span class="cloze-gap q-item" data-type="text" data-answer="'d suggested|had suggested"><span class="cloze-num">3</span><input type="text" class="cloze-input" /> (suggest)<span class="cloze-fb"></span></span> the same thing to Robert, he <span class="cloze-gap q-item" data-type="text" data-answer="would have laughed|'d have laughed"><span class="cloze-num">4</span><input type="text" class="cloze-input" /> (laugh)<span class="cloze-fb"></span></span> in my face. Was it difficult to persuade Ben?</p>
+            <p><span class="speaker-tag">Rosie</span> It was pretty tough. It <span class="cloze-gap q-item" data-type="text" data-answer="would have been|'d have been"><span class="cloze-num">5</span><input type="text" class="cloze-input" /> (be)<span class="cloze-fb"></span></span> far easier to convince him if he <span class="cloze-gap q-item" data-type="text" data-answer="wasn't|was not|weren't|were not"><span class="cloze-num">6</span><input type="text" class="cloze-input" /> (be)<span class="cloze-fb"></span></span> such a big meat lover, of course!</p>
+            <p><span class="speaker-tag">Sara</span> Definitely! Anyway, I’ve got a fantastic veggie cookbook at home. If I <span class="cloze-gap q-item" data-type="text" data-answer="'d known|had known"><span class="cloze-num">7</span><input type="text" class="cloze-input" /> (know)<span class="cloze-fb"></span></span> about this sooner, I <span class="cloze-gap q-item" data-type="text" data-answer="would have brought|'d have brought"><span class="cloze-num">8</span><input type="text" class="cloze-input" /> (bring)<span class="cloze-fb"></span></span> it in for you. I <span class="cloze-gap q-item" data-type="text" data-answer="'ll lend|will lend"><span class="cloze-num">9</span><input type="text" class="cloze-input" /> (lend)<span class="cloze-fb"></span></span> it to you tomorrow though if you <span class="cloze-gap q-item" data-type="text" data-answer="want"><span class="cloze-num">10</span><input type="text" class="cloze-input short" /> (want)<span class="cloze-fb"></span></span>.</p>
+            <p><span class="speaker-tag">Rosie</span> That would be great, thanks. In the meantime, I’d better get on with finding a dish to cook tonight. If I <span class="cloze-gap q-item" data-type="text" data-answer="don't make|do not make"><span class="cloze-num">11</span><input type="text" class="cloze-input" /> (not make)<span class="cloze-fb"></span></span> something really tasty, Ben <span class="cloze-gap q-item" data-type="text" data-answer="will probably change|'ll probably change"><span class="cloze-num">12</span><input type="text" class="cloze-input" /> (probably / change)<span class="cloze-fb"></span></span> his mind about the whole idea!</p>
+          </div>
+
+          <div class="action-bar act-bar">
+            <div class="btn-row">
+              <button type="button" class="action-btn btn-check" onclick="checkActivity('act-c3')">Check Answers</button>
+              <button type="button" class="action-btn btn-reset" onclick="resetActivity('act-c3')">Reset</button>
+            </div>
+            <div class="score-text" id="score-act-c3"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 02: ADVANCED CONDITIONALS -->
+    <div class="task-panel" data-panel="sec-adv" id="sec-adv" role="tabpanel">
+      <div class="panel-banner">
+        <div>
+          <h2>02. Advanced Conditionals</h2>
+          <p>Alternative Forms, Alternatives to <em>If</em>, Emphasis &amp; Inversion</p>
+        </div>
+      </div>
+
+      <!-- Interactive Presentation Deck: Advanced Conditionals -->
+      <section class="grammar-deck" data-deck="adv" aria-label="Advanced Conditionals Grammar Presentation">
+        <div class="slide-tabs">
+          <button type="button" class="slide-tab active" onclick="goSlide('adv', 0)">1. Alternative Forms</button>
+          <button type="button" class="slide-tab" onclick="goSlide('adv', 1)">2. Alternatives to If</button>
+          <button type="button" class="slide-tab" onclick="goSlide('adv', 2)">3. Inversion (1st, 2nd &amp; 3rd)</button>
+        </div>
+
+        <div class="slide-card active" data-slide="0">
+          <div class="slide-header">
+            <h3>Alternative Forms</h3>
+            <span class="formula-tag">if it weren’t for · if + should · if + were to</span>
+          </div>
+          <div class="rule-grid alt-forms-grid">
+            <div class="rule-box accent-cyan box-should">
+              <div>
+                <strong class="rule-label">if + subject + should + infinitive</strong>
+                We can use <strong>should</strong> in conditional clauses to introduce a possible but relatively uncertain future situation. The structure is more formal and tentative than the standard <em>if + present simple</em> pattern. It can occur with different types of consequences:
+                <span class="ex-quote"><b>First-conditional-type consequence:</b><br /><em>If you should need any further information, please contact us.</em><br /><b>Second-conditional-type consequence:</b><br /><em>If they should buy a new house, they would need to sell the old one first.</em></span>
+              </div>
+              <p class="slide-intro">The consequence clause and the context establish whether the situation is presented as a real future possibility or as a more hypothetical one.</p>
+            </div>
+            <div class="rule-box box-if-not-for">
+              <strong class="rule-label">if it + not be + for</strong>
+              We can use <strong>if it + not be + for</strong> in second and third conditionals when someone/something affected or has affected the outcome of a situation.
+              <span class="ex-quote">Ex: <em>If it weren’t for my poor French, I’d apply for the job in Paris.</em></span>
+            </div>
+            <div class="rule-box accent-violet box-were-to">
+              <strong class="rule-label">if + subject + were to + infinitive</strong>
+              We can use <strong>were to + infinitive</strong> in second conditional sentences to make a hypothetical situation sound more remote or less likely.
+              <span class="ex-quote">Ex: <em>If I were to buy that bike, I know I’d regret spending the money later.</em></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-card" data-slide="1">
+          <div class="slide-header">
+            <h3>Alternatives to <em>If</em></h3>
+            <span class="formula-tag">as long as · provided / providing · on condition · but for · supposing · without · even if</span>
+          </div>
+          <div class="rule-grid">
+            <div class="rule-box">
+              <strong class="rule-label">Condition &amp; Restriction</strong>
+              <span class="ex-quote">• <em>I’ll tell you what really happened <b>as long as</b> you keep the secret.</em><br />• <em>I’ll lend you the money <b>provided / providing (that)</b> you pay me back asap.</em><br />• <em>They will come <b>on condition (that)</b> they can stay until tomorrow.</em><br />• <em>We will invest the money <b>only if</b> you can prove that it’s safe.</em></span>
+            </div>
+            <div class="rule-box accent-cyan">
+              <strong class="rule-label">Exception, Supposition &amp; Contrast</strong>
+              <span class="ex-quote">• <em><b>But for</b> her mother’s support, she would have given up.</em><br />• <em><b>Supposing / Suppose</b> I got a job, I wouldn’t be able to travel next summer.</em><br />• <em><b>Without</b> (having) a boarding card, you won’t be allowed on the plane.</em></span>
+            </div>
+            <div class="rule-box accent-violet">
+              <strong class="rule-label">Emphasis</strong>
+              Using <strong>whether or not</strong> and <strong>even if</strong> to stress that the result does not depend on the condition.
+              <span class="ex-quote">• <em>I’ll help him <b>whether or not</b> he needs me.</em><br />• <em><b>Even if</b> you apologise, he’ll never forgive you.</em></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-card" data-slide="2">
+          <div class="slide-header">
+            <h3>Inversion in Conditionals</h3>
+            <span class="formula-tag">Should + S + infinitive · Were + S + complement · Had + S + past participle</span>
+          </div>
+          <p class="slide-intro">In formal English, we can omit <strong>if</strong> and invert the subject and the auxiliary verb. The meaning remains essentially the same.</p>
+          <div class="rule-grid">
+            <div class="rule-box">
+              <strong class="rule-label">SHOULD + SUBJECT + INFINITIVE</strong>
+              We use this pattern for a possible but relatively uncertain future condition. It can be followed by a first-conditional-type or a second-conditional-type consequence.
+              <span class="ex-quote"><b>First-conditional-type consequence:</b><br /><em><b>Should you need</b> any further information, please contact us.</em><br />(= If you should need any further information...)<br /><br /><b>Second-conditional-type consequence:</b><br /><em><b>Should they buy</b> a new house, they would need to sell the old one first.</em><br />(= If they should buy a new house...)</span>
+            </div>
+            <div class="rule-box accent-cyan">
+              <strong class="rule-label">WERE + SUBJECT + TO-INFINITIVE / COMPLEMENT</strong>
+              We use this pattern to express hypothetical or unlikely situations, usually referring to the present or future.
+              <span class="ex-quote">• <em><b>Were they to buy</b> a new house, they would need to sell the old one first.</em><br />(= If they were to buy a new house...)<br />• <em><b>Were I you</b>, I would go to the party.</em><br />(= If I were you...)<br />• <em><b>Were she here</b>, we would feel safer.</em><br />(= If she were here...)</span>
+            </div>
+            <div class="rule-box accent-violet">
+              <strong class="rule-label">HAD + SUBJECT + PAST PARTICIPLE</strong>
+              We use this pattern to refer to hypothetical situations in the past and their imagined consequences.
+              <span class="ex-quote">• <em><b>Had we arrived</b> earlier, we could have prevented the incident.</em><br />(= If we had arrived earlier...)<br />• <em><b>Had I known</b> about the problem, I would have helped you.</em><br />(= If I had known about the problem...)</span>
+            </div>
+            <div class="rule-box accent-indigo">
+              <strong class="rule-label">NEGATIVE FORMS</strong>
+              In negative inverted conditionals, contractions are not normally used. <strong>Not</strong> is placed immediately after the subject.
+              <span class="ex-quote">• <em><b>Should you not wish</b> to retake the test, you must let us know before the end of June.</em><br />• <em><b>Had you not refused</b> my invitation, we would have had the most incredible time.</em><br />• <em><b>Were you not</b> my brother, I would call the police.</em></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="deck-footer">
+          <span class="deck-counter" id="counter-adv">Slide 1 of 3</span>
+          <div class="deck-nav-btns">
+            <button type="button" class="deck-nav-btn" onclick="stepSlide('adv', -1)">← Prev</button>
+            <button type="button" class="deck-nav-btn" onclick="stepSlide('adv', 1)">Next →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRACTICE 2: ADVANCED CONDITIONALS PRACTICE -->
+      <div class="practice-block" id="practice-2">
+        <h3 class="practice-title">Advanced Conditionals: Practice</h3>
+
+        <!-- Activity 1 -->
+        <div class="activity-box" id="act-a1" data-parent="practice-2">
+          <h4 class="subtask-heading">Activity 1 — Complete the sentences with one word. Don’t use <em>if</em>.</h4>
+          <div class="example-banner"><strong>Example:</strong> <u>Supposing</u> we can’t find a taxi, how will we get home?</div>
+
+          <ol class="q-list">
+            <li class="q-item" data-type="text" data-answer="provided|providing">
+              <div class="q-text">
+                <span class="q-num">1.</span> My father has agreed to lend me the money <input type="text" class="gap-input" /> I pay it back by the end of the year.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+
+            <li class="q-item" data-type="text" data-answer="Even">
+              <div class="q-text">
+                <span class="q-num">2.</span> <input type="text" class="gap-input" /> if I had played my best, I still wouldn’t have beaten him.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+
+            <li class="q-item" data-type="text" data-answer="long">
+              <div class="q-text">
+                <span class="q-num">3.</span> I’ll tell you what happened to the car, as <input type="text" class="gap-input" /> as you promise not to be cross with me.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+
+            <li class="q-item" data-type="text" data-answer="Had">
+              <div class="q-text">
+                <span class="q-num">4.</span> <input type="text" class="gap-input" /> the rebels not surrendered, there would have been a lot more casualties.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+
+            <li class="q-item" data-type="text" data-answer="on">
+              <div class="q-text">
+                <span class="q-num">5.</span> The company will only employ me <input type="text" class="gap-input" /> condition that I sign a two-year contract.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+
+            <li class="q-item" data-type="text" data-answer="whether">
+              <div class="q-text">
+                <span class="q-num">6.</span> We’ve decided we’re going to go ahead with the event <input type="text" class="gap-input" /> we sell all the tickets or not.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+
+            <li class="q-item" data-type="text" data-answer="condition">
+              <div class="q-text">
+                <span class="q-num">7.</span> Amy will only get back together with her boyfriend on <input type="text" class="gap-input" /> that he apologizes.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+
+            <li class="q-item" data-type="text" data-answer="Supposing|Suppose">
+              <div class="q-text">
+                <span class="q-num">8.</span> <input type="text" class="gap-input" /> we do buy a dog, who’s going to take it for walks?
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+
+            <li class="q-item" data-type="text" data-answer="that">
+              <div class="q-text">
+                <span class="q-num">9.</span> I can meet you for lunch on Friday provided <input type="text" class="gap-input" /> I don’t have any meetings.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+
+            <li class="q-item" data-type="text" data-answer="Had">
+              <div class="q-text">
+                <span class="q-num">10.</span> <input type="text" class="gap-input" /> the plane not caught fire, there would have been more survivors.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+          </ol>
+
+          <div class="action-bar act-bar">
+            <div class="btn-row">
+              <button type="button" class="action-btn btn-check" onclick="checkActivity('act-a1')">Check Answers</button>
+              <button type="button" class="action-btn btn-reset" onclick="resetActivity('act-a1')">Reset</button>
+            </div>
+            <div class="score-text" id="score-act-a1"></div>
+          </div>
+        </div>
+
+        <!-- Activity 2 -->
+        <div class="activity-box" id="act-a2" data-parent="practice-2">
+          <h4 class="subtask-heading">Activity 2 — Rewrite the second sentence so that it means the same as the first.</h4>
+
+          <ol class="q-list">
+            <li class="q-item" data-type="text" data-answer="the doctor intervening quickly, the patient would be seriously ill|the doctor's quick intervention, the patient would be seriously ill|the doctor intervening quickly the patient would be seriously ill|the doctor's quick intervention the patient would be seriously ill|But for the doctor intervening quickly, the patient would be seriously ill|But for the doctor's quick intervention, the patient would be seriously ill" data-display="But for the doctor intervening quickly / the doctor’s quick intervention, the patient would be seriously ill.">
+              <div class="q-text">
+                <span class="q-num">1.</span> If the doctor hadn’t intervened quickly, the patient would be seriously ill.<br />
+                But for <input type="text" class="gap-input wide" placeholder="Write the rest or full sentence..." />.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+
+            <li class="q-item" data-type="text" data-answer="a partner, he can't go to the dance|a partner he can't go to the dance|Without a partner, he can't go to the dance" data-display="Without a partner, he can’t go to the dance.">
+              <div class="q-text">
+                <span class="q-num">2.</span> He can’t go to the dance if he doesn’t have a partner.<br />
+                Without <input type="text" class="gap-input wide" placeholder="Write the rest or full sentence..." />.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+
+            <li class="q-item" data-type="text" data-answer="as there isn't an emergency|as there is not an emergency|Let him sleep late as long as there isn't an emergency|Let him sleep late as long as there is not an emergency" data-display="Let him sleep late as long as there isn’t an emergency.">
+              <div class="q-text">
+                <span class="q-num">3.</span> Let him sleep late unless there’s an emergency.<br />
+                Let him sleep late as long <input type="text" class="gap-input wide" placeholder="Write the rest or full sentence..." />.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+
+            <li class="q-item" data-type="text" data-answer="that I'm not obliged to speak|that I am not obliged to speak|I'm not obliged to speak|I am not obliged to speak|I'll attend the meeting provided that I'm not obliged to speak|I'll attend the meeting provided I'm not obliged to speak|I will attend the meeting provided that I am not obliged to speak|I will attend the meeting provided I am not obliged to speak" data-display="I’ll attend the meeting provided (that) I’m not obliged to speak.">
+              <div class="q-text">
+                <span class="q-num">4.</span> I’ll attend the meeting unless I’m obliged to speak.<br />
+                I’ll attend the meeting provided <input type="text" class="gap-input wide" placeholder="Write the rest or full sentence..." />.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+
+            <li class="q-item" data-type="text" data-answer="you have a licence, you can't use a TV|you have a licence you can't use a TV|you have a license, you can't use a TV|you have a license you can't use a TV|Unless you have a licence, you can't use a TV|Unless you have a license, you can't use a TV" data-display="Unless you have a licence, you can’t use a TV.">
+              <div class="q-text">
+                <span class="q-num">5.</span> You can’t use a TV without a licence.<br />
+                Unless <input type="text" class="gap-input wide" placeholder="Write the rest or full sentence..." />.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+
+            <li class="q-item" data-type="text" data-answer="no one contact you later today, the meeting will go ahead tomorrow|no one contacts you later today, the meeting will go ahead tomorrow|no one contact you later today the meeting will go ahead tomorrow|no one contacts you later today the meeting will go ahead tomorrow|Should no one contact you later today, the meeting will go ahead tomorrow|Should no one contacts you later today, the meeting will go ahead tomorrow" data-display="Should no one contact you later today, the meeting will go ahead tomorrow.">
+              <div class="q-text">
+                <span class="q-num">6.</span> The meeting will go ahead tomorrow if no one contacts you later today.<br />
+                Should <input type="text" class="gap-input wide" placeholder="Write the rest or full sentence..." />.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+          </ol>
+
+          <div class="action-bar act-bar">
+            <div class="btn-row">
+              <button type="button" class="action-btn btn-check" onclick="checkActivity('act-a2')">Check Answers</button>
+              <button type="button" class="action-btn btn-reset" onclick="resetActivity('act-a2')">Reset</button>
+            </div>
+            <div class="score-text" id="score-act-a2"></div>
+          </div>
+        </div>
+
+        <!-- Activity 3 -->
+        <div class="activity-box" id="act-a3" data-parent="practice-2">
+          <h4 class="subtask-heading">Activity 3 — Complete the sentences with the correct words.</h4>
+
+          <ol class="q-list">
+            <li class="q-item" data-type="text" data-answer="weren't|wasn't">
+              <div class="q-text">
+                <span class="q-num">1.</span> If it <input type="text" class="gap-input" /> for the essay I have to write, I’d come with you to the theatre.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+
+            <li class="q-item" data-type="text" data-answer="Had">
+              <div class="q-text">
+                <span class="q-num">2.</span> <input type="text" class="gap-input" /> we listened to the weather forecast before setting out, we wouldn’t be soaking wet now.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+
+            <li class="q-item" data-type="text" data-answer="been">
+              <div class="q-text">
+                <span class="q-num">3.</span> If it hadn’t <input type="text" class="gap-input" /> for the power cut, we’d have had a much longer video call.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+
+            <li class="q-item" data-type="text" data-answer="Were">
+              <div class="q-text">
+                <span class="q-num">4.</span> <input type="text" class="gap-input" /> they to build on the nearby park, many residents would complain.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+
+            <li class="q-item" data-type="text" data-answer="were to">
+              <div class="q-text">
+                <span class="q-num">5.</span> If you <input type="text" class="gap-input" /> offer me the position, I would inform my employer today.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+          </ol>
+
+          <div class="action-bar act-bar">
+            <div class="btn-row">
+              <button type="button" class="action-btn btn-check" onclick="checkActivity('act-a3')">Check Answers</button>
+              <button type="button" class="action-btn btn-reset" onclick="resetActivity('act-a3')">Reset</button>
+            </div>
+            <div class="score-text" id="score-act-a3"></div>
+          </div>
+        </div>
+
+        <!-- Activity 4 -->
+        <div class="activity-box" id="act-a4" data-parent="practice-2">
+          <h4 class="subtask-heading">Activity 4 — Rewrite the sentences using the word in bold.</h4>
+          <div class="example-banner"><strong>1.</strong> Had we been aware of the situation, we would have changed our plans. <span class="cue-badge">if</span> → <em>If we had been aware of the situation, we would have changed our plans.</em></div>
+
+          <ol class="q-list">
+            <li class="q-item" data-type="text" data-answer="My dad says that I can borrow the car on condition I promise to drive carefully|My dad says that I can borrow the car on condition that I promise to drive carefully|on condition I promise to drive carefully|on condition that I promise to drive carefully" data-display="My dad says that I can borrow the car on condition (that) I promise to drive carefully.">
+              <div class="q-text">
+                <span class="q-num">2.</span> My dad says that I can borrow the car provided that I promise to drive carefully. <span class="cue-badge">condition</span><br />
+                <input type="text" class="gap-input wide" placeholder="Write the rewritten part or full sentence..." />
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+
+            <li class="q-item" data-type="text" data-answer="I'm going to go to the party whether I'm invited or not|I'm going to go to the party whether or not I'm invited|whether I'm invited or not|whether or not I'm invited" data-display="I’m going to go to the party whether I’m invited or not.">
+              <div class="q-text">
+                <span class="q-num">3.</span> I’m going to go to the party – it doesn’t matter if I’m invited or not. <span class="cue-badge">whether</span><br />
+                <input type="text" class="gap-input wide" placeholder="Write the rewritten part or full sentence..." />
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+
+            <li class="q-item" data-type="text" data-answer="The exam will be fine providing you do enough revision|The exam will be fine providing that you do enough revision|providing you do enough revision|providing that you do enough revision" data-display="The exam will be fine providing (that) you do enough revision.">
+              <div class="q-text">
+                <span class="q-num">4.</span> The exam will be fine as long as you do enough revision. <span class="cue-badge">providing</span><br />
+                <input type="text" class="gap-input wide" placeholder="Write the rewritten part or full sentence..." />
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+
+            <li class="q-item" data-type="text" data-answer="Supposing you hadn't found your passport, what would you have done?|Supposing you hadn't found your passport, what would you have done|Supposing you hadn't found your passport" data-display="Supposing you hadn’t found your passport, what would you have done?">
+              <div class="q-text">
+                <span class="q-num">5.</span> If you hadn’t found your passport, what would you have done? <span class="cue-badge">supposing</span><br />
+                <input type="text" class="gap-input wide" placeholder="Write the rewritten part or full sentence..." />
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+
+            <li class="q-item" data-type="text" data-answer="I'm in favour of contact sports as long as nobody gets seriously injured|I'm in favor of contact sports as long as nobody gets seriously injured|as long as nobody gets seriously injured" data-display="I’m in favour of contact sports as long as nobody gets seriously injured.">
+              <div class="q-text">
+                <span class="q-num">6.</span> I’m in favour of contact sports providing nobody gets seriously injured. <span class="cue-badge">long</span><br />
+                <input type="text" class="gap-input wide" placeholder="Write the rewritten part or full sentence..." />
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+
+            <li class="q-item" data-type="text" data-answer="I would never wear fur, even if it was very cold|I would never wear fur, even if it were very cold|I would never wear fur, even if it was cold|I would never wear fur, even if it were cold|even if it was very cold|even if it were very cold|even if it was cold|even if it were cold" data-display="I would never wear fur, even if it was / were very cold.">
+              <div class="q-text">
+                <span class="q-num">7.</span> I would never wear fur, however cold it was. <span class="cue-badge">even</span><br />
+                <input type="text" class="gap-input wide" placeholder="Write the rewritten part or full sentence..." />
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+
+            <li class="q-item" data-type="text" data-answer="You can go out tonight provided you're back by midnight|You can go out tonight provided that you're back by midnight|provided you're back by midnight|provided that you're back by midnight" data-display="You can go out tonight provided (that) you’re back by midnight.">
+              <div class="q-text">
+                <span class="q-num">8.</span> You can go out tonight as long as you’re back by midnight. <span class="cue-badge">provided</span><br />
+                <input type="text" class="gap-input wide" placeholder="Write the rewritten part or full sentence..." />
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+          </ol>
+
+          <div class="action-bar act-bar">
+            <div class="btn-row">
+              <button type="button" class="action-btn btn-check" onclick="checkActivity('act-a4')">Check Answers</button>
+              <button type="button" class="action-btn btn-reset" onclick="resetActivity('act-a4')">Reset</button>
+            </div>
+            <div class="score-text" id="score-act-a4"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESULTS PANEL -->
+    <div class="task-panel results-panel" data-panel="results" id="results" role="tabpanel">
+      <div class="panel-banner">
+        <div>
+          <h2>📊 Results Panel</h2>
+          <p>Track your progress across the grammar sections.</p>
+        </div>
+      </div>
+      <p class="results-intro">Your provisional average is calculated across completed sections only. A final average of 6.5 or higher is required to pass.</p>
+
+      <div class="results-cards" aria-live="polite">
+        <div class="result-card">
+          <span class="result-label">Average score</span>
+          <strong class="result-value" id="average-score">— / 10</strong>
+        </div>
+        <div class="result-card">
+          <span class="result-label">Completed</span>
+          <strong class="result-value" id="completed-count">0 / 2</strong>
+        </div>
+        <div class="result-card">
+          <span class="result-label">Pending</span>
+          <strong class="result-value" id="pending-count">2 / 2</strong>
+        </div>
+        <div class="result-card">
+          <span class="result-label">Status</span>
+          <strong class="result-value"><span class="status-pill" id="overall-status">PROVISIONAL</span></strong>
+        </div>
+      </div>
+
+      <div class="results-table-wrap">
+        <table class="results-table">
+          <thead>
+            <tr><th>Section</th><th>Status</th><th>Score (/ 10)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>01. Conditionals (Activities 1–3)</td><td class="task-status" id="status-practice-1">Pending</td><td id="result-practice-1">—</td></tr>
+            <tr><td>02. Advanced Conditionals (Activities 1–4)</td><td class="task-status" id="status-practice-2">Pending</td><td id="result-practice-2">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="results-note">Your results are updated whenever you select <strong>Check Answers</strong> in an activity. Resetting an activity updates its section result in this panel.</p>
+
+      <div class="submission-receipt" id="submission-receipt">
+        <div class="receipt-heading"><div><h3>Student Submission Receipt</h3><p>Grammar practice results summary</p></div><div class="receipt-mark">✓</div></div>
+        <div class="receipt-student-grid">
+          <label>Student Full Name<input type="text" id="receipt-student-name" placeholder="Enter your full name"></label>
+          <label>Group / Class<input type="text" id="receipt-student-group" placeholder="Enter your group or class"></label>
+        </div>
+        <div class="receipt-score-grid">
+          <div><span>Practice 1</span><strong id="receipt-score-practice-1">Pending</strong></div>
+          <div><span>Practice 2</span><strong id="receipt-score-practice-2">Pending</strong></div>
+          <div><span>Average</span><strong id="receipt-average">— / 10</strong></div>
+          <div><span>Status</span><strong id="receipt-status">PROVISIONAL</strong></div>
+        </div>
+        <div class="receipt-footer"><span>Exported: <strong id="receipt-date">—</strong></span><span>Keep this receipt for your records.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'blanca_c1_grammar_conditionals_v1';
+    const PRACTICE_IDS = ['practice-1', 'practice-2'];
+    const ACTIVITY_IDS = ['act-c1', 'act-c2', 'act-c3', 'act-a1', 'act-a2', 'act-a3', 'act-a4'];
+    const slideState = { cond: 0, adv: 0 };
+    let taskScores = {};
+    let actScores = {};
+
+    /* Presentation Deck Controls */
+    function goSlide(deckName, idx) {
+      const deck = document.querySelector(`.grammar-deck[data-deck="${deckName}"]`);
+      if (!deck) return;
+      const cards = deck.querySelectorAll('.slide-card');
+      const tabs = deck.querySelectorAll('.slide-tab');
+      const total = cards.length;
+      const target = ((idx % total) + total) % total;
+      slideState[deckName] = target;
+
+      cards.forEach((c, i) => c.classList.toggle('active', i === target));
+      tabs.forEach((t, i) => t.classList.toggle('active', i === target));
+      const counter = document.getElementById('counter-' + deckName);
+      if (counter) counter.textContent = `Slide ${target + 1} of ${total}`;
+    }
+
+    function stepSlide(deckName, delta) {
+      goSlide(deckName, (slideState[deckName] || 0) + delta);
+    }
+
+    /* Section Tabs */
+    function openTab(tabName) {
+      document.querySelectorAll('.tag-btn').forEach(btn => {
+        const isTarget = btn.dataset.tab === tabName;
+        btn.classList.toggle('active', isTarget);
+        btn.setAttribute('aria-selected', isTarget ? 'true' : 'false');
+      });
+
+      document.querySelectorAll('.task-panel').forEach(panel => {
+        panel.classList.toggle('active', panel.dataset.panel === tabName);
+      });
+    }
+
+    /* Right / Wrong Button Toggle */
+    function setRwState(btn, val) {
+      const item = btn.closest('.q-item');
+      if (!item) return;
+      const rightBtn = item.querySelector('.rw-btn[data-val="right"]');
+      const wrongBtn = item.querySelector('.rw-btn[data-val="wrong"]');
+      const corrWrap = item.querySelector('.wrong-correction-wrap');
+      const corrInput = corrWrap ? corrWrap.querySelector('input[type="text"]') : null;
+
+      item.dataset.chosenRw = val;
+      if (rightBtn) rightBtn.classList.toggle('active-right', val === 'right');
+      if (wrongBtn) wrongBtn.classList.toggle('active-wrong', val === 'wrong');
+
+      if (corrWrap) {
+        corrWrap.classList.toggle('visible', val === 'wrong');
+      }
+      if (val === 'right' && corrInput) {
+        corrInput.value = '';
+      }
+      saveProgress();
+    }
+
+    /* Normalization: expands auxiliary & to be contractions/negatives, ignores commas & trailing periods */
+    function expandAuxiliaries(str) {
+      return str
+        .replace(/\bwon't\b/g, 'will not')
+        .replace(/\bshan't\b/g, 'shall not')
+        .replace(/\bcan't\b/g, 'can not')
+        .replace(/\bcannot\b/g, 'can not')
+        .replace(/([a-z]+)n't\b/g, (match, verb) => {
+          if (verb === 'do') return 'do not';
+          if (verb === 'does') return 'does not';
+          if (verb === 'did') return 'did not';
+          if (verb === 'is') return 'is not';
+          if (verb === 'are') return 'are not';
+          if (verb === 'was') return 'was not';
+          if (verb === 'were') return 'were not';
+          if (verb === 'have') return 'have not';
+          if (verb === 'has') return 'has not';
+          if (verb === 'had') return 'had not';
+          if (verb === 'will') return 'will not';
+          if (verb === 'would') return 'would not';
+          if (verb === 'could') return 'could not';
+          if (verb === 'should') return 'should not';
+          if (verb === 'must') return 'must not';
+          if (verb === 'need') return 'need not';
+          if (verb === 'dare') return 'dare not';
+          if (verb === 'ought') return 'ought not';
+          return `${verb} not`;
+        })
+        .replace(/\b([a-z]+)'m\b/g, '$1 am')
+        .replace(/\b([a-z]+)'re\b/g, '$1 are')
+        .replace(/\b([a-z]+)'ve\b/g, '$1 have')
+        .replace(/\b([a-z]+)'ll\b/g, '$1 will')
+        .replace(/\b([a-z]+)'s\b/g, (match, subj) => {
+          if (['he', 'she', 'it', 'what', 'who', 'that', 'there', 'here', 'wendy', 'lara', 'oliver', 'ben', 'rosie', 'sara', 'robert', 'jenny', 'mike', 'amy', 'nobody', 'somebody', 'everybody', 'someone', 'everyone', 'everything', 'something', 'nothing', 'this'].includes(subj)) {
+            return `${subj} is`;
+          }
+          return match;
+        })
+        .replace(/\b([a-z]+)'d(\s+)(not\s+)?([a-z]+)\b/g, (match, subj, sp, neg, nextWord) => {
+          const negPart = neg ? 'not ' : '';
+          const w = nextWord.toLowerCase();
+          const pastParticipleLike = /^(been|had|got|gotten|gone|done|seen|taken|given|known|shown|written|spoken|broken|chosen|driven|eaten|fallen|forgotten|forgiven|frozen|hidden|lain|ridden|risen|shaken|stolen|sworn|torn|woken|worn|found|heard|held|kept|left|lost|made|meant|met|paid|read|said|sent|sold|slept|spent|stood|taught|thought|told|understood|won|built|bought|brought|caught|felt|fought|sat|shot|sung|sunk|sprung|stung|struck|swept|swum|wept|wound|[a-z]+ed)$/.test(w);
+          const adverbBeforeParticiple = /^(always|never|already|just|ever|really|also|often|still|recently|finally|almost|hardly|scarcely|barely|probably|certainly|definitely|obviously|clearly|simply|merely)$/.test(w);
+          if (adverbBeforeParticiple || pastParticipleLike) {
+            return `${subj} had${sp}${negPart}${nextWord}`;
+          }
+          return `${subj} would${sp}${negPart}${nextWord}`;
+        })
+        .replace(/\b([a-z]+)'d\b/g, '$1 had')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function norm(str) {
+      const cleaned = (str || '')
+        .replace(/[’‘]/g, "'")
+        .replace(/,/g, ' ')
+        .trim()
+        .replace(/[.?!]+$/g, '')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .toLowerCase();
+      return expandAuxiliaries(cleaned);
+    }
+
+    function checkItem(item) {
+      const type = item.dataset.type;
+      const expectedRaw = item.dataset.answer;
+
+      if (type === 'rw-correction') {
+        const expectedRw = item.dataset.rw;
+        const chosenRw = item.dataset.chosenRw || '';
+        const corrInput = item.querySelector('.wrong-correction-wrap input[type="text"]');
+        const corrVal = norm(corrInput ? corrInput.value : '');
+
+        if (expectedRw === 'right') {
+          return {
+            answered: chosenRw !== '',
+            correct: chosenRw === 'right',
+            expectedDisplay: 'Right (✓)'
+          };
+        }
+
+        const validList = expectedRaw.split('|').map(norm);
+        const isCorrect = chosenRw === 'wrong' && corrVal !== '' && validList.includes(corrVal);
+        return {
+          answered: chosenRw !== '',
+          correct: isCorrect,
+          expectedDisplay: item.dataset.display || `Wrong — ${expectedRaw.split('|')[0]}`
+        };
+      }
+
+      const inp = item.querySelector('input[type="text"]');
+      const userVal = norm(inp ? inp.value : '');
+      const rawOptions = expectedRaw.split('|').map(s => s.trim()).filter(Boolean);
+      const validList = rawOptions.map(norm);
+      const isCorrect = userVal !== '' && validList.includes(userVal);
+      const alternatives = isCorrect
+        ? rawOptions.filter(opt => norm(opt) !== userVal)
+        : [];
+      const customDisplay = item.dataset.display || '';
+      return {
+        answered: userVal !== '',
+        correct: isCorrect,
+        expectedDisplay: customDisplay || rawOptions.join(' / '),
+        alsoPossible: customDisplay ? '' : (alternatives.length ? alternatives.join(' / ') : '')
+      };
+    }
+
+    function recalcParentFromActivities(panelId) {
+      const panel = document.getElementById(panelId);
+      if (!panel) return;
+      const acts = Array.from(panel.querySelectorAll('.activity-box'));
+      const totalItems = panel.querySelectorAll('.q-item').length;
+      const checkedActs = acts.filter(a => Object.prototype.hasOwnProperty.call(actScores, a.id));
+
+      if (!checkedActs.length) {
+        delete taskScores[panelId];
+        return;
+      }
+
+      let totalCorrect = 0;
+      checkedActs.forEach(a => {
+        totalCorrect += (actScores[a.id].correct / actScores[a.id].total) * a.querySelectorAll('.q-item').length;
+      });
+      taskScores[panelId] = totalItems ? (totalCorrect / totalItems) * 10 : 0;
+    }
+
+    function checkActivity(actId, skipSave, skipParentRecalc) {
+      const box = document.getElementById(actId);
+      if (!box) return;
+      const items = box.querySelectorAll('.q-item');
+      let correctCount = 0;
+
+      items.forEach(item => {
+        const res = checkItem(item);
+        const badge = item.querySelector('.badge-fb') || item.querySelector('.cloze-fb');
+        item.classList.remove('is-correct', 'is-wrong');
+
+        if (res.correct) {
+          item.classList.add('is-correct');
+          if (badge) {
+            badge.textContent = res.alsoPossible
+              ? `✓ Correct (Also possible: ${res.alsoPossible})`
+              : '✓ Correct';
+          }
+          correctCount++;
+        } else {
+          item.classList.add('is-wrong');
+          if (badge) badge.textContent = `✗ ${res.expectedDisplay}`;
+        }
+      });
+
+      const scoreEl = document.getElementById('score-' + actId);
+      if (scoreEl) scoreEl.textContent = `Score: ${correctCount} / ${items.length}`;
+      actScores[actId] = { correct: correctCount, total: items.length };
+
+      if (!skipParentRecalc) {
+        const parentId = box.dataset.parent;
+        if (parentId) recalcParentFromActivities(parentId);
+        updateResults();
+      }
+      if (!skipSave) saveProgress();
+    }
+
+    function resetActivity(actId, skipSave, skipParentRecalc) {
+      const box = document.getElementById(actId);
+      if (!box) return;
+      box.querySelectorAll('.q-item').forEach(item => {
+        item.classList.remove('is-correct', 'is-wrong');
+        const badge = item.querySelector('.badge-fb') || item.querySelector('.cloze-fb');
+        if (badge) badge.textContent = '';
+
+        item.querySelectorAll('select').forEach(s => s.selectedIndex = 0);
+        item.querySelectorAll('input[type="text"]').forEach(t => t.value = '');
+        item.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+
+        if (item.dataset.type === 'rw-correction') {
+          item.dataset.chosenRw = '';
+          item.querySelectorAll('.rw-btn').forEach(b => b.classList.remove('active-right', 'active-wrong'));
+          const corrWrap = item.querySelector('.wrong-correction-wrap');
+          if (corrWrap) corrWrap.classList.remove('visible');
+        }
+      });
+
+      const scoreEl = document.getElementById('score-' + actId);
+      if (scoreEl) scoreEl.textContent = '';
+      delete actScores[actId];
+
+      if (!skipParentRecalc) {
+        const parentId = box.dataset.parent;
+        if (parentId) recalcParentFromActivities(parentId);
+        updateResults();
+      }
+      if (!skipSave) saveProgress();
+    }
+
+    function updateResults() {
+      const completed = PRACTICE_IDS.filter(id => Object.prototype.hasOwnProperty.call(taskScores, id));
+      const pending = PRACTICE_IDS.length - completed.length;
+      const average = completed.length
+        ? completed.reduce((acc, id) => acc + taskScores[id], 0) / completed.length
+        : null;
+
+      document.getElementById('average-score').textContent =
+        average === null ? '— / 10' : `${average.toFixed(1)} / 10`;
+
+      const headerAverage = document.getElementById('header-average');
+      const headerProgressFill = document.getElementById('header-progress-fill');
+      const headerProgressTrack = document.getElementById('header-progress-track');
+      const headerStatus = completed.length < PRACTICE_IDS.length
+        ? 'Provisional'
+        : (average >= 6.5 ? 'Passed' : 'Not Passed');
+      const displayedAverage = average === null ? 0 : average;
+
+      headerAverage.textContent = `${displayedAverage.toFixed(1)} / 10 (${headerStatus})`;
+      headerProgressFill.style.width = `${Math.max(0, Math.min(100, displayedAverage * 10))}%`;
+      headerProgressTrack.setAttribute('aria-valuenow', displayedAverage.toFixed(1));
+
+      document.getElementById('completed-count').textContent = `${completed.length} / ${PRACTICE_IDS.length}`;
+      document.getElementById('pending-count').textContent = `${pending} / ${PRACTICE_IDS.length}`;
+
+      const status = document.getElementById('overall-status');
+      status.className = 'status-pill';
+      if (completed.length < PRACTICE_IDS.length) {
+        status.textContent = 'PROVISIONAL';
+      } else if (average >= 6.5) {
+        status.textContent = 'PASSED';
+        status.classList.add('pass');
+      } else {
+        status.textContent = 'NOT PASSED';
+        status.classList.add('fail');
+      }
+
+      PRACTICE_IDS.forEach(id => {
+        const statusCell = document.getElementById('status-' + id);
+        const scoreCell = document.getElementById('result-' + id);
+        if (Object.prototype.hasOwnProperty.call(taskScores, id)) {
+          statusCell.textContent = 'Completed';
+          statusCell.classList.add('done');
+          scoreCell.textContent = `${taskScores[id].toFixed(1)} / 10`;
+        } else {
+          statusCell.textContent = 'Pending';
+          statusCell.classList.remove('done');
+          scoreCell.textContent = '—';
+        }
+      });
+
+      updateSubmissionReceipt(average, headerStatus);
+      syncScorm(average, completed.length === PRACTICE_IDS.length);
+    }
+
+
+    function updateSubmissionReceipt(average, statusText) {
+      PRACTICE_IDS.forEach(id => {
+        const el = document.getElementById('receipt-score-' + id);
+        if (el) el.textContent = Object.prototype.hasOwnProperty.call(taskScores, id) ? `${taskScores[id].toFixed(1)} / 10` : 'Pending';
+      });
+      const avg = document.getElementById('receipt-average');
+      const status = document.getElementById('receipt-status');
+      if (avg) avg.textContent = average === null ? '— / 10' : `${average.toFixed(1)} / 10`;
+      if (status) status.textContent = (statusText || 'Provisional').toUpperCase();
+    }
+
+    function exportFullPDF() {
+      const now = new Date();
+      const dateEl = document.getElementById('receipt-date');
+      if (dateEl) dateEl.textContent = now.toLocaleString(undefined, { year:'numeric', month:'short', day:'2-digit', hour:'2-digit', minute:'2-digit' });
+      document.querySelectorAll('#sec-cond input, #sec-cond select, #sec-cond textarea, #sec-adv input, #sec-adv select, #sec-adv textarea').forEach(field => {
+        if (field.type === 'radio' || field.type === 'checkbox') {
+          if (!field.checked) return;
+          const span = document.createElement('span'); span.className='print-field-value'; span.textContent=field.value || 'Selected';
+          field.insertAdjacentElement('afterend', span); span.dataset.printGenerated='1'; return;
+        }
+        const span = document.createElement('span'); span.className='print-field-value';
+        span.textContent = field.tagName === 'SELECT' ? (field.selectedOptions[0]?.textContent || '—') : (field.value || '—');
+        field.insertAdjacentElement('afterend', span); field.classList.add('print-source'); field.dataset.printGenerated='1';
+      });
+      ['name','group'].forEach(key => {
+        const input=document.getElementById('receipt-student-'+key); if (!input) return;
+        let span=document.getElementById('receipt-print-'+key);
+        if (!span) { span=document.createElement('span'); span.id='receipt-print-'+key; span.className='receipt-print-value'; input.insertAdjacentElement('afterend',span); }
+        span.textContent=input.value || '—';
+      });
+      window.print();
+      setTimeout(() => { document.querySelectorAll('[data-print-generated="1"]').forEach(el => {
+        if (el.classList.contains('print-field-value')) el.remove(); else { el.classList.remove('print-source'); delete el.dataset.printGenerated; }
+      }); }, 1000);
+    }
+
+    /* Persistence (localStorage + SCORM 1.2 Hook Layer) */
+    function serializeState() {
+      const inputs = {};
+      PRACTICE_IDS.forEach(pid => {
+        const panel = document.getElementById(pid);
+        inputs[pid] = Array.from(panel.querySelectorAll('.q-item')).map(item => ({
+          texts: Array.from(item.querySelectorAll('input[type="text"]')).map(t => t.value),
+          rw: item.dataset.chosenRw || ''
+        }));
+      });
+      return { taskScores, actScores, inputs };
+    }
+
+    function saveProgress() {
+      const payload = JSON.stringify(serializeState());
+      try { localStorage.setItem(STORAGE_KEY, payload); } catch (e) {}
+      if (scormAPI) {
+        try {
+          scormAPI.LMSSetValue('cmi.suspend_data', payload);
+          scormAPI.LMSCommit('');
+        } catch (e) {}
+      }
+    }
+
+    function restoreProgress() {
+      let raw = null;
+      if (scormAPI) {
+        try { raw = scormAPI.LMSGetValue('cmi.suspend_data'); } catch (e) {}
+      }
+      if (!raw) {
+        try { raw = localStorage.getItem(STORAGE_KEY); } catch (e) {}
+      }
+      if (!raw) return;
+
+      try {
+        const data = JSON.parse(raw);
+        if (data.inputs) {
+          PRACTICE_IDS.forEach(pid => {
+            const panel = document.getElementById(pid);
+            const items = panel.querySelectorAll('.q-item');
+            (data.inputs[pid] || []).forEach((saved, idx) => {
+              const item = items[idx];
+              if (!item) return;
+              item.querySelectorAll('input[type="text"]').forEach((t, i) => {
+                if (saved.texts && saved.texts[i] !== undefined) t.value = saved.texts[i];
+              });
+              if (item.dataset.type === 'rw-correction' && saved.rw) {
+                const btn = item.querySelector(`.rw-btn[data-val="${saved.rw}"]`);
+                if (btn) setRwState(btn, saved.rw);
+                const corrInp = item.querySelector('.wrong-correction-wrap input[type="text"]');
+                if (corrInp && saved.texts && saved.texts[0] !== undefined) {
+                  corrInp.value = saved.texts[0];
+                }
+              }
+            });
+          });
+        }
+        if (data.actScores) {
+          Object.keys(data.actScores).forEach(aid => {
+            if (ACTIVITY_IDS.includes(aid)) checkActivity(aid, true, true);
+          });
+        }
+        PRACTICE_IDS.forEach(pid => recalcParentFromActivities(pid));
+      } catch (e) {}
+    }
+
+    /* Modular SCORM 1.2 Integration */
+    let scormAPI = null;
+    const sessionStart = Date.now();
+
+    function findScormAPI(win) {
+      let attempts = 0;
+      while (win && !win.API && win.parent && win.parent !== win && attempts < 10) {
+        attempts++;
+        win = win.parent;
+      }
+      return win && win.API ? win.API : null;
+    }
+
+    function initScorm() {
+      scormAPI = findScormAPI(window);
+      if (!scormAPI) return;
+      try {
+        scormAPI.LMSInitialize('');
+        scormAPI.LMSSetValue('cmi.core.score.min', '0');
+        scormAPI.LMSSetValue('cmi.core.score.max', '10');
+        const status = scormAPI.LMSGetValue('cmi.core.lesson_status');
+        if (!status || status === 'not attempted') {
+          scormAPI.LMSSetValue('cmi.core.lesson_status', 'incomplete');
+        }
+        scormAPI.LMSCommit('');
+      } catch (e) {}
+    }
+
+    function syncScorm(average, allDone) {
+      if (!scormAPI) return;
+      try {
+        if (average !== null) {
+          scormAPI.LMSSetValue('cmi.core.score.raw', average.toFixed(1));
+        }
+        const lessonStatus = !allDone ? 'incomplete' : (average >= 6.5 ? 'passed' : 'failed');
+        scormAPI.LMSSetValue('cmi.core.lesson_status', lessonStatus);
+        scormAPI.LMSCommit('');
+      } catch (e) {}
+    }
+
+    window.addEventListener('beforeunload', () => {
+      saveProgress();
+      if (scormAPI) {
+        try {
+          const secs = Math.floor((Date.now() - sessionStart) / 1000);
+          const hh = String(Math.floor(secs / 3600)).padStart(2, '0');
+          const mm = String(Math.floor((secs % 3600) / 60)).padStart(2, '0');
+          const ss = String(secs % 60).padStart(2, '0');
+          scormAPI.LMSSetValue('cmi.core.session_time', `${hh}:${mm}:${ss}`);
+          scormAPI.LMSSetValue('cmi.core.exit', 'suspend');
+          scormAPI.LMSFinish('');
+        } catch (e) {}
+      }
+    });
+
+    document.addEventListener('change', saveProgress);
+
+    initScorm();
+    restoreProgress();
+    updateResults();
+  </script>
+</body>
+</html>

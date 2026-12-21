@@ -1,0 +1,1663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Languages &amp; Communication — Advanced Vocabulary</title>
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #fff0f5 0%, #eef7ff 50%, #fff9e6 100%);
+      --surface: #ffffff;
+      --surface-soft: #fff7fa;
+      --ink: #1b1e2b;
+      --muted: #555c72;
+
+      /* Vivid Palette */
+      --violet: #6c2bd9;
+      --violet-dark: #4e1aa8;
+      --magenta: #ec4899;
+      --coral: #ff5a36;
+      --amber: #f59e0b;
+      --emerald: #10b981;
+      --sky: #0ea5e9;
+
+      --correct-bg: #dcfce7;
+      --correct-border: #16a34a;
+      --correct-text: #14532d;
+
+      --wrong-bg: #fee2e2;
+      --wrong-border: #ef4444;
+      --wrong-text: #7f1d1d;
+
+      --radius: 18px;
+      --shadow: 0 12px 32px rgba(78, 26, 168, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Segoe UI', Roboto, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-gradient);
+      color: var(--ink);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Header */
+    header {
+      position: relative;
+      z-index: 1;
+      background: linear-gradient(120deg, #6c2bd9 0%, #db2777 55%, #f97316 100%);
+      color: #ffffff;
+      padding: 2.5rem 1.5rem 2.25rem;
+      text-align: center;
+      box-shadow: 0 8px 28px rgba(108, 43, 217, 0.25);
+    }
+
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      flex-wrap: nowrap;
+    }
+
+    .header-text {
+      text-align: left;
+      flex: 0 1 auto;
+      min-width: 0;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      flex-wrap: nowrap;
+      justify-content: flex-end;
+      flex-shrink: 0;
+    }
+
+    .btn-pdf-download {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.8rem 1.2rem;
+      border-radius: 14px;
+      border: 1.5px solid #c4b5fd;
+      background: #ede9fe;
+      color: #4c1d95;
+      font-family: inherit;
+      font-size: 0.93rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(59, 7, 100, 0.16);
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-pdf-download:hover {
+      background: #ddd6fe;
+      border-color: #a78bfa;
+      transform: translateY(-1px);
+    }
+
+    .btn-pdf-download svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .header-progress {
+      flex: 0 0 320px;
+      min-width: 250px;
+      padding: 1rem 1.15rem;
+      border: 1.5px solid rgba(255,255,255,0.28);
+      border-radius: 16px;
+      background: rgba(255,255,255,0.13);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.12);
+      text-align: left;
+    }
+
+    .header-progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.65rem;
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .header-progress-score {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.28);
+    }
+
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #fde047, #ffffff);
+      transition: width 0.35s ease;
+    }
+
+    @media (max-width: 1024px) {
+      .header-inner { flex-wrap: wrap; justify-content: center; }
+      .header-text { text-align: center; flex-basis: 100%; }
+      .header-actions { flex-wrap: wrap; justify-content: center; }
+    }
+
+    @media (max-width: 640px) {
+      header h1 { white-space: normal; font-size: clamp(1.55rem, 6.2vw, 2.05rem); }
+      .header-actions { width: 100%; justify-content: center; }
+      .header-progress { flex: 1 1 100%; max-width: 420px; }
+      .header-progress-top { font-size: 0.86rem; }
+    }
+
+    .badge {
+      display: inline-block;
+      background: #fde047;
+      color: #3b0764;
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.28rem 0.8rem;
+      border-radius: 999px;
+      margin-bottom: 0.5rem;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: clamp(1.65rem, 2.8vw, 2.45rem);
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+    }
+
+    header .author {
+      margin-top: 0.35rem;
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: #fff1f2;
+    }
+
+    /* Main Container */
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 960px;
+      margin: 2rem auto 4rem;
+      padding: 0 1.25rem;
+    }
+
+    .print-only-meta {
+      display: none;
+    }
+
+    .print-answer-badge {
+      display: none;
+      margin-left: 0.35rem;
+      padding: 0.08rem 0.45rem;
+      border-radius: 6px;
+      background: #ede9fe;
+      color: #4c1d95;
+      font-weight: 800;
+      font-size: 0.9em;
+    }
+
+    /* Clickable Task Tags / Tabs */
+    .task-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .tag-btn {
+      flex: 1 1 165px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.85rem 1rem;
+      border-radius: 14px;
+      border: 2.5px solid transparent;
+      background: #ffffff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(27, 30, 43, 0.07);
+      transition: all 0.2s ease;
+    }
+
+    .tag-btn .tag-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      color: #ffffff;
+      font-size: 0.84rem;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .tag-btn[data-tab="activity-1"] .tag-num { background: #ec4899; }
+    .tag-btn[data-tab="activity-2"] .tag-num { background: #0ea5e9; }
+    .tag-btn[data-tab="activity-3"] .tag-num { background: #f97316; }
+    .tag-btn[data-tab="activity-4"] .tag-num { background: #10b981; }
+    .tag-btn[data-tab="results"] .tag-num { background: var(--violet); }
+
+    .tag-btn:hover {
+      transform: translateY(-2px);
+      border-color: #d8b4fe;
+    }
+
+    .tag-btn.active[data-tab="activity-1"] {
+      background: linear-gradient(135deg, #fdf2f8, #fce7f3);
+      border-color: #ec4899;
+      color: #9d174d;
+    }
+
+    .tag-btn.active[data-tab="activity-2"] {
+      background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+      border-color: #0ea5e9;
+      color: #075985;
+    }
+
+    .tag-btn.active[data-tab="activity-3"] {
+      background: linear-gradient(135deg, #fff7ed, #ffedd5);
+      border-color: #f97316;
+      color: #9a3412;
+    }
+
+    .tag-btn.active[data-tab="activity-4"] {
+      background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+      border-color: #10b981;
+      color: #065f46;
+    }
+
+    .tag-btn.active[data-tab="results"] {
+      background: linear-gradient(135deg, #f3e8ff, #fce7f3);
+      border-color: var(--violet);
+      color: var(--violet-dark);
+    }
+
+    /* Single Active Task Panel */
+    .task-panel {
+      display: none;
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      border-top: 6px solid var(--violet);
+      animation: fadeIn 0.22s ease;
+    }
+
+    .task-panel.active {
+      display: block;
+    }
+
+    .task-panel[data-panel="activity-1"] { border-top-color: #ec4899; }
+    .task-panel[data-panel="activity-2"] { border-top-color: #0ea5e9; }
+    .task-panel[data-panel="activity-3"] { border-top-color: #f97316; }
+    .task-panel[data-panel="activity-4"] { border-top-color: #10b981; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .panel-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      background: #faf5ff;
+      border: 1.5px solid #e9d5ff;
+      border-radius: 14px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .panel-banner h2 {
+      margin: 0;
+      font-size: 1.4rem;
+      color: var(--violet-dark);
+    }
+
+    .panel-banner p {
+      margin: 0.2rem 0 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Reference Box (Phrasal Verbs & Language Chunks Definitions) */
+    .ref-box {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 0.55rem 1.25rem;
+      background: linear-gradient(135deg, #fdf4ff, #eff6ff);
+      border: 1.5px solid #d8b4fe;
+      border-radius: 12px;
+      padding: 1rem 1.2rem;
+      margin: 0 0 1.35rem;
+      font-size: 0.93rem;
+    }
+
+    .ref-box div {
+      line-height: 1.45;
+    }
+
+    .ref-box strong {
+      color: #be185d;
+      margin-right: 0.25rem;
+    }
+
+    /* Question Items */
+    .q-list {
+      list-style: none;
+      padding: 0;
+      margin: 0.75rem 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .q-item {
+      background: #fafafa;
+      border: 1.5px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 0.85rem 1.1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      transition: all 0.2s ease;
+    }
+
+    .q-text {
+      flex: 1 1 430px;
+      font-size: 1rem;
+    }
+
+    .q-num {
+      font-weight: 900;
+      color: var(--violet);
+      margin-right: 0.35rem;
+    }
+
+    .target-word {
+      color: #db2777;
+      font-weight: 800;
+    }
+
+    select.gap-select {
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--violet-dark);
+      background: #ffffff;
+      border: 2px solid #c084fc;
+      border-radius: 8px;
+      padding: 0.25rem 0.65rem;
+      margin: 0 0.25rem;
+      cursor: pointer;
+    }
+
+    select.gap-select:focus {
+      outline: none;
+      border-color: var(--magenta);
+      box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.2);
+    }
+
+    /* Multiple Choice Pills (Activity 2 & Activity 4) */
+    .choice-pills {
+      display: inline-flex;
+      flex-wrap: wrap;
+      background: #f3e8ff;
+      padding: 3px;
+      border-radius: 9px;
+      margin: 0.15rem 0.25rem;
+      vertical-align: middle;
+      gap: 2px;
+    }
+
+    .choice-pills label {
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .choice-pills input[type="radio"] {
+      display: none;
+    }
+
+    .choice-pills input[type="radio"] + span {
+      display: inline-block;
+      padding: 0.2rem 0.68rem;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 0.93rem;
+      color: #4c1d95;
+      transition: all 0.15s ease;
+    }
+
+    .choice-pills input[type="radio"]:checked + span {
+      background: linear-gradient(135deg, #ec4899, #f97316);
+      color: #ffffff;
+    }
+
+    .choice-pills.colloc-pills {
+      background: #e0f2fe;
+    }
+
+    .choice-pills.colloc-pills input[type="radio"] + span {
+      color: #075985;
+    }
+
+    .choice-pills.colloc-pills input[type="radio"]:checked + span {
+      background: linear-gradient(135deg, #0284c7, #6c2bd9);
+      color: #ffffff;
+    }
+
+    /* Feedback States */
+    .q-item.is-correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+    }
+
+    .q-item.is-wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+    }
+
+    .badge-fb {
+      display: none;
+      font-size: 0.84rem;
+      font-weight: 800;
+      padding: 0.24rem 0.68rem;
+      border-radius: 7px;
+    }
+
+    .q-item.is-correct .badge-fb {
+      display: inline-block;
+      background: #bbf7d0;
+      color: var(--correct-text);
+    }
+
+    .q-item.is-wrong .badge-fb {
+      display: inline-block;
+      background: #fecaca;
+      color: var(--wrong-text);
+    }
+
+    /* Actions */
+    .action-bar {
+      margin-top: 1.5rem;
+      padding-top: 1.25rem;
+      border-top: 2px dashed #e5e7eb;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    button.action-btn {
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 800;
+      padding: 0.68rem 1.3rem;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.2s ease;
+    }
+
+    button.action-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-check {
+      background: linear-gradient(135deg, #6c2bd9, #ec4899);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(236, 72, 153, 0.3);
+    }
+
+    .btn-reset {
+      background: #f3f4f6;
+      color: #374151;
+      border: 1.5px solid #d1d5db;
+    }
+
+    .btn-reset-all {
+      background: #fff1f2;
+      color: #be123c;
+      border: 1.5px solid #fecdd3;
+    }
+
+    .score-text {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--violet-dark);
+    }
+
+    .results-heading-icon {
+      display: inline-block;
+      margin-right: 0.35em;
+      font-size: 0.9em;
+      vertical-align: 0.02em;
+    }
+
+    .results-tab-icon {
+      display: inline-block;
+      width: 1.15rem;
+      height: 1.15rem;
+      flex: 0 0 1.15rem;
+      vertical-align: middle;
+    }
+
+    /* Results Panel */
+    .results-panel {
+      border-top-color: var(--violet);
+    }
+    .results-intro {
+      color: var(--muted);
+      margin: 0.25rem 0 1.4rem;
+      font-size: 1.02rem;
+    }
+    .results-cards {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.5rem;
+    }
+    .result-card {
+      background: linear-gradient(135deg, #faf5ff, #fff7fa);
+      border: 1.5px solid #e9d5ff;
+      border-radius: 14px;
+      padding: 1rem 1.1rem;
+      min-width: 0;
+    }
+    .result-card:nth-child(2) { background: linear-gradient(135deg, #f0f9ff, #eff6ff); border-color: #bae6fd; }
+    .result-card:nth-child(3) { background: linear-gradient(135deg, #fff7ed, #fffbeb); border-color: #fed7aa; }
+    .result-card:nth-child(4) { background: linear-gradient(135deg, #fdf2f8, #fff1f2); border-color: #fbcfe8; }
+    .result-label {
+      display: block;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.045em;
+      text-transform: uppercase;
+      margin-bottom: 0.55rem;
+    }
+    .result-value {
+      display: block;
+      color: var(--ink);
+      font-size: clamp(1.35rem, 3vw, 1.8rem);
+      line-height: 1.2;
+      font-weight: 900;
+    }
+    .status-pill {
+      display: inline-block;
+      border-radius: 999px;
+      padding: 0.38rem 0.8rem;
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 0.9rem;
+      font-weight: 900;
+    }
+    .status-pill.pass { background: var(--correct-bg); color: var(--correct-text); }
+    .status-pill.fail { background: var(--wrong-bg); color: var(--wrong-text); }
+    .results-table-wrap { overflow-x: auto; }
+    .results-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 420px;
+    }
+    .results-table th, .results-table td {
+      text-align: left;
+      padding: 0.85rem 0.75rem;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .results-table th {
+      color: var(--violet-dark);
+      font-weight: 900;
+    }
+    .task-status { font-weight: 700; color: var(--muted); }
+    .task-status.done { color: var(--correct-text); }
+    .results-note {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin: 1rem 0 0;
+    }
+
+    /* Student Submission Receipt */
+    .student-receipt-box {
+      margin-top: 1.5rem;
+      background: #faf5ff;
+      border: 1.5px solid #d8b4fe;
+      border-radius: 14px;
+      padding: 1.2rem 1.35rem;
+    }
+
+    .student-receipt-box h4 {
+      margin: 0 0 0.85rem;
+      color: var(--violet-dark);
+      font-size: 1.05rem;
+      font-weight: 900;
+    }
+
+    .student-fields-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1rem;
+    }
+
+    .student-field-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .student-field-group input {
+      width: 100%;
+      padding: 0.55rem 0.75rem;
+      border: 1.5px solid #d8b4fe;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--ink);
+      background: #ffffff;
+    }
+
+    .receipt-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.65rem 1rem;
+      background: #ffffff;
+      border: 1px solid #e9d5ff;
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      font-size: 0.88rem;
+    }
+
+    .receipt-item span {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .receipt-item strong {
+      color: var(--violet-dark);
+      font-size: 0.94rem;
+    }
+
+    @media (max-width: 720px) {
+      .results-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 420px) {
+      .results-cards { grid-template-columns: 1fr 1fr; gap: 0.55rem; }
+      .result-card { padding: 0.8rem; }
+    }
+
+
+    html.printing-all-pages .task-panel,
+    html.printing-all-pages .task-panel.active {
+      display: block !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm 12mm 14mm 12mm;
+      }
+
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      html, body {
+        background: #ffffff !important;
+        overflow: visible !important;
+        height: auto !important;
+        font-size: 9.5pt;
+      }
+
+      header {
+        border-radius: 12px !important;
+        padding: 1.15rem 1.35rem !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      header h1 {
+        white-space: normal !important;
+      }
+
+      .header-actions,
+      .btn-pdf-download,
+      .task-tags,
+      .action-bar {
+        display: none !important;
+      }
+
+      .print-only-meta {
+        display: flex !important;
+        justify-content: space-between;
+        align-items: center;
+        background: #faf5ff;
+        border: 1px solid #d8b4fe;
+        border-radius: 10px;
+        padding: 0.55rem 0.9rem;
+        margin-bottom: 1rem;
+        font-size: 8.5pt;
+        font-weight: 700;
+        color: var(--violet-dark);
+      }
+
+      .container {
+        max-width: 100% !important;
+        margin: 0.8rem auto 0 !important;
+        padding: 0 !important;
+      }
+
+      .task-panel,
+      .task-panel.active {
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        box-shadow: none !important;
+        margin-bottom: 1.25rem !important;
+        padding: 1.25rem !important;
+        overflow: visible !important;
+        max-height: none !important;
+      }
+
+      .task-panel[data-panel="results"] {
+        break-before: page;
+        page-break-before: always;
+      }
+
+      select.gap-select {
+        display: none !important;
+      }
+
+      .print-answer-badge {
+        display: inline-block !important;
+      }
+
+      .q-item,
+      .ref-box,
+      .panel-banner,
+      .student-receipt-box,
+      .receipt-summary-grid,
+      .results-cards {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      p, .q-item {
+        orphans: 3;
+        widows: 3;
+      }
+
+      h1, h2, h3, h4 {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="header-text">
+        <div class="badge">Advanced Vocabulary</div>
+        <h1>Languages &amp; Communication</h1>
+        <div class="author">Blanca Climent Domínguez</div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn-pdf-download" onclick="exportWorkshopPDF()" title="Download complete worksheet and results as PDF">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Download PDF</span>
+        </button>
+        <div class="header-progress" aria-label="Overall vocabulary progress">
+          <div class="header-progress-top">
+            <span>Vocabulary Average:</span>
+            <span class="header-progress-score" id="header-average">0.0 / 10 (Provisional)</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-label="Average score out of 10" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="header-progress-track">
+            <div class="progress-fill" id="header-progress-fill"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="print-only-meta">
+      <span>Languages &amp; Communication — Advanced Vocabulary</span>
+      <span id="pdf-export-date"></span>
+    </div>
+
+    <!-- Clickable Task Tags -->
+    <div class="task-tags" role="tablist" aria-label="Choose an activity">
+      <button type="button" class="tag-btn active" data-tab="activity-1" role="tab" aria-selected="true" onclick="openTab('activity-1')">
+        <span class="tag-num">01</span>
+        <span>Activity 1</span>
+      </button>
+      <button type="button" class="tag-btn" data-tab="activity-2" role="tab" aria-selected="false" onclick="openTab('activity-2')">
+        <span class="tag-num">02</span>
+        <span>Activity 2</span>
+      </button>
+      <button type="button" class="tag-btn" data-tab="activity-3" role="tab" aria-selected="false" onclick="openTab('activity-3')">
+        <span class="tag-num">03</span>
+        <span>Activity 3</span>
+      </button>
+      <button type="button" class="tag-btn" data-tab="activity-4" role="tab" aria-selected="false" onclick="openTab('activity-4')">
+        <span class="tag-num">04</span>
+        <span>Activity 4</span>
+      </button>
+      <button type="button" class="tag-btn results-tab" data-tab="results" role="tab" aria-selected="false" onclick="openTab('results')">
+        <svg class="results-tab-icon" aria-hidden="true" viewBox="0 0 24 24" focusable="false">
+          <path d="M4 19.5h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          <rect x="5" y="11" width="3.5" height="8" rx="1" fill="#ec4899"/>
+          <rect x="10.25" y="6.5" width="3.5" height="12.5" rx="1" fill="#0ea5e9"/>
+          <rect x="15.5" y="3.5" width="3.5" height="15.5" rx="1" fill="#f97316"/>
+        </svg>
+        <span>Results Panel</span>
+      </button>
+    </div>
+
+    <!-- ACTIVITY 1 PANEL -->
+    <div class="task-panel active" data-panel="activity-1" id="activity-1" role="tabpanel">
+      <div class="panel-banner">
+        <div>
+          <h2>Activity 1 — Phrasal Verbs</h2>
+          <p>Fill in the appropriate phrasal verb in the correct form.</p>
+        </div>
+      </div>
+
+      <div class="ref-box" aria-label="Phrasal verbs definitions">
+        <div><strong>act on:</strong> do whatever is advised/suggested</div>
+        <div><strong>answer (sb) back (informal):</strong> respond rudely to sb</div>
+        <div><strong>answer to:</strong> be under the command of sb/ have the characteristics described</div>
+        <div><strong>back up:</strong> support/confirm</div>
+        <div><strong>be getting at sth:</strong> say/mean</div>
+        <div><strong>bear with:</strong> be patient</div>
+        <div><strong>go into sth:</strong> discus or explain sth carefully in detail</div>
+        <div><strong>go on:</strong> talk for a long time</div>
+        <div><strong>own up:</strong> confess, say that you did something</div>
+        <div><strong>slip out:</strong> say accidentally without meaning to</div>
+        <div><strong>stick up for sb/sth:</strong> defend/support</div>
+      </div>
+
+      <ol class="q-list" id="list-activity-1"></ol>
+
+      <div class="action-bar">
+        <div class="btn-row">
+          <button type="button" class="action-btn btn-check" onclick="checkPanel('activity-1')">Check Answers</button>
+          <button type="button" class="action-btn btn-reset" onclick="resetPanel('activity-1')">Reset</button>
+        </div>
+        <div class="score-text" id="score-activity-1"></div>
+      </div>
+    </div>
+
+    <!-- ACTIVITY 2 PANEL -->
+    <div class="task-panel" data-panel="activity-2" id="activity-2" role="tabpanel">
+      <div class="panel-banner">
+        <div>
+          <h2>Activity 2 — Collocations</h2>
+          <p>Choose which words DO NOT often collocate with the ones in colour.</p>
+        </div>
+      </div>
+
+      <ol class="q-list" id="list-activity-2"></ol>
+
+      <div class="action-bar">
+        <div class="btn-row">
+          <button type="button" class="action-btn btn-check" onclick="checkPanel('activity-2')">Check Answers</button>
+          <button type="button" class="action-btn btn-reset" onclick="resetPanel('activity-2')">Reset</button>
+        </div>
+        <div class="score-text" id="score-activity-2"></div>
+      </div>
+    </div>
+
+    <!-- ACTIVITY 3 PANEL -->
+    <div class="task-panel" data-panel="activity-3" id="activity-3" role="tabpanel">
+      <div class="panel-banner">
+        <div>
+          <h2>Activity 3 — Language Chunks</h2>
+          <p>Fill in the correct phrase.</p>
+        </div>
+      </div>
+
+      <div class="ref-box" aria-label="Language chunks definitions">
+        <div><strong>all things considered:</strong> taking everything into account</div>
+        <div><strong>all/just the same:</strong> despite this/what has been said</div>
+        <div><strong>be all set (to do sth):</strong> ready</div>
+        <div><strong>come to think of it:</strong> when you remember sth</div>
+        <div><strong>for one thing:</strong> one of the reasons is</div>
+        <div><strong>I told you so:</strong> I was right about sth</div>
+        <div><strong>on hold:</strong> paused, to be done later</div>
+        <div><strong>once and for all:</strong> completely, for the last time</div>
+        <div><strong>so to speak:</strong> not meant exactly as you are saying it</div>
+        <div><strong>take it from me:</strong> accept it as the truth because I know</div>
+        <div><strong>in a sense:</strong> in a certain/one way</div>
+        <div><strong>in all probability:</strong> very likely</div>
+      </div>
+
+      <ol class="q-list" id="list-activity-3"></ol>
+
+      <div class="action-bar">
+        <div class="btn-row">
+          <button type="button" class="action-btn btn-check" onclick="checkPanel('activity-3')">Check Answers</button>
+          <button type="button" class="action-btn btn-reset" onclick="resetPanel('activity-3')">Reset</button>
+        </div>
+        <div class="score-text" id="score-activity-3"></div>
+      </div>
+    </div>
+
+    <!-- ACTIVITY 4 PANEL -->
+    <div class="task-panel" data-panel="activity-4" id="activity-4" role="tabpanel">
+      <div class="panel-banner">
+        <div>
+          <h2>Activity 4 — Idioms</h2>
+          <p>Choose the correct option. Use your dictionary to help you.</p>
+        </div>
+      </div>
+
+      <ol class="q-list" id="list-activity-4"></ol>
+
+      <div class="action-bar">
+        <div class="btn-row">
+          <button type="button" class="action-btn btn-check" onclick="checkPanel('activity-4')">Check Answers</button>
+          <button type="button" class="action-btn btn-reset" onclick="resetPanel('activity-4')">Reset</button>
+        </div>
+        <div class="score-text" id="score-activity-4"></div>
+      </div>
+    </div>
+
+    <!-- RESULTS PANEL -->
+    <div class="task-panel results-panel" data-panel="results" id="results" role="tabpanel">
+      <div class="panel-banner">
+        <div>
+          <h2><span class="results-heading-icon" aria-hidden="true">📊</span> Results Panel</h2>
+          <p>Track your progress across the four activities.</p>
+        </div>
+        <button type="button" class="action-btn btn-reset-all" onclick="resetAllActivities()">Reset All</button>
+      </div>
+      <p class="results-intro">Your provisional average is calculated across completed activities only. A final average of 6.5 or higher is required to pass.</p>
+
+      <div class="results-cards" aria-live="polite">
+        <div class="result-card">
+          <span class="result-label">Average score</span>
+          <strong class="result-value" id="average-score">— / 10</strong>
+        </div>
+        <div class="result-card">
+          <span class="result-label">Completed</span>
+          <strong class="result-value" id="completed-count">0 / 4</strong>
+        </div>
+        <div class="result-card">
+          <span class="result-label">Pending</span>
+          <strong class="result-value" id="pending-count">4 / 4</strong>
+        </div>
+        <div class="result-card">
+          <span class="result-label">Status</span>
+          <strong class="result-value"><span class="status-pill" id="overall-status">PROVISIONAL</span></strong>
+        </div>
+      </div>
+
+      <div class="results-table-wrap">
+        <table class="results-table">
+          <thead>
+            <tr><th>Activity</th><th>Status</th><th>Score (/ 10)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Activity 1 — Phrasal Verbs</td><td class="task-status" id="status-activity-1">Pending</td><td id="result-activity-1">—</td></tr>
+            <tr><td>Activity 2 — Collocations</td><td class="task-status" id="status-activity-2">Pending</td><td id="result-activity-2">—</td></tr>
+            <tr><td>Activity 3 — Language Chunks</td><td class="task-status" id="status-activity-3">Pending</td><td id="result-activity-3">—</td></tr>
+            <tr><td>Activity 4 — Idioms</td><td class="task-status" id="status-activity-4">Pending</td><td id="result-activity-4">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="results-note">Your results are updated whenever you select <strong>Check Answers</strong> in an activity. Resetting an activity removes its result from this panel.</p>
+
+      <div class="student-receipt-box" id="student-receipt-panel">
+        <h4>📝 Student Submission Receipt</h4>
+        <div class="student-fields-grid">
+          <div class="student-field-group">
+            <label for="student-name-input">Student Full Name</label>
+            <input type="text" id="student-name-input" placeholder="e.g. Ana García López" oninput="updateStudentReceipt()">
+          </div>
+          <div class="student-field-group">
+            <label for="student-group-input">Group / Class (Optional)</label>
+            <input type="text" id="student-group-input" placeholder="e.g. C1.2A - Evening" oninput="updateStudentReceipt()">
+          </div>
+        </div>
+        <div class="receipt-summary-grid">
+          <div class="receipt-item">
+            <span>Student</span>
+            <strong id="rec-student-name">Not specified</strong>
+          </div>
+          <div class="receipt-item">
+            <span>Group</span>
+            <strong id="rec-student-group">—</strong>
+          </div>
+          <div class="receipt-item">
+            <span>Activities 1–4</span>
+            <strong id="rec-tasks-breakdown">-- / -- / -- / --</strong>
+          </div>
+          <div class="receipt-item">
+            <span>Average &amp; Status</span>
+            <strong id="rec-avg-status">0.0 / 10 (PROVISIONAL)</strong>
+          </div>
+          <div class="receipt-item">
+            <span>Date &amp; Time</span>
+            <strong id="rec-timestamp">—</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    /* ==========================================================================
+       1. EXERCISE CONTENT & EXACT PDF ANSWER KEYS
+       ========================================================================== */
+    const WORKSHEET_ID = 'c1_vocab_languages_communication_v1';
+    const PANEL_IDS = ['activity-1', 'activity-2', 'activity-3', 'activity-4'];
+
+    const ACTIVITY_1_OPTIONS = [
+      'was getting at',
+      'act on',
+      'stuck up for',
+      'answers to',
+      'back up',
+      'slip out',
+      'own up',
+      'went on',
+      'answering back',
+      'bear with',
+      'went into'
+    ];
+
+    const ACTIVITY_1_ITEMS = [
+      { id: 'a1q1', before: 'You knew exactly what I ', after: ' so there was no need for you to pretend you didn’t understand.', answer: 'was getting at' },
+      { id: 'a1q2', before: 'The Prime Minister said that she would speak to her advisors and then ', after: ' their advice.', answer: 'act on' },
+      { id: 'a1q3', before: 'I didn’t agree with what he did, but I ', after: ' his right to do it.', answer: 'stuck up for' },
+      { id: 'a1q4', before: 'The plant manager ', after: ' the head of the company.', answer: 'answers to' },
+      { id: 'a1q5', before: 'I was prepared to ', after: ' her story because I knew it was the truth.', answer: 'back up' },
+      { id: 'a1q6', before: 'She most likely just let the word ', after: ' because she doesn’t like dancing.', answer: 'slip out' },
+      { id: 'a1q7', before: 'When you are in the wrong, you ', after: ' and face the consequences.', answer: 'own up' },
+      { id: 'a1q8', before: 'He ', after: ' for ages about his own experience and asked me questions that had nothing to do with the job I was applying for.', answer: 'went on' },
+      { id: 'a1q9', before: 'I was always in trouble for ', after: ' when I was at school.', answer: 'answering back' },
+      { id: 'a1q10', before: 'If you can ', after: ' me a little longer, I’ll try to explain the reasons behind our actions.', answer: 'bear with' },
+      { id: 'a1q11', before: 'Today millionaire Alex Baldwin stunned viewers when he ', after: ' great detail about how he had once survived by begging on the streets.', answer: 'went into' }
+    ];
+
+    const ACTIVITY_2_ITEMS = [
+      { id: 'a2q1', before: 'You ', options: ['pay', 'make', 'give', 'say'], after: ' somebody a <span class="target-word">compliment</span>.', answer: 'say' },
+      { id: 'a2q2', before: 'You ', options: ['jump to', 'come to', 'take', 'reach'], after: ' a <span class="target-word">conclusion</span>.', answer: 'take' },
+      { id: 'a2q3', before: 'You ', options: ['pay', 'decide', 'give', 'offer'], after: ' <span class="target-word">tribute</span> to somebody.', answer: 'decide' },
+      { id: 'a2q4', before: 'You ', options: ['straighten', 'change', 'broaden', 'exercise'], after: ' your <span class="target-word">mind</span>.', answer: 'straighten' },
+      { id: 'a2q5', before: 'You ', options: ['issue', 'make', 'bear', 'reject'], after: ' a <span class="target-word">plea</span>.', answer: 'bear' },
+      { id: 'a2q6', before: 'You <span class="target-word">voice</span> ', options: ['opinions', 'fears', 'worries', 'laughter'], after: ' about something.', answer: 'laughter' },
+      { id: 'a2q7', before: 'This is a ', options: ['painful', 'heavy', 'constant', 'stark'], after: ' <span class="target-word">reminder</span>.', answer: 'heavy' },
+      { id: 'a2q8', before: 'You <span class="target-word">venture</span> ', options: ['about', 'beyond', 'into'], after: ' something', answer: 'about' },
+      { id: 'a2q9', before: 'You <span class="target-word">boast about</span> ', options: ['success', 'accomplishments', 'promotions', 'problems'], after: '', answer: 'problems' },
+      { id: 'a2q10', before: 'You can be <span class="target-word">in dispute</span> with somebody over ', options: ['ownership', 'rights', 'happiness', 'contract terms'], after: '.', answer: 'happiness' },
+      { id: 'a2q11', before: 'You show ', options: ['less', 'more', 'a', 'no'], after: ' <span class="target-word">consideration</span> for something.', answer: 'a' }
+    ];
+
+    const ACTIVITY_3_OPTIONS = [
+      'I told you so',
+      'so to speak',
+      'just the same',
+      'on hold',
+      'Come to think of it',
+      'all things considered',
+      'in a sense',
+      'once and for all',
+      'For one thing',
+      'take it from me',
+      'all set',
+      'in all probability'
+    ];
+
+    const ACTIVITY_3_ITEMS = [
+      { id: 'a3q1', before: 'I hate being able to say \'', after: '\', but I\'m afraid I\'ve been warning you about this for some time.', answer: 'I told you so' },
+      { id: 'a3q2', before: 'If we are going to be successful, we need to go that extra mile, ', after: '.', answer: 'so to speak' },
+      { id: 'a3q3', before: 'I know she meant well but it was the wrong thing to do ', after: '.', answer: 'just the same' },
+      { id: 'a3q4', before: 'The recording of their new song has been put ', after: ' until they find a new drummer.', answer: 'on hold' },
+      { id: 'a3q5', before: 'I don\'t look good first thing in the morning. ', after: ', nobody does.', answer: 'Come to think of it' },
+      { id: 'a3q6', before: 'His positioning needs to improve, but ', after: ', he\'s been a very impressive player this year.', answer: 'all things considered' },
+      { id: 'a3q7', before: 'She had also decided that, ', after: ', her student life was a waste of time.', answer: 'in a sense' },
+      { id: 'a3q8', before: 'A universal health care plan would solve the country\'s health care problems ', after: '.', answer: 'once and for all' },
+      { id: 'a3q9', before: 'I hate discussing the lives of celebrities with people. ', after: ', it\'s totally boring.', answer: 'For one thing' },
+      { id: 'a3q10', before: 'That is not going to work here. And you can ', after: '. I\'ve been doing this for over twenty years.', answer: 'take it from me' },
+      { id: 'a3q11', before: 'I was ', after: ' to go to London on the train. I had my ticket, a packed lunch and a good book.', answer: 'all set' },
+      { id: 'a3q12', before: 'The popularity of chess has fluctuated, and ', after: ' will continue to do so.', answer: 'in all probability' }
+    ];
+
+    const ACTIVITY_4_ITEMS = [
+      { id: 'a4q1', before: 'Instead of just sitting there feeling guilty, why not talk about it and get it off your ', options: ['brain', 'chest'], after: '?', answer: 'chest' },
+      { id: 'a4q2', before: 'It was always a ', options: ['bone', 'person'], after: ' of contention in our relationship. She saw nothing wrong with it, but I didn’t like it at all.', answer: 'bone' },
+      { id: 'a4q3', before: 'To put the record ', options: ['up', 'straight'], after: ', she sent them an email giving a full explanation.', answer: 'straight' },
+      { id: 'a4q4', before: 'The company have implemented pay rises ', options: ['over', 'across'], after: ' the board.', answer: 'across' },
+      { id: 'a4q5', before: 'I’m glad to be out and ', options: ['about', 'around'], after: ' in the sunshine rather than being cooped up in bed.', answer: 'about' },
+      { id: 'a4q6', before: 'I can’t explain now. But don’t worry, Ian will put you in the ', options: ['picture', 'frame'], after: '.', answer: 'picture' },
+      { id: 'a4q7', before: 'The hospital staff are all on the ', options: ['roll', 'ball'], after: ' and managing to get everyone taken care of as efficiently as possible.', answer: 'ball' },
+      { id: 'a4q8', before: 'When Dad was diagnosed with Alzheimer’s disease Mum was beside herself ', options: ['with', 'in'], after: ' worry.', answer: 'with' },
+      { id: 'a4q9', before: 'To all intents and ', options: ['purposes', 'reasons'], after: ', it is a vacuum, especially compared to the atmosphere of Earth.', answer: 'purposes' },
+      { id: 'a4q10', before: 'This has been a nightmare, to ', options: ['tell', 'say'], after: ' the least, and I think their behaviour should be made illegal.', answer: 'say' },
+      { id: 'a4q11', before: 'The way you treat your pets speaks ', options: ['tones', 'volumes'], after: ' about your character.', answer: 'volumes' },
+      { id: 'a4q12', before: 'She’s an expert, she knows the subject inside ', options: ['over', 'out'], after: '.', answer: 'out' },
+      { id: 'a4q13', before: 'There is a security risk and the area is out of ', options: ['bounds', 'limits'], after: ' to the public and the media.', answer: 'bounds' },
+      { id: 'a4q14', before: 'A new one is out of the ', options: ['question', 'discussion'], after: ' as I can’t afford it. It might be cheaper to buy used.', answer: 'question' },
+      { id: 'a4q15', before: 'We can expect tax cuts once the budget is back in the ', options: ['dark', 'black'], after: '.', answer: 'black' },
+      { id: 'a4q16', before: 'Susan, you of ', options: ['all', 'every'], after: ' people should know that I don’t eat meat.', answer: 'all' },
+      { id: 'a4q17', before: 'In this downturn everyone except the very rich has to tighten their ', options: ['belt', 'trousers'], after: '.', answer: 'belt' },
+      { id: 'a4q18', before: 'Time flies here. Days turn into weeks and ', options: ['until', 'before'], after: ' you know it, it’s December.', answer: 'before' },
+      { id: 'a4q19', before: 'This has been going on too long, it’s about time we ', options: ['cleared', 'cleaned'], after: ' the air.', answer: 'cleared' }
+    ];
+
+    /* ==========================================================================
+       2. RENDERING HELPERS
+       ========================================================================== */
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderSelectList(listId, items, optionsList, labelPrefix) {
+      const container = document.getElementById(listId);
+      container.innerHTML = items.map((item, idx) => {
+        const optsHtml = optionsList.map(opt =>
+          `<option value="${escapeHtml(opt)}">${escapeHtml(opt)}</option>`
+        ).join('');
+        return `
+          <li class="q-item" data-qid="${item.id}" data-answer="${escapeHtml(item.answer)}">
+            <div class="q-text">
+              <span class="q-num">${idx + 1}.</span>${item.before}<select class="gap-select" aria-label="${labelPrefix} Question ${idx + 1}" onchange="handleInputChange('${item.id}', this.value)">
+                <option value="">— select —</option>
+                ${optsHtml}
+              </select><span class="print-answer-badge" data-print-for="${item.id}">[unanswered]</span>${item.after}
+            </div>
+            <span class="badge-fb"></span>
+          </li>
+        `;
+      }).join('');
+    }
+
+    function renderRadioList(listId, items, labelPrefix, extraPillClass) {
+      const container = document.getElementById(listId);
+      container.innerHTML = items.map((item, idx) => {
+        const pillsHtml = item.options.map(opt => `
+          <label>
+            <input type="radio" name="${item.id}" value="${escapeHtml(opt)}" onchange="handleInputChange('${item.id}', this.value)">
+            <span>${escapeHtml(opt)}</span>
+          </label>
+        `).join('');
+        return `
+          <li class="q-item" data-qid="${item.id}" data-answer="${escapeHtml(item.answer)}">
+            <div class="q-text">
+              <span class="q-num">${idx + 1}.</span>${item.before}<span class="choice-pills ${extraPillClass || ''}" role="group" aria-label="${labelPrefix} Question ${idx + 1}">${pillsHtml}</span>${item.after}
+            </div>
+            <span class="badge-fb"></span>
+          </li>
+        `;
+      }).join('');
+    }
+
+    /* ==========================================================================
+       3. SCORM 1.2 & LOCALSTORAGE PERSISTENCE LAYER
+       ========================================================================== */
+    const ScormBridge = (() => {
+      let api = null;
+      let initialized = false;
+      const startTime = Date.now();
+
+      function findAPI(win) {
+        let attempts = 0;
+        while (win && !win.API && win.parent && win.parent !== win && attempts < 10) {
+          attempts++;
+          win = win.parent;
+        }
+        return win && win.API ? win.API : null;
+      }
+
+      function init() {
+        try {
+          api = findAPI(window) || (window.opener ? findAPI(window.opener) : null);
+          if (api && typeof api.LMSInitialize === 'function') {
+            const res = api.LMSInitialize('');
+            initialized = (res === 'true' || res === true);
+          }
+        } catch (e) {
+          initialized = false;
+        }
+        return initialized;
+      }
+
+      function formatSessionTime(ms) {
+        const totalSec = Math.max(0, Math.floor(ms / 1000));
+        const hrs = String(Math.floor(totalSec / 3600)).padStart(2, '0');
+        const mins = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
+        const secs = String(totalSec % 60).padStart(2, '0');
+        return `${hrs}:${mins}:${secs}`;
+      }
+
+      function loadSuspendData() {
+        if (initialized && api) {
+          try {
+            const raw = api.LMSGetValue('cmi.suspend_data');
+            if (raw) return JSON.parse(raw);
+          } catch (e) {}
+        }
+        try {
+          const local = localStorage.getItem(WORKSHEET_ID);
+          return local ? JSON.parse(local) : null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function saveProgress(stateObj, summary) {
+        const serialized = JSON.stringify(stateObj);
+        try {
+          localStorage.setItem(WORKSHEET_ID, serialized);
+        } catch (e) {}
+
+        if (initialized && api) {
+          try {
+            api.LMSSetValue('cmi.suspend_data', serialized);
+            api.LMSSetValue('cmi.core.score.min', '0');
+            api.LMSSetValue('cmi.core.score.max', '10');
+            api.LMSSetValue('cmi.core.score.raw', summary.rawScore.toFixed(1));
+            api.LMSSetValue('cmi.core.session_time', formatSessionTime(Date.now() - startTime));
+
+            if (summary.allCompleted) {
+              api.LMSSetValue('cmi.core.lesson_status', summary.rawScore >= 6.5 ? 'passed' : 'failed');
+              api.LMSSetValue('cmi.core.exit', '');
+            } else {
+              api.LMSSetValue('cmi.core.lesson_status', 'incomplete');
+              api.LMSSetValue('cmi.core.exit', 'suspend');
+            }
+            api.LMSCommit('');
+          } catch (e) {}
+        }
+      }
+
+      function finish() {
+        if (initialized && api) {
+          try {
+            api.LMSSetValue('cmi.core.session_time', formatSessionTime(Date.now() - startTime));
+            api.LMSCommit('');
+            api.LMSFinish('');
+            initialized = false;
+          } catch (e) {}
+        }
+      }
+
+      return { init, loadSuspendData, saveProgress, finish };
+    })();
+
+    /* ==========================================================================
+       4. APPLICATION STATE, GRADING & RESULTS PANEL LOGIC
+       ========================================================================== */
+    let appState = {
+      activeTab: 'activity-1',
+      answers: {},
+      checked: {},
+      scores: {}
+    };
+
+    function persistState() {
+      const completed = PANEL_IDS.filter(id => Object.prototype.hasOwnProperty.call(appState.scores, id));
+      const avg = completed.length
+        ? completed.reduce((sum, id) => sum + appState.scores[id], 0) / completed.length
+        : 0;
+
+      ScormBridge.saveProgress(appState, {
+        allCompleted: completed.length === PANEL_IDS.length,
+        rawScore: avg
+      });
+    }
+
+    function openTab(tabName) {
+      appState.activeTab = tabName;
+      document.querySelectorAll('.tag-btn').forEach(btn => {
+        const isTarget = btn.dataset.tab === tabName;
+        btn.classList.toggle('active', isTarget);
+        btn.setAttribute('aria-selected', isTarget ? 'true' : 'false');
+      });
+
+      document.querySelectorAll('.task-panel').forEach(panel => {
+        panel.classList.toggle('active', panel.dataset.panel === tabName);
+      });
+      persistState();
+    }
+
+    function handleInputChange(qid, value) {
+      appState.answers[qid] = value;
+      syncPrintAnswers();
+      persistState();
+    }
+
+    function syncPrintAnswers() {
+      document.querySelectorAll('.q-item').forEach(item => {
+        const qid = item.dataset.qid;
+        const badge = item.querySelector('.print-answer-badge');
+        if (!badge) return;
+        const select = item.querySelector('select');
+        const val = select ? select.value : (appState.answers[qid] || '');
+        badge.textContent = val ? val : '[unanswered]';
+      });
+    }
+
+    function evaluatePanel(panelId, shouldSave) {
+      const panel = document.getElementById(panelId);
+      const items = panel.querySelectorAll('.q-item');
+      let correctCount = 0;
+
+      items.forEach(item => {
+        const expected = String(item.dataset.answer || '').trim();
+        const badge = item.querySelector('.badge-fb');
+        const select = item.querySelector('select');
+        const checkedRadio = item.querySelector('input[type="radio"]:checked');
+        const rawChosen = select ? select.value : (checkedRadio ? checkedRadio.value : '');
+        const chosen = String(rawChosen || '').trim();
+
+        item.classList.remove('is-correct', 'is-wrong');
+
+        if (chosen === expected) {
+          item.classList.add('is-correct');
+          badge.textContent = '✓ Correct';
+          correctCount++;
+        } else {
+          item.classList.add('is-wrong');
+          badge.textContent = chosen
+            ? `✗ Answer: ${expected}`
+            : `• Unanswered — Answer: ${expected}`;
+        }
+      });
+
+      const scoreOutOf10 = (correctCount / items.length) * 10;
+      const scoreEl = document.getElementById('score-' + panelId);
+      scoreEl.textContent = `Score: ${correctCount} / ${items.length} (${scoreOutOf10.toFixed(1)} / 10)`;
+
+      appState.checked[panelId] = true;
+      appState.scores[panelId] = scoreOutOf10;
+      updateResults();
+
+      if (shouldSave) {
+        persistState();
+      }
+    }
+
+    function checkPanel(panelId) {
+      evaluatePanel(panelId, true);
+    }
+
+    function updateStudentReceipt() {
+      const completed = PANEL_IDS.filter(id => Object.prototype.hasOwnProperty.call(appState.scores, id));
+      const average = completed.length
+        ? completed.reduce((total, id) => total + appState.scores[id], 0) / completed.length
+        : 0;
+      const statusLabel = completed.length < PANEL_IDS.length
+        ? 'PROVISIONAL'
+        : (average >= 6.5 ? 'PASSED' : 'NOT PASSED');
+
+      const nameInput = document.getElementById('student-name-input');
+      const groupInput = document.getElementById('student-group-input');
+      const studentName = nameInput ? nameInput.value.trim() : '';
+      const studentGroup = groupInput ? groupInput.value.trim() : '';
+
+      const fmt = id => Object.prototype.hasOwnProperty.call(appState.scores, id)
+        ? appState.scores[id].toFixed(1)
+        : '--';
+
+      const recName = document.getElementById('rec-student-name');
+      const recGroup = document.getElementById('rec-student-group');
+      const recTasks = document.getElementById('rec-tasks-breakdown');
+      const recAvg = document.getElementById('rec-avg-status');
+      const recTime = document.getElementById('rec-timestamp');
+
+      if (recName) recName.textContent = studentName || 'Not specified';
+      if (recGroup) recGroup.textContent = studentGroup || '—';
+      if (recTasks) recTasks.textContent = PANEL_IDS.map(fmt).join(' / ');
+      if (recAvg) recAvg.textContent = `${average.toFixed(1)} / 10 (${statusLabel})`;
+      if (recTime) {
+        if (completed.length > 0 || studentName) {
+          recTime.textContent = new Date().toLocaleString('en-GB', {
+            day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'
+          });
+        } else {
+          recTime.textContent = '—';
+        }
+      }
+    }
+
+    function syncPrintReceipt() {
+      updateResults();
+      updateStudentReceipt();
+      syncPrintAnswers();
+      const dateEl = document.getElementById('pdf-export-date');
+      if (dateEl) {
+        dateEl.textContent = 'Exported: ' + new Date().toLocaleDateString('en-GB', {
+          day: '2-digit', month: 'short', year: 'numeric'
+        });
+      }
+      document.querySelectorAll('input[type="text"]').forEach(inp => {
+        inp.setAttribute('value', inp.value);
+      });
+    }
+
+    function cleanupPrintMode() {
+      document.documentElement.classList.remove('printing-all-pages');
+    }
+
+    function exportWorkshopPDF() {
+      syncPrintReceipt();
+      document.documentElement.classList.add('printing-all-pages');
+      window.addEventListener('afterprint', cleanupPrintMode, { once: true });
+      setTimeout(cleanupPrintMode, 4000);
+      try {
+        window.print();
+      } catch (err) {
+        cleanupPrintMode();
+        alert('No se pudo abrir el diálogo de impresión/PDF automáticamente. Usa Ctrl+P / Cmd+P y elige "Guardar como PDF".');
+      }
+    }
+
+    function updateResults() {
+      const completed = PANEL_IDS.filter(id => Object.prototype.hasOwnProperty.call(appState.scores, id));
+      const pending = PANEL_IDS.length - completed.length;
+      const average = completed.length
+        ? completed.reduce((total, id) => total + appState.scores[id], 0) / completed.length
+        : null;
+
+      document.getElementById('average-score').textContent =
+        average === null ? '— / 10' : `${average.toFixed(1)} / 10`;
+
+      const headerAverage = document.getElementById('header-average');
+      const headerProgressFill = document.getElementById('header-progress-fill');
+      const headerProgressTrack = document.getElementById('header-progress-track');
+      const headerStatus = completed.length < PANEL_IDS.length
+        ? 'Provisional'
+        : (average >= 6.5 ? 'Passed' : 'Not Passed');
+      const displayedAverage = average === null ? 0 : average;
+      headerAverage.textContent = `${displayedAverage.toFixed(1)} / 10 (${headerStatus})`;
+      headerProgressFill.style.width = `${Math.max(0, Math.min(100, displayedAverage * 10))}%`;
+      headerProgressTrack.setAttribute('aria-valuenow', displayedAverage.toFixed(1));
+
+      document.getElementById('completed-count').textContent = `${completed.length} / ${PANEL_IDS.length}`;
+      document.getElementById('pending-count').textContent = `${pending} / ${PANEL_IDS.length}`;
+
+      const status = document.getElementById('overall-status');
+      status.className = 'status-pill';
+      if (completed.length < PANEL_IDS.length) {
+        status.textContent = 'PROVISIONAL';
+      } else if (average >= 6.5) {
+        status.textContent = 'PASSED';
+        status.classList.add('pass');
+      } else {
+        status.textContent = 'NOT PASSED';
+        status.classList.add('fail');
+      }
+
+      updateStudentReceipt();
+
+      PANEL_IDS.forEach(id => {
+        const statusCell = document.getElementById('status-' + id);
+        const scoreCell = document.getElementById('result-' + id);
+        if (Object.prototype.hasOwnProperty.call(appState.scores, id)) {
+          statusCell.textContent = 'Completed';
+          statusCell.classList.add('done');
+          scoreCell.textContent = `${appState.scores[id].toFixed(1)} / 10`;
+        } else {
+          statusCell.textContent = 'Pending';
+          statusCell.classList.remove('done');
+          scoreCell.textContent = '—';
+        }
+      });
+    }
+
+    function resetPanel(panelId, skipSave) {
+      const panel = document.getElementById(panelId);
+      panel.querySelectorAll('.q-item').forEach(item => {
+        const qid = item.dataset.qid;
+        if (qid) delete appState.answers[qid];
+
+        item.classList.remove('is-correct', 'is-wrong');
+        const badge = item.querySelector('.badge-fb');
+        if (badge) badge.textContent = '';
+
+        const select = item.querySelector('select');
+        if (select) select.selectedIndex = 0;
+
+        item.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+      });
+
+      const scoreEl = document.getElementById('score-' + panelId);
+      if (scoreEl) scoreEl.textContent = '';
+      delete appState.checked[panelId];
+      delete appState.scores[panelId];
+
+      syncPrintAnswers();
+      updateResults();
+      if (!skipSave) {
+        persistState();
+      }
+    }
+
+    function resetAllActivities() {
+      PANEL_IDS.forEach(id => resetPanel(id, true));
+      persistState();
+    }
+
+    function restoreSavedState() {
+      const saved = ScormBridge.loadSuspendData();
+      if (!saved || typeof saved !== 'object') {
+        syncPrintAnswers();
+        updateResults();
+        return;
+      }
+
+      appState.answers = saved.answers || {};
+      appState.checked = saved.checked || {};
+      appState.scores = saved.scores || {};
+
+      document.querySelectorAll('.q-item').forEach(item => {
+        const qid = item.dataset.qid;
+        const val = appState.answers[qid];
+        if (!val) return;
+
+        const select = item.querySelector('select');
+        if (select) {
+          select.value = val;
+        }
+        item.querySelectorAll('input[type="radio"]').forEach(r => {
+          if (r.value === val) r.checked = true;
+        });
+      });
+
+      syncPrintAnswers();
+
+      PANEL_IDS.forEach(id => {
+        if (appState.checked[id]) {
+          evaluatePanel(id, false);
+        }
+      });
+
+      if (saved.activeTab) {
+        openTab(saved.activeTab);
+      } else {
+        updateResults();
+      }
+    }
+
+    /* ==========================================================================
+       5. INITIALIZATION
+       ========================================================================== */
+    renderSelectList('list-activity-1', ACTIVITY_1_ITEMS, ACTIVITY_1_OPTIONS, 'Activity 1');
+    renderRadioList('list-activity-2', ACTIVITY_2_ITEMS, 'Activity 2', 'colloc-pills');
+    renderSelectList('list-activity-3', ACTIVITY_3_ITEMS, ACTIVITY_3_OPTIONS, 'Activity 3');
+    renderRadioList('list-activity-4', ACTIVITY_4_ITEMS, 'Activity 4', '');
+
+    ScormBridge.init();
+    restoreSavedState();
+    window.addEventListener('beforeprint', syncPrintReceipt);
+    window.addEventListener('beforeunload', () => ScormBridge.finish());
+  </script>
+</body>
+</html>

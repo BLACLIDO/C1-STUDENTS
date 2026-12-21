@@ -1,0 +1,1986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Money &amp; Consumerism — Advanced Vocabulary</title>
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #fff0f5 0%, #eef7ff 50%, #fff9e6 100%);
+      --surface: #ffffff;
+      --surface-soft: #fff7fa;
+      --ink: #1b1e2b;
+      --muted: #555c72;
+
+      /* Vivid Palette */
+      --violet: #6c2bd9;
+      --violet-dark: #4e1aa8;
+      --magenta: #ec4899;
+      --coral: #ff5a36;
+      --amber: #f59e0b;
+      --emerald: #10b981;
+      --sky: #0ea5e9;
+
+      --correct-bg: #dcfce7;
+      --correct-border: #16a34a;
+      --correct-text: #14532d;
+
+      --wrong-bg: #fee2e2;
+      --wrong-border: #ef4444;
+      --wrong-text: #7f1d1d;
+
+      --radius: 18px;
+      --shadow: 0 12px 32px rgba(78, 26, 168, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Segoe UI', Roboto, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-gradient);
+      color: var(--ink);
+      line-height: 1.6;
+      overflow-x: clip;
+    }
+
+    /* Header */
+    header.header-banner {
+      position: relative;
+      z-index: 1;
+      background: linear-gradient(120deg, #6c2bd9 0%, #db2777 55%, #f97316 100%);
+      color: #ffffff;
+      padding: 2.5rem 1.5rem 2.25rem;
+      text-align: center;
+      box-shadow: 0 8px 28px rgba(108, 43, 217, 0.25);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .header-title-area {
+      text-align: left;
+      flex: 1 1 320px;
+    }
+
+    .header-actions-area {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-pdf-download {
+      background: linear-gradient(135deg, #EDE9FE 0%, #DDD6FE 100%);
+      color: #4C1D95;
+      border: 1.5px solid #C4B5FD;
+      padding: 0.78rem 1.15rem;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: 0 4px 12px rgba(139, 92, 246, 0.22);
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-pdf-download:hover {
+      background: linear-gradient(135deg, #DDD6FE 0%, #C4B5FD 100%);
+      color: #3B0764;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(139, 92, 246, 0.32);
+    }
+
+    .btn-pdf-download svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .score-banner-card {
+      flex: 0 1 340px;
+      min-width: 260px;
+      padding: 1rem 1.15rem;
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.13);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      text-align: left;
+    }
+
+    .header-progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.65rem;
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .header-progress-score {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #fde047, #ffffff);
+      transition: width 0.35s ease;
+    }
+
+    @media (max-width: 640px) {
+      .header-inner { justify-content: center; }
+      .header-title-area { text-align: center; flex-basis: 100%; }
+      .header-actions-area { justify-content: center; width: 100%; }
+      .score-banner-card { flex: 1 1 100%; max-width: 420px; }
+      .header-progress-top { font-size: 0.86rem; }
+    }
+
+    .level-badge {
+      display: inline-block;
+      background: #fde047;
+      color: #3b0764;
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.28rem 0.8rem;
+      border-radius: 999px;
+      margin-bottom: 0.5rem;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: clamp(1.85rem, 4vw, 2.75rem);
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+    }
+
+    header .author {
+      margin-top: 0.35rem;
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: #fff1f2;
+    }
+
+    /* Main Container */
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 940px;
+      margin: 2rem auto 4rem;
+      padding: 0 1.25rem;
+    }
+
+    /* Clickable Task Tags / Tabs */
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .tag-btn {
+      flex: 1 1 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      padding: 0.9rem 1.15rem;
+      border-radius: 14px;
+      border: 2.5px solid transparent;
+      background: #ffffff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(27, 30, 43, 0.07);
+      transition: all 0.2s ease;
+    }
+
+    .tag-btn .tag-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 900;
+      flex: 0 0 28px;
+    }
+
+    .tag-btn[data-tab="activity-1"] .tag-num { background: #ec4899; }
+    .tag-btn[data-tab="activity-2"] .tag-num { background: #0ea5e9; }
+    .tag-btn[data-tab="activity-3"] .tag-num { background: #f97316; }
+    .tag-btn[data-tab="activity-4"] .tag-num { background: #10b981; }
+    .tag-btn[data-tab="results"] .tag-num { background: var(--violet); }
+
+    .tag-btn:hover {
+      transform: translateY(-2px);
+      border-color: #d8b4fe;
+    }
+
+    .tag-btn.active[data-tab="activity-1"] {
+      background: linear-gradient(135deg, #fdf2f8, #fce7f3);
+      border-color: #ec4899;
+      color: #9d174d;
+    }
+
+    .tag-btn.active[data-tab="activity-2"] {
+      background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+      border-color: #0ea5e9;
+      color: #075985;
+    }
+
+    .tag-btn.active[data-tab="activity-3"] {
+      background: linear-gradient(135deg, #fff7ed, #ffedd5);
+      border-color: #f97316;
+      color: #9a3412;
+    }
+
+    .tag-btn.active[data-tab="activity-4"] {
+      background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+      border-color: #10b981;
+      color: #065f46;
+    }
+
+    .tag-btn.active[data-tab="results"] {
+      background: linear-gradient(135deg, #f3e8ff, #fce7f3);
+      border-color: var(--violet);
+      color: var(--violet-dark);
+    }
+
+    /* Single Active Task Panel */
+    .task-panel {
+      display: none;
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      border-top: 6px solid var(--violet);
+      animation: fadeIn 0.22s ease;
+    }
+
+    .task-panel.active {
+      display: block;
+    }
+
+    .task-panel[data-panel="activity-1"] { border-top-color: #ec4899; }
+    .task-panel[data-panel="activity-2"] { border-top-color: #0ea5e9; }
+    .task-panel[data-panel="activity-3"] { border-top-color: #f97316; }
+    .task-panel[data-panel="activity-4"] { border-top-color: #10b981; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .panel-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      background: #faf5ff;
+      border: 1.5px solid #e9d5ff;
+      border-radius: 14px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .panel-banner h2 {
+      margin: 0;
+      font-size: 1.45rem;
+      color: var(--violet-dark);
+    }
+
+    .panel-banner p {
+      margin: 0.2rem 0 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .subtask-heading {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin: 1.5rem 0 0.4rem;
+      padding-left: 0.65rem;
+      border-left: 4px solid var(--magenta);
+    }
+
+    .subtask-heading:first-of-type {
+      margin-top: 0;
+    }
+
+    /* Sticky Top Reference Boxes (Activity 1 Word Bank & Activity 3 Idiom Box) */
+    .sticky-top-box {
+      position: sticky;
+      top: 0.75rem;
+      z-index: 20;
+      box-shadow: 0 10px 24px rgba(108, 43, 217, 0.14);
+    }
+
+    .bank-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.6rem;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--violet-dark);
+    }
+
+    .bank-hint {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.82rem;
+    }
+
+    .word-bank-wrap {
+      background: linear-gradient(135deg, #f0f9ff, #fdf2f8);
+      border: 2px solid #7dd3fc;
+      border-radius: 14px;
+      padding: 0.9rem 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      min-height: 2.3rem;
+    }
+
+    .word-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      border: 2px solid #0ea5e9;
+      color: #0369a1;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.92rem;
+      padding: 0.3rem 0.82rem;
+      border-radius: 999px;
+      cursor: grab;
+      user-select: none;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease, border-color 0.14s ease;
+    }
+
+    .word-pill:hover {
+      transform: translateY(-1px);
+      background: #e0f2fe;
+      box-shadow: 0 3px 10px rgba(14, 165, 233, 0.22);
+    }
+
+    .word-pill:active {
+      cursor: grabbing;
+    }
+
+    .word-pill.is-dragging {
+      opacity: 0.45;
+      transform: scale(0.96);
+    }
+
+    .word-pill.is-selected {
+      background: linear-gradient(135deg, #6c2bd9, #ec4899);
+      border-color: #6c2bd9;
+      color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.28);
+    }
+
+    .word-pill.is-used {
+      opacity: 0.38;
+      border-style: dashed;
+      background: #f1f5f9;
+      color: #64748b;
+    }
+
+    /* Drag & Drop Target Slot in Activity 1 */
+    .drop-zone {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.45rem;
+      min-width: 148px;
+      min-height: 36px;
+      padding: 0.22rem 0.65rem;
+      margin: 0 0.35rem 0 0.15rem;
+      vertical-align: middle;
+      background: #ffffff;
+      border: 2px dashed #c084fc;
+      border-radius: 10px;
+      color: #7e22ce;
+      font-size: 0.93rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .drop-zone:hover,
+    .drop-zone.drag-over {
+      border-color: #ec4899;
+      background: #fdf2f8;
+      box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.18);
+    }
+
+    .drop-zone.has-word {
+      border-style: solid;
+      border-color: #6c2bd9;
+      background: #f3e8ff;
+      color: var(--violet-dark);
+    }
+
+    .drop-zone .drop-placeholder {
+      color: #9ca3af;
+      font-weight: 600;
+      font-size: 0.86rem;
+    }
+
+    .drop-zone .clear-slot-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border: none;
+      border-radius: 999px;
+      background: rgba(108, 43, 217, 0.14);
+      color: var(--violet-dark);
+      font-size: 0.82rem;
+      font-weight: 900;
+      line-height: 1;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .drop-zone .clear-slot-btn:hover {
+      background: #ec4899;
+      color: #ffffff;
+    }
+
+    .q-item.is-correct .drop-zone {
+      border-color: var(--correct-border);
+      background: #bbf7d0;
+      color: var(--correct-text);
+    }
+
+    .q-item.is-wrong .drop-zone {
+      border-color: var(--wrong-border);
+      background: #fecaca;
+      color: var(--wrong-text);
+    }
+
+    .entry-header {
+      background: linear-gradient(135deg, #fdf4ff, #eff6ff);
+      border: 1.5px solid #d8b4fe;
+      border-radius: 12px;
+      padding: 0.85rem 1.15rem;
+      margin: 0.75rem 0 1rem;
+      font-size: 0.96rem;
+    }
+
+    .entry-header strong {
+      color: var(--violet-dark);
+    }
+
+    /* Fixed Top Idiom Box in Activity 3 */
+    .idiom-box-wrap {
+      background: linear-gradient(135deg, #fff7ed, #fdf4ff);
+      border: 2px solid #fdba74;
+      border-radius: 14px;
+      padding: 0.9rem 1.1rem;
+      margin: 0 0 1.25rem;
+    }
+
+    .idiom-box {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.45rem 1.1rem;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      max-height: 220px;
+      overflow-y: auto;
+      padding-right: 0.25rem;
+    }
+
+    .idiom-item {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid #fed7aa;
+      border-radius: 8px;
+      padding: 0.35rem 0.6rem;
+    }
+
+    .idiom-item strong {
+      color: #c2410c;
+      margin-right: 0.3rem;
+    }
+
+    /* Question Items */
+    .q-list {
+      list-style: none;
+      padding: 0;
+      margin: 0.75rem 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .q-item {
+      background: #fafafa;
+      border: 1.5px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 0.85rem 1.1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      transition: all 0.2s ease;
+    }
+
+    .q-text {
+      flex: 1 1 430px;
+      font-size: 1rem;
+    }
+
+    .q-num {
+      font-weight: 900;
+      color: var(--violet);
+      margin-right: 0.35rem;
+    }
+
+    select.gap-select {
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--violet-dark);
+      background: #ffffff;
+      border: 2px solid #c084fc;
+      border-radius: 8px;
+      padding: 0.25rem 0.65rem;
+      margin: 0 0.25rem;
+      cursor: pointer;
+    }
+
+    select.gap-select:focus {
+      outline: none;
+      border-color: var(--magenta);
+      box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.2);
+    }
+
+    /* Multiple Choice Pills */
+    .choice-pills {
+      display: inline-flex;
+      background: #f3e8ff;
+      padding: 3px;
+      border-radius: 9px;
+      margin: 0 0.25rem;
+      vertical-align: middle;
+    }
+
+    .choice-pills label {
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .choice-pills input[type="radio"] {
+      display: none;
+    }
+
+    .choice-pills input[type="radio"] + span {
+      display: inline-block;
+      padding: 0.2rem 0.7rem;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 0.93rem;
+      color: #4c1d95;
+      transition: all 0.15s ease;
+    }
+
+    .choice-pills input[type="radio"]:checked + span {
+      background: linear-gradient(135deg, #ec4899, #f97316);
+      color: #ffffff;
+    }
+
+    /* Feedback States */
+    .q-item.is-correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+    }
+
+    .q-item.is-wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+    }
+
+    .fb-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.25rem;
+      margin-left: auto;
+    }
+
+    .badge-fb {
+      display: none;
+      font-size: 0.84rem;
+      font-weight: 800;
+      padding: 0.22rem 0.65rem;
+      border-radius: 7px;
+    }
+
+    .q-item.is-correct .badge-fb {
+      display: inline-block;
+      background: #bbf7d0;
+      color: var(--correct-text);
+    }
+
+    .q-item.is-wrong .badge-fb {
+      display: inline-block;
+      background: #fecaca;
+      color: var(--wrong-text);
+    }
+
+    .correct-answer-note {
+      display: none;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--wrong-text);
+    }
+
+    .q-item.is-wrong .correct-answer-note {
+      display: block;
+    }
+
+    /* Actions */
+    .action-bar {
+      margin-top: 1.5rem;
+      padding-top: 1.25rem;
+      border-top: 2px dashed #e5e7eb;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    button.action-btn {
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 800;
+      padding: 0.68rem 1.3rem;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.2s ease;
+    }
+
+    button.action-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-check {
+      background: linear-gradient(135deg, #6c2bd9, #ec4899);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(236, 72, 153, 0.3);
+    }
+
+    .btn-reset {
+      background: #f3f4f6;
+      color: #374151;
+      border: 1.5px solid #d1d5db;
+    }
+
+    .btn-reset-all {
+      background: #fff1f2;
+      color: #9f1239;
+      border: 1.5px solid #fecdd3;
+    }
+
+    .score-text {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--violet-dark);
+    }
+
+    .results-heading-icon {
+      display: inline-block;
+      margin-right: 0.35em;
+      font-size: 0.9em;
+      vertical-align: 0.02em;
+    }
+
+    .results-tab-icon {
+      display: inline-block;
+      width: 1.15rem;
+      height: 1.15rem;
+      flex: 0 0 1.15rem;
+      vertical-align: middle;
+    }
+
+    /* Results Panel */
+    .results-panel {
+      border-top-color: var(--violet);
+    }
+
+    .results-intro {
+      color: var(--muted);
+      margin: 0.25rem 0 1.4rem;
+      font-size: 1.02rem;
+    }
+
+    .results-cards {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .result-card {
+      background: linear-gradient(135deg, #faf5ff, #fff7fa);
+      border: 1.5px solid #e9d5ff;
+      border-radius: 14px;
+      padding: 1rem 1.1rem;
+      min-width: 0;
+    }
+
+    .result-card:nth-child(2) { background: linear-gradient(135deg, #f0f9ff, #eff6ff); border-color: #bae6fd; }
+    .result-card:nth-child(3) { background: linear-gradient(135deg, #fff7ed, #fffbeb); border-color: #fed7aa; }
+    .result-card:nth-child(4) { background: linear-gradient(135deg, #fdf2f8, #fff1f2); border-color: #fbcfe8; }
+
+    .result-label {
+      display: block;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.045em;
+      text-transform: uppercase;
+      margin-bottom: 0.55rem;
+    }
+
+    .result-value {
+      display: block;
+      color: var(--ink);
+      font-size: clamp(1.35rem, 3vw, 1.8rem);
+      line-height: 1.2;
+      font-weight: 900;
+    }
+
+    .status-pill {
+      display: inline-block;
+      border-radius: 999px;
+      padding: 0.38rem 0.8rem;
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 0.9rem;
+      font-weight: 900;
+    }
+
+    .status-pill.pass { background: var(--correct-bg); color: var(--correct-text); }
+    .status-pill.fail { background: var(--wrong-bg); color: var(--wrong-text); }
+
+    .results-table-wrap { overflow-x: auto; }
+
+    .results-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 420px;
+    }
+
+    .results-table th, .results-table td {
+      text-align: left;
+      padding: 0.85rem 0.75rem;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .results-table th {
+      color: var(--violet-dark);
+      font-weight: 900;
+    }
+
+    .task-status { font-weight: 700; color: var(--muted); }
+    .task-status.done { color: var(--correct-text); }
+
+    .results-note {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin: 1rem 0 0;
+    }
+
+    /* Student Submission Receipt Card */
+    .student-receipt-box {
+      margin-top: 1.75rem;
+      background: #faf5ff;
+      border: 1.5px solid #d8b4fe;
+      border-radius: 14px;
+      padding: 1.25rem 1.4rem;
+    }
+
+    .student-receipt-box h4 {
+      margin: 0 0 0.9rem;
+      color: var(--violet-dark);
+      font-size: 1.05rem;
+      font-weight: 900;
+    }
+
+    .student-fields-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    .student-field-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 0.35rem;
+    }
+
+    .student-field-group input {
+      width: 100%;
+      padding: 0.6rem 0.8rem;
+      border: 1.5px solid #d8b4fe;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--ink);
+      background: #ffffff;
+    }
+
+    .receipt-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.65rem 1.1rem;
+      background: #ffffff;
+      border: 1px solid #e9d5ff;
+      border-radius: 12px;
+      padding: 0.9rem 1rem;
+      font-size: 0.88rem;
+    }
+
+    .receipt-item span {
+      color: var(--muted);
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .receipt-item strong {
+      color: var(--violet-dark);
+      font-size: 0.95rem;
+    }
+
+    .print-only-meta {
+      display: none;
+    }
+
+    @media (max-width: 720px) {
+      .results-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sticky-top-box { position: static; }
+    }
+
+    @media (max-width: 420px) {
+      .results-cards { grid-template-columns: 1fr 1fr; gap: 0.55rem; }
+      .result-card { padding: 0.8rem; }
+    }
+
+    /* Dedicated Print / PDF Export Stylesheet */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 13mm 13mm 15mm 13mm;
+      }
+
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      body {
+        background: #ffffff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        font-size: 10pt;
+      }
+
+      header.header-banner {
+        padding: 1.4rem 1.5rem !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .header-actions-area,
+      .btn-pdf-download,
+      .nav-tabs,
+      .action-bar {
+        display: none !important;
+      }
+
+      .print-only-meta {
+        display: flex !important;
+        justify-content: space-between;
+        align-items: center;
+        background: #faf5ff;
+        border: 1px solid #d8b4fe;
+        border-radius: 10px;
+        padding: 0.55rem 0.9rem;
+        margin-bottom: 1rem;
+        font-size: 8.5pt;
+        color: var(--violet-dark);
+        font-weight: 700;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .container {
+        max-width: 100% !important;
+        margin: 0.75rem 0 0 !important;
+        padding: 0 !important;
+      }
+
+      .task-panel {
+        display: block !important;
+        box-shadow: none !important;
+        margin-bottom: 1.25rem !important;
+        padding: 1.25rem !important;
+      }
+
+      #activity-2,
+      #activity-3,
+      #activity-4,
+      #results {
+        page-break-before: always;
+        break-before: page;
+      }
+
+      .sticky-top-box {
+        position: static !important;
+        box-shadow: none !important;
+      }
+
+      .idiom-box {
+        max-height: none !important;
+        overflow: visible !important;
+      }
+
+      .q-item,
+      .entry-header,
+      .word-bank-wrap,
+      .idiom-box-wrap,
+      .student-receipt-box,
+      .receipt-summary-grid,
+      .result-card {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .panel-banner {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+
+      h2, h3, h4, .subtask-heading {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+
+      p, li {
+        orphans: 3;
+        widows: 3;
+      }
+
+      .student-field-group input {
+        border: none !important;
+        border-bottom: 1.5px solid var(--violet) !important;
+        border-radius: 0 !important;
+        padding: 0.15rem 0.25rem !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header-banner">
+    <div class="header-inner">
+      <div class="header-title-area">
+        <div class="level-badge">Advanced Vocabulary</div>
+        <h1>Money &amp; Consumerism</h1>
+        <div class="author">Blanca Climent Domínguez</div>
+      </div>
+      <div class="header-actions-area">
+        <button type="button" class="btn-pdf-download" onclick="exportWorkshopPDF()" title="Download complete worksheet and results as a styled PDF">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Download PDF</span>
+        </button>
+        <div class="score-banner-card" aria-label="Overall vocabulary progress">
+          <div class="header-progress-top">
+            <span>Vocabulary Average:</span>
+            <span class="header-progress-score" id="header-average-text">0.0 / 10 (Provisional)</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-label="Average score out of 10" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="header-progress-track">
+            <div class="progress-fill" id="header-progress-bar"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="print-only-meta">
+      <span>Money &amp; Consumerism — Advanced Vocabulary Dossier</span>
+      <span id="pdf-export-date"></span>
+    </div>
+
+    <!-- Clickable Task Tags -->
+    <div class="nav-tabs" role="tablist" aria-label="Choose an activity">
+      <button type="button" class="tag-btn active" data-tab="activity-1" role="tab" aria-selected="true" onclick="openTab('activity-1')">
+        <span class="tag-num">01</span>
+        <span>Activity 1</span>
+      </button>
+      <button type="button" class="tag-btn" data-tab="activity-2" role="tab" aria-selected="false" onclick="openTab('activity-2')">
+        <span class="tag-num">02</span>
+        <span>Activity 2</span>
+      </button>
+      <button type="button" class="tag-btn" data-tab="activity-3" role="tab" aria-selected="false" onclick="openTab('activity-3')">
+        <span class="tag-num">03</span>
+        <span>Activity 3</span>
+      </button>
+      <button type="button" class="tag-btn" data-tab="activity-4" role="tab" aria-selected="false" onclick="openTab('activity-4')">
+        <span class="tag-num">04</span>
+        <span>Activity 4</span>
+      </button>
+      <button type="button" class="tag-btn results-tab" data-tab="results" role="tab" aria-selected="false" onclick="openTab('results')">
+        <svg class="results-tab-icon" aria-hidden="true" viewBox="0 0 24 24" focusable="false">
+          <path d="M4 19.5h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          <rect x="5" y="11" width="3.5" height="8" rx="1" fill="#ec4899"/>
+          <rect x="10.25" y="6.5" width="3.5" height="12.5" rx="1" fill="#0ea5e9"/>
+          <rect x="15.5" y="3.5" width="3.5" height="15.5" rx="1" fill="#f97316"/>
+        </svg>
+        <span>Results Panel</span>
+      </button>
+    </div>
+
+    <!-- ACTIVITY 1 PANEL (Drag & Drop + Fixed Top Word Bank) -->
+    <div class="task-panel active" data-panel="activity-1" id="activity-1" role="tabpanel">
+      <div class="panel-banner">
+        <div>
+          <h2>Activity 1</h2>
+          <p>Nouns for money or payments — Match the words and definitions.</p>
+        </div>
+      </div>
+
+      <div class="word-bank-wrap sticky-top-box" aria-label="Activity 1 draggable word bank">
+        <div class="bank-header">
+          <span>WORD BANK</span>
+          <span class="bank-hint">Drag a word into a box (or click a word, then click a box)</span>
+        </div>
+        <div class="word-bank" id="activity-1-word-bank"></div>
+      </div>
+
+      <ol class="q-list" id="list-activity-1"></ol>
+
+      <div class="action-bar">
+        <div class="btn-row">
+          <button type="button" class="action-btn btn-check" onclick="checkPanel('activity-1')">Check Answers</button>
+          <button type="button" class="action-btn btn-reset" onclick="resetPanel('activity-1')">Reset</button>
+        </div>
+        <div class="score-text" id="score-activity-1"></div>
+      </div>
+    </div>
+
+    <!-- ACTIVITY 2 PANEL -->
+    <div class="task-panel" data-panel="activity-2" id="activity-2" role="tabpanel">
+      <div class="panel-banner">
+        <div>
+          <h2>Activity 2</h2>
+          <p>ADJECTIVES — Look at dictionary entries for rich and poor. Match the synonyms and definitions.</p>
+        </div>
+      </div>
+
+      <h3 class="subtask-heading">RICH</h3>
+      <div class="entry-header">
+        <strong>RICH adj.</strong> rich, affluent, loaded, wealthy, well-off
+      </div>
+      <ol class="q-list" id="list-activity-2-rich"></ol>
+
+      <h3 class="subtask-heading">POOR</h3>
+      <div class="entry-header">
+        <strong>POOR adj.</strong> poor, broke, hard up, penniless
+      </div>
+      <ol class="q-list" id="list-activity-2-poor"></ol>
+
+      <div class="action-bar">
+        <div class="btn-row">
+          <button type="button" class="action-btn btn-check" onclick="checkPanel('activity-2')">Check Answers</button>
+          <button type="button" class="action-btn btn-reset" onclick="resetPanel('activity-2')">Reset</button>
+        </div>
+        <div class="score-text" id="score-activity-2"></div>
+      </div>
+    </div>
+
+    <!-- ACTIVITY 3 PANEL (Fixed Top Idiom Reference Box) -->
+    <div class="task-panel" data-panel="activity-3" id="activity-3" role="tabpanel">
+      <div class="panel-banner">
+        <div>
+          <h2>Activity 3</h2>
+          <p>IDIOMS RELATED TO MONEY — Match sentences 1–11 with A–K.</p>
+        </div>
+      </div>
+
+      <div class="idiom-box-wrap sticky-top-box" aria-label="Idioms reference list A to K">
+        <div class="bank-header">
+          <span>IDIOMS (A–K)</span>
+          <span class="bank-hint">Fixed reference box while scrolling</span>
+        </div>
+        <div class="idiom-box">
+          <div class="idiom-item"><strong>A.</strong> He&#39;s got more money than sense.</div>
+          <div class="idiom-item"><strong>B.</strong> No way. He&#39;s really tight-fisted.</div>
+          <div class="idiom-item"><strong>C.</strong> I&#39;m in the red (opp in the black).</div>
+          <div class="idiom-item"><strong>D.</strong> It must have cost a fortune./It must have cost an arm and a leg.</div>
+          <div class="idiom-item"><strong>E.</strong> It&#39;s good value for money.</div>
+          <div class="idiom-item"><strong>F.</strong> I&#39;m not surprised. He spends money like water.</div>
+          <div class="idiom-item"><strong>G.</strong> They&#39;re living beyond their means.</div>
+          <div class="idiom-item"><strong>H.</strong> They can&#39;t make ends meet.</div>
+          <div class="idiom-item"><strong>I.</strong> Money doesn&#39;t grow on trees</div>
+          <div class="idiom-item"><strong>J.</strong> It&#39;s a rip-off</div>
+          <div class="idiom-item"><strong>K.</strong> We&#39;re going to have to tighten our belts</div>
+        </div>
+      </div>
+
+      <ol class="q-list" id="list-activity-3"></ol>
+
+      <div class="action-bar">
+        <div class="btn-row">
+          <button type="button" class="action-btn btn-check" onclick="checkPanel('activity-3')">Check Answers</button>
+          <button type="button" class="action-btn btn-reset" onclick="resetPanel('activity-3')">Reset</button>
+        </div>
+        <div class="score-text" id="score-activity-3"></div>
+      </div>
+    </div>
+
+    <!-- ACTIVITY 4 PANEL -->
+    <div class="task-panel" data-panel="activity-4" id="activity-4" role="tabpanel">
+      <div class="panel-banner">
+        <div>
+          <h2>Activity 4</h2>
+          <p>Circle the correct word according to meaning, collocation, or register.</p>
+        </div>
+      </div>
+
+      <ol class="q-list" id="list-activity-4"></ol>
+
+      <div class="action-bar">
+        <div class="btn-row">
+          <button type="button" class="action-btn btn-check" onclick="checkPanel('activity-4')">Check Answers</button>
+          <button type="button" class="action-btn btn-reset" onclick="resetPanel('activity-4')">Reset</button>
+        </div>
+        <div class="score-text" id="score-activity-4"></div>
+      </div>
+    </div>
+
+    <!-- RESULTS PANEL -->
+    <div class="task-panel results-panel" data-panel="results" id="results" role="tabpanel">
+      <div class="panel-banner">
+        <div>
+          <h2><span class="results-heading-icon" aria-hidden="true">📊</span> Results Panel</h2>
+          <p>Track your progress across the four activities.</p>
+        </div>
+      </div>
+      <p class="results-intro">Your provisional average is calculated across completed activities only. A final average of 6.5 or higher is required to pass.</p>
+
+      <div class="results-cards" aria-live="polite">
+        <div class="result-card">
+          <span class="result-label">Average score</span>
+          <strong class="result-value" id="average-score">— / 10</strong>
+        </div>
+        <div class="result-card">
+          <span class="result-label">Completed</span>
+          <strong class="result-value" id="completed-count">0 / 4</strong>
+        </div>
+        <div class="result-card">
+          <span class="result-label">Pending</span>
+          <strong class="result-value" id="pending-count">4 / 4</strong>
+        </div>
+        <div class="result-card">
+          <span class="result-label">Status</span>
+          <strong class="result-value"><span class="status-pill" id="overall-status">PROVISIONAL</span></strong>
+        </div>
+      </div>
+
+      <div class="results-table-wrap">
+        <table class="results-table">
+          <thead>
+            <tr><th>Activity</th><th>Status</th><th>Score (/ 10)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Activity 1</td><td class="task-status" id="status-activity-1">Pending</td><td id="result-activity-1">—</td></tr>
+            <tr><td>Activity 2</td><td class="task-status" id="status-activity-2">Pending</td><td id="result-activity-2">—</td></tr>
+            <tr><td>Activity 3</td><td class="task-status" id="status-activity-3">Pending</td><td id="result-activity-3">—</td></tr>
+            <tr><td>Activity 4</td><td class="task-status" id="status-activity-4">Pending</td><td id="result-activity-4">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="action-bar">
+        <div class="btn-row">
+          <button type="button" class="action-btn btn-reset-all" onclick="resetAllActivities()">Reset All Activities</button>
+        </div>
+        <p class="results-note" style="margin: 0;">Your results are updated whenever you select <strong>Check Answers</strong> in an activity. Resetting an activity removes its result from this panel.</p>
+      </div>
+
+      <div class="student-receipt-box" id="student-receipt-panel">
+        <h4>📝 Student Submission Receipt</h4>
+        <div class="student-fields-grid">
+          <div class="student-field-group">
+            <label for="student-name-input">Student Full Name</label>
+            <input type="text" id="student-name-input" placeholder="e.g. Ana García López" oninput="syncPrintReceipt()">
+          </div>
+          <div class="student-field-group">
+            <label for="student-group-input">Group / Class (Optional)</label>
+            <input type="text" id="student-group-input" placeholder="e.g. C1.2A - Evening" oninput="syncPrintReceipt()">
+          </div>
+        </div>
+        <div class="receipt-summary-grid">
+          <div class="receipt-item">
+            <span>Student</span>
+            <strong id="rec-student-name">Not specified</strong>
+          </div>
+          <div class="receipt-item">
+            <span>Group</span>
+            <strong id="rec-student-group">—</strong>
+          </div>
+          <div class="receipt-item">
+            <span>A1 / A2 / A3 / A4</span>
+            <strong id="rec-tasks-breakdown">-- / -- / -- / --</strong>
+          </div>
+          <div class="receipt-item">
+            <span>Average &amp; Status</span>
+            <strong id="rec-avg-status">0.0 / 10 (PROVISIONAL)</strong>
+          </div>
+          <div class="receipt-item">
+            <span>Date &amp; Time</span>
+            <strong id="rec-timestamp">—</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. EXERCISE CONTENT & ANSWER KEYS (Source: STUDENT'S Money & Consumerism.pdf)
+    // =========================================================================
+    const WORKSHEET_DATA = {
+      "activity1Options": [
+        "budget", "charge", "deposit", "donation", "fare", "fees", "fine",
+        "withdrawal", "grant", "instalment", "loan", "lump sum", "overdraft",
+        "savings", "will"
+      ],
+      "activity1": [
+        { "id": "a1-1", "num": "1", "text": "the money that is available to a person or organization. (have a limited ~)", "answer": "budget" },
+        { "id": "a1-2", "num": "2", "text": "a sum of money given by the government or another organization for a particular purpose, e.g. education. (give/receive a ~)", "answer": "grant" },
+        { "id": "a1-3", "num": "3", "text": "money that a bank lends and somebody borrows. (take out a ~)", "answer": "loan" },
+        { "id": "a1-4", "num": "4", "text": "an amount of money you pay for professional advice or services, e.g. to a lawyer or architect. (charge/pay a ~)", "answer": "fees" },
+        { "id": "a1-5", "num": "5", "text": "the money you pay to travel by bus, plane, taxi, etc. (pay a ~)", "answer": "fare" },
+        { "id": "a1-6", "num": "6", "text": "the amount of money sb asks for goods and services, etc. (pay a ~)", "answer": "charge" },
+        { "id": "a1-7", "num": "7", "text": "money that you keep in the bank and don't spend. (have some ~)", "answer": "savings" },
+        { "id": "a1-8", "num": "8", "text": "money that you give to an organization such as a charity in order to help them. (make a ~)", "answer": "donation" },
+        { "id": "a1-9", "num": "9", "text": "a sum of money that must be paid as punishment for breaking a law or a rule. (pay a ~)", "answer": "fine" },
+        { "id": "a1-10", "num": "10", "text": "one of a number of payments that are paid regularly until sth has been paid for. (pay an ~)", "answer": "instalment" },
+        { "id": "a1-11", "num": "11", "text": "a sum of money that is given as the first part of a larger payment. (make/pay a ~)", "answer": "deposit" },
+        { "id": "a1-12", "num": "12", "text": "a legal document that says what is to happen to sb's money and property after they die. (make a ~)", "answer": "will" },
+        { "id": "a1-13", "num": "13", "text": "the amount of money that you owe to a bank when you have spent more than is in your bank account. (have an ~)", "answer": "overdraft" },
+        { "id": "a1-14", "num": "14", "text": "an amount of money that is paid at one time and not on separate occasions. (pay a ~)", "answer": "lump sum" },
+        { "id": "a1-15", "num": "15", "text": "act of taking money out of a bank account. (make a ~)", "answer": "withdrawal" }
+      ],
+      "activity2RichOptions": ["loaded", "affluent", "wealthy", "well-off"],
+      "activity2Rich": [
+        { "id": "a2-1", "num": "1", "text": "rich / wealthy having a lot of money, property, or valuable possessions", "answer": "wealthy" },
+        { "id": "a2-2", "num": "2", "text": "(rather formal) rich and with a good standard of living: The ~ Western countries are better equipped to face the problems of global warming.", "answer": "affluent" },
+        { "id": "a2-3", "num": "3", "text": "(often used in negative sentences) rich: His parents are not very ~ .", "answer": "well-off" },
+        { "id": "a2-4", "num": "4", "text": "[not before noun] (very informal) very rich: Let her pay. She's ~.", "answer": "loaded" }
+      ],
+      "activity2PoorOptions": ["broke", "poor", "hard up", "penniless"],
+      "activity2Poor": [
+        { "id": "a2-5", "num": "5", "text": "having very little money; not having enough money for basic needs", "answer": "poor" },
+        { "id": "a2-6", "num": "6", "text": "(literary) having no money; very poor: She arrived in 1978 as a virtually ~ refugee.", "answer": "penniless" },
+        { "id": "a2-7", "num": "7", "text": "[not before noun] (informal) having no money: I'm always ~ by the end of the month.", "answer": "broke" },
+        { "id": "a2-8", "num": "8", "text": "(informal) having very little money, especially for a short period of time: After he lost his job, he was so ~ he couldn't afford to eat out at all.", "answer": "hard up" }
+      ],
+      "activity3Letters": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K"],
+      "activity3": [
+        { "id": "a3-1", "num": "1.", "text": "They've got a ten-bedroomed house.", "answer": "D" },
+        { "id": "a3-2", "num": "2.", "text": "Jack's broke again.", "answer": "F" },
+        { "id": "a3-3", "num": "3.", "text": "That restaurant has good food at a reasonable price.", "answer": "E" },
+        { "id": "a3-4", "num": "4.", "text": "Their income doesn't cover their basic expenses.", "answer": "H" },
+        { "id": "a3-5", "num": "5.", "text": "I have an overdraft at the bank.", "answer": "C" },
+        { "id": "a3-6", "num": "6.", "text": "Do you think Mark will lend me the money?", "answer": "B" },
+        { "id": "a3-7", "num": "7.", "text": "Dan has bought two sports cars.", "answer": "A" },
+        { "id": "a3-8", "num": "8.", "text": "They have a luxurious lifestyle which they can't really afford.", "answer": "G" },
+        { "id": "a3-9", "num": "9.", "text": "Since our income is lower this month.", "answer": "K" },
+        { "id": "a3-10", "num": "10.", "text": "That tiny burger for $20?", "answer": "J" },
+        { "id": "a3-11", "num": "11.", "text": "You can't buy a new phone every month.", "answer": "I" }
+      ],
+      "activity4": [
+        { "id": "a4-1", "num": "1", "name": "a4q1", "before": "Mum, can you lend me some money? I'm", "options": ["broke", "penniless"], "after": ".", "answer": "broke" },
+        { "id": "a4-2", "num": "2", "name": "a4q2", "before": "I'm trying to get a", "options": ["mortgage", "loan"], "after": "from the bank to buy a car.", "answer": "loan" },
+        { "id": "a4-3", "num": "3", "name": "a4q3", "before": "We're going to have to be careful this month if we don't want to end up", "options": ["in the red", "in the black"], "after": ".", "answer": "in the red" },
+        { "id": "a4-4", "num": "4", "name": "a4q4", "before": "He took part of his pension as a", "options": ["lump sum", "deposit"], "after": ".", "answer": "lump sum" },
+        { "id": "a4-5", "num": "5", "name": "a4q5", "before": "One of my cousins is absolutely", "options": ["affluent", "loaded"], "after": "- she inherited a fortune from her parents.", "answer": "loaded" },
+        { "id": "a4-6", "num": "6", "name": "a4q6", "before": "The", "options": ["currency", "exchange rate"], "after": "is terrible! £1 is only $1.20.", "answer": "exchange rate" },
+        { "id": "a4-7", "num": "7", "name": "a4q7", "before": "We like living here because we have a much better", "options": ["cost", "standard"], "after": "of living.", "answer": "standard" },
+        { "id": "a4-8", "num": "8", "name": "a4q8", "before": "A Is breakfast included in the price of the room? B No, sir. It's 12", "options": ["pounds", "quid"], "after": "extra.", "answer": "pounds" }
+      ]
+    };
+
+    const PANEL_IDS = ['activity-1', 'activity-2', 'activity-3', 'activity-4'];
+    const WORKSHEET_STORAGE_KEY = 'c1_vocab_worksheet_money_consumerism_v3';
+
+    let draggedWord = null;
+    let selectedBankWord = null;
+
+    // =========================================================================
+    // 2. RENDER EXERCISES DYNAMICALLY
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function buildSelectHtml(options, placeholder, ariaLabel, itemId) {
+      const opts = ['<option value="">' + escapeHtml(placeholder) + '</option>']
+        .concat(options.map(o => `<option value="${escapeHtml(o)}">${escapeHtml(o)}</option>`))
+        .join('');
+      return `<select class="gap-select" id="input-${escapeHtml(itemId)}" aria-label="${escapeHtml(ariaLabel)}">${opts}</select>`;
+    }
+
+    function renderActivity1WordBank() {
+      const bank = document.getElementById('activity-1-word-bank');
+      bank.innerHTML = WORKSHEET_DATA.activity1Options.map(word => `
+        <button type="button" class="word-pill" draggable="true" data-word="${escapeHtml(word)}">${escapeHtml(word)}</button>
+      `).join('');
+
+      bank.querySelectorAll('.word-pill').forEach(pill => {
+        pill.addEventListener('dragstart', e => {
+          draggedWord = pill.dataset.word;
+          pill.classList.add('is-dragging');
+          if (e.dataTransfer) {
+            e.dataTransfer.effectAllowed = 'move';
+            e.dataTransfer.setData('text/plain', draggedWord);
+          }
+        });
+        pill.addEventListener('dragend', () => {
+          draggedWord = null;
+          pill.classList.remove('is-dragging');
+        });
+        pill.addEventListener('click', () => {
+          const word = pill.dataset.word;
+          selectedBankWord = (selectedBankWord === word) ? null : word;
+          refreshWordBankHighlights();
+        });
+      });
+    }
+
+    function refreshWordBankHighlights() {
+      const usedWords = new Set();
+      document.querySelectorAll('#list-activity-1 .drop-zone').forEach(zone => {
+        const val = (zone.dataset.value || '').trim();
+        if (val) usedWords.add(val);
+      });
+      document.querySelectorAll('#activity-1-word-bank .word-pill').forEach(pill => {
+        const w = pill.dataset.word;
+        pill.classList.toggle('is-used', usedWords.has(w));
+        pill.classList.toggle('is-selected', selectedBankWord === w);
+      });
+    }
+
+    function setDropZoneValue(zone, word, shouldPersist = true) {
+      const clean = (word || '').trim();
+      zone.dataset.value = clean;
+
+      const qItem = zone.closest('.q-item');
+      if (qItem && shouldPersist) {
+        qItem.classList.remove('is-correct', 'is-wrong');
+        const badge = qItem.querySelector('.badge-fb');
+        if (badge) badge.textContent = '';
+        const note = qItem.querySelector('.correct-answer-note');
+        if (note) note.textContent = '';
+      }
+
+      if (clean) {
+        document.querySelectorAll('#list-activity-1 .drop-zone').forEach(other => {
+          if (other !== zone && other.dataset.value === clean) {
+            setDropZoneValue(other, '', false);
+          }
+        });
+        zone.classList.add('has-word');
+        zone.innerHTML = `
+          <span>${escapeHtml(clean)}</span>
+          <button type="button" class="clear-slot-btn" title="Remove word" aria-label="Remove ${escapeHtml(clean)}">&times;</button>
+        `;
+        zone.querySelector('.clear-slot-btn').addEventListener('click', e => {
+          e.stopPropagation();
+          setDropZoneValue(zone, '', true);
+          refreshWordBankHighlights();
+          persistState();
+        });
+      } else {
+        zone.classList.remove('has-word');
+        zone.innerHTML = `<span class="drop-placeholder">Drop word here</span>`;
+      }
+
+      refreshWordBankHighlights();
+      if (shouldPersist) persistState();
+    }
+
+    function renderExercises() {
+      renderActivity1WordBank();
+
+      const a1List = document.getElementById('list-activity-1');
+      a1List.innerHTML = WORKSHEET_DATA.activity1.map(item => `
+        <li class="q-item" id="${item.id}" data-answer="${escapeHtml(item.answer)}">
+          <div class="q-text">
+            <span class="q-num">${escapeHtml(item.num)}.</span>
+            <span class="drop-zone" id="drop-${escapeHtml(item.id)}" data-value="" tabindex="0" role="button" aria-label="Drop zone for Activity 1 Question ${escapeHtml(item.num)}">
+              <span class="drop-placeholder">Drop word here</span>
+            </span>
+            <span>${escapeHtml(item.text)}</span>
+          </div>
+          <div class="fb-wrap">
+            <span class="badge-fb"></span>
+            <span class="correct-answer-note"></span>
+          </div>
+        </li>
+      `).join('');
+
+      a1List.querySelectorAll('.drop-zone').forEach(zone => {
+        zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('drag-over'); });
+        zone.addEventListener('dragleave', () => zone.classList.remove('drag-over'));
+        zone.addEventListener('drop', e => {
+          e.preventDefault();
+          zone.classList.remove('drag-over');
+          const transferred = e.dataTransfer ? e.dataTransfer.getData('text/plain') : '';
+          const wordToPlace = draggedWord || transferred;
+          if (wordToPlace) {
+            setDropZoneValue(zone, wordToPlace, true);
+            selectedBankWord = null;
+            refreshWordBankHighlights();
+          }
+        });
+        zone.setAttribute('draggable', 'true');
+        zone.addEventListener('dragstart', e => {
+          const currentVal = (zone.dataset.value || '').trim();
+          if (!currentVal) { e.preventDefault(); return; }
+          draggedWord = currentVal;
+          if (e.dataTransfer) {
+            e.dataTransfer.effectAllowed = 'move';
+            e.dataTransfer.setData('text/plain', currentVal);
+          }
+        });
+        zone.addEventListener('click', () => {
+          if (selectedBankWord) {
+            setDropZoneValue(zone, selectedBankWord, true);
+            selectedBankWord = null;
+            refreshWordBankHighlights();
+          }
+        });
+        zone.addEventListener('keydown', e => {
+          if ((e.key === 'Enter' || e.key === ' ') && selectedBankWord) {
+            e.preventDefault();
+            setDropZoneValue(zone, selectedBankWord, true);
+            selectedBankWord = null;
+            refreshWordBankHighlights();
+          } else if ((e.key === 'Backspace' || e.key === 'Delete') && zone.dataset.value) {
+            e.preventDefault();
+            setDropZoneValue(zone, '', true);
+          }
+        });
+      });
+
+      const a2RichList = document.getElementById('list-activity-2-rich');
+      a2RichList.innerHTML = WORKSHEET_DATA.activity2Rich.map(item => `
+        <li class="q-item" id="${item.id}" data-answer="${escapeHtml(item.answer)}">
+          <div class="q-text">
+            <span class="q-num">${escapeHtml(item.num)}</span>
+            ${buildSelectHtml(WORKSHEET_DATA.activity2RichOptions, '— select —', 'Activity 2 Rich Question ' + item.num, item.id)}
+            <span>${escapeHtml(item.text)}</span>
+          </div>
+          <div class="fb-wrap"><span class="badge-fb"></span><span class="correct-answer-note"></span></div>
+        </li>
+      `).join('');
+
+      const a2PoorList = document.getElementById('list-activity-2-poor');
+      a2PoorList.innerHTML = WORKSHEET_DATA.activity2Poor.map(item => `
+        <li class="q-item" id="${item.id}" data-answer="${escapeHtml(item.answer)}">
+          <div class="q-text">
+            <span class="q-num">${escapeHtml(item.num)}</span>
+            ${buildSelectHtml(WORKSHEET_DATA.activity2PoorOptions, '— select —', 'Activity 2 Poor Question ' + item.num, item.id)}
+            <span>${escapeHtml(item.text)}</span>
+          </div>
+          <div class="fb-wrap"><span class="badge-fb"></span><span class="correct-answer-note"></span></div>
+        </li>
+      `).join('');
+
+      const a3List = document.getElementById('list-activity-3');
+      a3List.innerHTML = WORKSHEET_DATA.activity3.map(item => `
+        <li class="q-item" id="${item.id}" data-answer="${escapeHtml(item.answer)}">
+          <div class="q-text">
+            <span class="q-num">${escapeHtml(item.num)}</span>
+            <span>${escapeHtml(item.text)}</span>
+          </div>
+          <div class="fb-wrap">
+            <div>
+              ${buildSelectHtml(WORKSHEET_DATA.activity3Letters, '— A–K —', 'Activity 3 Sentence ' + item.num, item.id)}
+              <span class="badge-fb"></span>
+            </div>
+            <span class="correct-answer-note"></span>
+          </div>
+        </li>
+      `).join('');
+
+      const a4List = document.getElementById('list-activity-4');
+      a4List.innerHTML = WORKSHEET_DATA.activity4.map(item => {
+        const pills = item.options.map(opt => `
+          <label>
+            <input type="radio" name="${escapeHtml(item.name)}" value="${escapeHtml(opt)}" />
+            <span>${escapeHtml(opt)}</span>
+          </label>
+        `).join('');
+        return `
+          <li class="q-item" id="${item.id}" data-answer="${escapeHtml(item.answer)}">
+            <div class="q-text">
+              <span class="q-num">${escapeHtml(item.num)}</span>
+              <span>${escapeHtml(item.before)}</span>
+              <span class="choice-pills" role="radiogroup" aria-label="Activity 4 Question ${escapeHtml(item.num)}">${pills}</span>
+              <span>${escapeHtml(item.after)}</span>
+            </div>
+            <div class="fb-wrap"><span class="badge-fb"></span><span class="correct-answer-note"></span></div>
+          </li>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 3. SCORM 1.2 & LOCALSTORAGE PERSISTENCE LAYER
+    // =========================================================================
+    const state = {
+      activeTab: 'activity-1',
+      taskScores: {},
+      checkedPanels: {},
+      itemFeedback: {},
+      inputs: {},
+      studentMeta: { name: '', group: '' }
+    };
+
+    const scormBridge = (function () {
+      let api = null;
+      let initialized = false;
+      const startTimeMs = Date.now();
+
+      function findApi(win) {
+        let current = win, depth = 0;
+        while (current && depth < 25) {
+          if (current.API) return current.API;
+          if (current.parent && current.parent !== current) current = current.parent;
+          else if (current.opener && current.opener !== current) current = current.opener;
+          else break;
+          depth++;
+        }
+        return null;
+      }
+
+      function init() {
+        try {
+          api = findApi(window);
+          if (api && typeof api.LMSInitialize === 'function') {
+            const res = api.LMSInitialize('');
+            initialized = res === 'true' || res === true;
+            if (initialized && typeof api.LMSGetValue === 'function') {
+              const suspended = api.LMSGetValue('cmi.suspend_data');
+              if (suspended) return JSON.parse(suspended);
+            }
+          }
+        } catch (e) {}
+        return null;
+      }
+
+      function formatSessionTime(ms) {
+        const totalSec = Math.max(0, Math.floor(ms / 1000));
+        const h = String(Math.floor(totalSec / 3600)).padStart(2, '0');
+        const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
+        const s = String(totalSec % 60).padStart(2, '0');
+        return `${h}:${m}:${s}`;
+      }
+
+      function sync(snapshot) {
+        const serialized = JSON.stringify(snapshot);
+        try { localStorage.setItem(WORKSHEET_STORAGE_KEY, serialized); } catch (e) {}
+        if (api && initialized) {
+          try {
+            api.LMSSetValue('cmi.suspend_data', serialized);
+            api.LMSSetValue('cmi.core.session_time', formatSessionTime(Date.now() - startTimeMs));
+            api.LMSSetValue('cmi.core.score.min', '0');
+            api.LMSSetValue('cmi.core.score.max', '10');
+            const completedIds = PANEL_IDS.filter(id => Object.prototype.hasOwnProperty.call(snapshot.taskScores, id));
+            if (completedIds.length > 0) {
+              const avg = completedIds.reduce((sum, id) => sum + snapshot.taskScores[id], 0) / completedIds.length;
+              api.LMSSetValue('cmi.core.score.raw', avg.toFixed(1));
+              api.LMSSetValue('cmi.core.lesson_status', completedIds.length === PANEL_IDS.length ? (avg >= 6.5 ? 'passed' : 'failed') : 'incomplete');
+            } else {
+              api.LMSSetValue('cmi.core.lesson_status', 'incomplete');
+            }
+            api.LMSCommit('');
+          } catch (e) {}
+        }
+      }
+
+      function finish() {
+        if (api && initialized) {
+          try {
+            api.LMSSetValue('cmi.core.session_time', formatSessionTime(Date.now() - startTimeMs));
+            api.LMSSetValue('cmi.core.exit', 'suspend');
+            api.LMSCommit('');
+            api.LMSFinish('');
+          } catch (e) {}
+        }
+      }
+
+      return { init, sync, finish };
+    })();
+
+    function captureInputsIntoState() {
+      document.querySelectorAll('.q-item').forEach(item => {
+        const dropZone = item.querySelector('.drop-zone');
+        if (dropZone) { state.inputs[item.id] = dropZone.dataset.value || ''; return; }
+        const select = item.querySelector('select');
+        if (select) { state.inputs[item.id] = select.value; return; }
+        const checked = item.querySelector('input[type="radio"]:checked');
+        state.inputs[item.id] = checked ? checked.value : '';
+      });
+      const nameInput = document.getElementById('student-name-input');
+      const groupInput = document.getElementById('student-group-input');
+      state.studentMeta = {
+        name: nameInput ? nameInput.value : '',
+        group: groupInput ? groupInput.value : ''
+      };
+    }
+
+    function persistState() {
+      captureInputsIntoState();
+      scormBridge.sync(state);
+    }
+
+    function loadSavedState() {
+      let parsed = scormBridge.init();
+      if (!parsed) {
+        try {
+          const raw = localStorage.getItem(WORKSHEET_STORAGE_KEY);
+          if (raw) parsed = JSON.parse(raw);
+        } catch (e) { parsed = null; }
+      }
+      if (!parsed || typeof parsed !== 'object') return;
+
+      if (parsed.activeTab) state.activeTab = parsed.activeTab;
+      if (parsed.taskScores && typeof parsed.taskScores === 'object') state.taskScores = { ...parsed.taskScores };
+      if (parsed.checkedPanels && typeof parsed.checkedPanels === 'object') state.checkedPanels = { ...parsed.checkedPanels };
+      if (parsed.itemFeedback && typeof parsed.itemFeedback === 'object') state.itemFeedback = { ...parsed.itemFeedback };
+      if (parsed.inputs && typeof parsed.inputs === 'object') state.inputs = { ...parsed.inputs };
+      if (parsed.studentMeta && typeof parsed.studentMeta === 'object') state.studentMeta = { ...parsed.studentMeta };
+
+      const nameInput = document.getElementById('student-name-input');
+      const groupInput = document.getElementById('student-group-input');
+      if (nameInput && state.studentMeta.name) nameInput.value = state.studentMeta.name;
+      if (groupInput && state.studentMeta.group) groupInput.value = state.studentMeta.group;
+
+      document.querySelectorAll('.q-item').forEach(item => {
+        const savedVal = state.inputs[item.id];
+        if (!savedVal) return;
+        const dropZone = item.querySelector('.drop-zone');
+        if (dropZone) { setDropZoneValue(dropZone, savedVal, false); return; }
+        const select = item.querySelector('select');
+        if (select) select.value = savedVal;
+        else {
+          const radio = item.querySelector(`input[type="radio"][value="${CSS.escape(savedVal)}"]`);
+          if (radio) radio.checked = true;
+        }
+      });
+
+      PANEL_IDS.forEach(panelId => {
+        if (state.checkedPanels[panelId]) applyPanelFeedback(panelId, false);
+      });
+
+      if (state.activeTab) openTab(state.activeTab, false);
+    }
+
+    // =========================================================================
+    // 4. NAVIGATION, CORRECTION, SCORING, RECEIPT & PDF EXPORT
+    // =========================================================================
+    function openTab(tabName, shouldPersist = true) {
+      state.activeTab = tabName;
+      document.querySelectorAll('.tag-btn').forEach(btn => {
+        const isTarget = btn.dataset.tab === tabName;
+        btn.classList.toggle('active', isTarget);
+        btn.setAttribute('aria-selected', isTarget ? 'true' : 'false');
+      });
+      document.querySelectorAll('.task-panel').forEach(panel => {
+        panel.classList.toggle('active', panel.dataset.panel === tabName);
+      });
+      if (shouldPersist) persistState();
+    }
+
+    function applyPanelFeedback(panelId, recordScore = true) {
+      const panel = document.getElementById(panelId);
+      const items = panel.querySelectorAll('.q-item');
+      let correctCount = 0;
+
+      items.forEach(item => {
+        const expected = (item.dataset.answer || '').trim();
+        const badge = item.querySelector('.badge-fb');
+        const note = item.querySelector('.correct-answer-note');
+        const dropZone = item.querySelector('.drop-zone');
+        const select = item.querySelector('select');
+        const checkedRadio = item.querySelector('input[type="radio"]:checked');
+        const chosen = (
+          dropZone ? (dropZone.dataset.value || '')
+          : (select ? select.value : (checkedRadio ? checkedRadio.value : ''))
+        ).trim();
+
+        item.classList.remove('is-correct', 'is-wrong');
+        if (note) note.textContent = '';
+
+        if (chosen === expected) {
+          item.classList.add('is-correct');
+          if (badge) badge.textContent = '✓ Correct';
+          state.itemFeedback[item.id] = { status: 'correct', answer: expected };
+          correctCount++;
+        } else {
+          item.classList.add('is-wrong');
+          if (badge) badge.textContent = chosen ? '✗ Incorrect' : '• Unanswered';
+          if (note) note.textContent = `Answer: ${expected}`;
+          state.itemFeedback[item.id] = { status: 'wrong', answer: expected };
+        }
+      });
+
+      const scoreEl = document.getElementById('score-' + panelId);
+      scoreEl.textContent = `Score: ${correctCount} / ${items.length}`;
+      state.checkedPanels[panelId] = true;
+      if (recordScore) state.taskScores[panelId] = (correctCount / items.length) * 10;
+    }
+
+    function checkPanel(panelId) {
+      applyPanelFeedback(panelId, true);
+      updateResults();
+      persistState();
+    }
+
+    function resetPanel(panelId) {
+      const panel = document.getElementById(panelId);
+      panel.querySelectorAll('.q-item').forEach(item => {
+        item.classList.remove('is-correct', 'is-wrong');
+        const badge = item.querySelector('.badge-fb');
+        if (badge) badge.textContent = '';
+        const note = item.querySelector('.correct-answer-note');
+        if (note) note.textContent = '';
+        const dropZone = item.querySelector('.drop-zone');
+        if (dropZone) setDropZoneValue(dropZone, '', false);
+        const select = item.querySelector('select');
+        if (select) select.selectedIndex = 0;
+        item.querySelectorAll('input[type="radio"]').forEach(r => { r.checked = false; });
+        delete state.inputs[item.id];
+        delete state.itemFeedback[item.id];
+      });
+      if (panelId === 'activity-1') { selectedBankWord = null; refreshWordBankHighlights(); }
+      const scoreEl = document.getElementById('score-' + panelId);
+      if (scoreEl) scoreEl.textContent = '';
+      delete state.taskScores[panelId];
+      delete state.checkedPanels[panelId];
+      updateResults();
+      persistState();
+    }
+
+    function resetAllActivities() {
+      PANEL_IDS.forEach(panelId => resetPanel(panelId));
+      openTab('activity-1');
+    }
+
+    function syncPrintReceipt() {
+      const completed = PANEL_IDS.filter(id => Object.prototype.hasOwnProperty.call(state.taskScores, id));
+      const average = completed.length
+        ? completed.reduce((total, id) => total + state.taskScores[id], 0) / completed.length
+        : 0;
+
+      let statusLabel = 'PROVISIONAL';
+      if (completed.length === PANEL_IDS.length) {
+        statusLabel = average >= 6.5 ? 'PASSED' : 'NOT PASSED';
+      }
+
+      const nameInput = document.getElementById('student-name-input');
+      const groupInput = document.getElementById('student-group-input');
+      const studentName = nameInput ? nameInput.value.trim() : '';
+      const studentGroup = groupInput ? groupInput.value.trim() : '';
+
+      const fmt = id => (Object.prototype.hasOwnProperty.call(state.taskScores, id) ? state.taskScores[id].toFixed(1) : '--');
+      const recName = document.getElementById('rec-student-name');
+      const recGroup = document.getElementById('rec-student-group');
+      const recBreakdown = document.getElementById('rec-tasks-breakdown');
+      const recAvgStatus = document.getElementById('rec-avg-status');
+      const recTime = document.getElementById('rec-timestamp');
+
+      if (recName) recName.textContent = studentName || 'Not specified';
+      if (recGroup) recGroup.textContent = studentGroup || '—';
+      if (recBreakdown) recBreakdown.textContent = `${fmt('activity-1')} / ${fmt('activity-2')} / ${fmt('activity-3')} / ${fmt('activity-4')}`;
+      if (recAvgStatus) recAvgStatus.textContent = `${average.toFixed(1)} / 10 (${statusLabel})`;
+      if (recTime) {
+        recTime.textContent = (completed.length > 0 || studentName)
+          ? new Date().toLocaleString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })
+          : '—';
+      }
+    }
+
+    function exportWorkshopPDF() {
+      updateResults();
+
+      const dateEl = document.getElementById('pdf-export-date');
+      if (dateEl) {
+        dateEl.textContent = 'Exported: ' + new Date().toLocaleDateString('en-GB', {
+          day: '2-digit',
+          month: 'short',
+          year: 'numeric'
+        });
+      }
+
+      document.querySelectorAll('input[type="text"]').forEach(inp => {
+        inp.setAttribute('value', inp.value);
+      });
+
+      // Ensure all tabs are visible before printing
+      const panels = document.querySelectorAll('.task-panel');
+      const previousStates = Array.from(panels, p => p.style.display);
+      panels.forEach(p => { p.style.display = 'block'; });
+
+      const restore = () => {
+        panels.forEach((p, i) => { p.style.display = previousStates[i]; });
+        window.removeEventListener('afterprint', restore);
+      };
+      window.addEventListener('afterprint', restore);
+
+      window.print();
+      setTimeout(restore, 1000);
+    }
+
+    function updateResults() {
+      const totalTasks = PANEL_IDS.length;
+      const completed = PANEL_IDS.filter(id => Object.prototype.hasOwnProperty.call(state.taskScores, id));
+      const pending = totalTasks - completed.length;
+      const average = completed.length
+        ? completed.reduce((total, id) => total + state.taskScores[id], 0) / completed.length
+        : null;
+
+      document.getElementById('average-score').textContent = average === null ? '— / 10' : `${average.toFixed(1)} / 10`;
+
+      const headerAverage = document.getElementById('header-average-text');
+      const headerProgressFill = document.getElementById('header-progress-bar');
+      const headerProgressTrack = document.getElementById('header-progress-track');
+      const headerStatus = completed.length < totalTasks ? 'Provisional' : (average >= 6.5 ? 'Passed' : 'Not Passed');
+      const displayedAverage = average === null ? 0 : average;
+      headerAverage.textContent = `${displayedAverage.toFixed(1)} / 10 (${headerStatus})`;
+      headerProgressFill.style.width = `${Math.max(0, Math.min(100, displayedAverage * 10))}%`;
+      headerProgressTrack.setAttribute('aria-valuenow', displayedAverage.toFixed(1));
+
+      document.getElementById('completed-count').textContent = `${completed.length} / ${totalTasks}`;
+      document.getElementById('pending-count').textContent = `${pending} / ${totalTasks}`;
+
+      const status = document.getElementById('overall-status');
+      status.className = 'status-pill';
+      if (completed.length < totalTasks) status.textContent = 'PROVISIONAL';
+      else if (average >= 6.5) { status.textContent = 'PASSED'; status.classList.add('pass'); }
+      else { status.textContent = 'NOT PASSED'; status.classList.add('fail'); }
+
+      PANEL_IDS.forEach(id => {
+        const statusCell = document.getElementById('status-' + id);
+        const scoreCell = document.getElementById('result-' + id);
+        if (Object.prototype.hasOwnProperty.call(state.taskScores, id)) {
+          statusCell.textContent = 'Completed';
+          statusCell.classList.add('done');
+          scoreCell.textContent = `${state.taskScores[id].toFixed(1)} / 10`;
+        } else {
+          statusCell.textContent = 'Pending';
+          statusCell.classList.remove('done');
+          scoreCell.textContent = '—';
+        }
+      });
+
+      syncPrintReceipt();
+    }
+
+    renderExercises();
+    loadSavedState();
+    updateResults();
+
+    document.addEventListener('change', event => {
+      if (event.target.matches('select.gap-select, input[type="radio"]')) {
+        persistState();
+      }
+    });
+
+    window.addEventListener('pagehide', () => {
+      persistState();
+      scormBridge.finish();
+    });
+  </script>
+</body>
+</html>

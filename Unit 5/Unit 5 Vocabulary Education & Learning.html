@@ -1,0 +1,2454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Education &amp; Learning — Advanced Vocabulary</title>
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #fff0f5 0%, #eef7ff 50%, #fff9e6 100%);
+      --surface: #ffffff;
+      --surface-soft: #fff7fa;
+      --ink: #1b1e2b;
+      --muted: #555c72;
+
+      /* Vivid Palette */
+      --violet: #6c2bd9;
+      --violet-dark: #4e1aa8;
+      --magenta: #ec4899;
+      --coral: #ff5a36;
+      --amber: #f59e0b;
+      --emerald: #10b981;
+      --sky: #0ea5e9;
+
+      --correct-bg: #dcfce7;
+      --correct-border: #16a34a;
+      --correct-text: #14532d;
+
+      --wrong-bg: #fee2e2;
+      --wrong-border: #ef4444;
+      --wrong-text: #7f1d1d;
+
+      --radius: 18px;
+      --shadow: 0 12px 32px rgba(78, 26, 168, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Segoe UI', Roboto, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-gradient);
+      color: var(--ink);
+      line-height: 1.6;
+      overflow-x: clip;
+    }
+
+    /* Header */
+    header {
+      position: relative;
+      z-index: 1;
+      background: linear-gradient(120deg, #6c2bd9 0%, #db2777 55%, #f97316 100%);
+      color: #ffffff;
+      padding: 2.5rem 1.5rem 2.25rem;
+      text-align: center;
+      box-shadow: 0 8px 28px rgba(108, 43, 217, 0.25);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .header-text {
+      text-align: left;
+      flex: 1 1 320px;
+    }
+
+    .header-actions-area {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-pdf-download {
+      background: linear-gradient(135deg, #EDE9FE 0%, #DDD6FE 100%);
+      color: #4C1D95;
+      border: 1.5px solid #C4B5FD;
+      padding: 0.78rem 1.15rem;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: 0 4px 12px rgba(139, 92, 246, 0.22);
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-pdf-download:hover {
+      background: linear-gradient(135deg, #DDD6FE 0%, #C4B5FD 100%);
+      color: #3B0764;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(139, 92, 246, 0.32);
+    }
+
+    .btn-pdf-download svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .header-progress {
+      flex: 0 1 320px;
+      min-width: 250px;
+      padding: 1rem 1.15rem;
+      border: 1.5px solid rgba(255,255,255,0.28);
+      border-radius: 16px;
+      background: rgba(255,255,255,0.13);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.12);
+      text-align: left;
+    }
+
+    .header-progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.65rem;
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .header-progress-score {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.28);
+    }
+
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #fde047, #ffffff);
+      transition: width 0.35s ease;
+    }
+
+    @media (max-width: 640px) {
+      .header-inner { justify-content: center; }
+      .header-text { text-align: center; flex-basis: 100%; }
+      .header-actions-area { justify-content: center; width: 100%; }
+      .header-progress { flex: 1 1 100%; max-width: 420px; }
+      .header-progress-top { font-size: 0.86rem; }
+    }
+
+    .badge {
+      display: inline-block;
+      background: #fde047;
+      color: #3b0764;
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.28rem 0.8rem;
+      border-radius: 999px;
+      margin-bottom: 0.5rem;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: clamp(1.85rem, 4vw, 2.75rem);
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+    }
+
+    header .author {
+      margin-top: 0.35rem;
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: #fff1f2;
+    }
+
+    /* Main Container */
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 940px;
+      margin: 2rem auto 4rem;
+      padding: 0 1.25rem;
+    }
+
+    /* Clickable Task Tags / Tabs */
+    .task-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .tag-btn {
+      flex: 1 1 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      padding: 0.9rem 1.2rem;
+      border-radius: 14px;
+      border: 2.5px solid transparent;
+      background: #ffffff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(27, 30, 43, 0.07);
+      transition: all 0.2s ease;
+    }
+
+    .tag-btn .tag-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 900;
+      flex: 0 0 28px;
+    }
+
+    .tag-btn[data-tab="activity-1"] .tag-num { background: #ec4899; }
+    .tag-btn[data-tab="activity-2"] .tag-num { background: #0ea5e9; }
+    .tag-btn[data-tab="activity-3"] .tag-num { background: #f97316; }
+    .tag-btn[data-tab="results"] .tag-num { background: var(--violet); }
+
+    .tag-btn:hover {
+      transform: translateY(-2px);
+      border-color: #d8b4fe;
+    }
+
+    .tag-btn.active[data-tab="activity-1"] {
+      background: linear-gradient(135deg, #fdf2f8, #fce7f3);
+      border-color: #ec4899;
+      color: #9d174d;
+    }
+
+    .tag-btn.active[data-tab="activity-2"] {
+      background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+      border-color: #0ea5e9;
+      color: #075985;
+    }
+
+    .tag-btn.active[data-tab="activity-3"] {
+      background: linear-gradient(135deg, #fff7ed, #ffedd5);
+      border-color: #f97316;
+      color: #9a3412;
+    }
+
+    .tag-btn.active[data-tab="results"] {
+      background: linear-gradient(135deg, #f3e8ff, #fce7f3);
+      border-color: var(--violet);
+      color: var(--violet-dark);
+    }
+
+    /* Single Active Task Panel */
+    .task-panel {
+      display: none;
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      border-top: 6px solid var(--violet);
+      animation: fadeIn 0.22s ease;
+    }
+
+    .task-panel.active {
+      display: block;
+    }
+
+    .task-panel[data-panel="activity-1"] { border-top-color: #ec4899; }
+    .task-panel[data-panel="activity-2"] { border-top-color: #0ea5e9; }
+    .task-panel[data-panel="activity-3"] { border-top-color: #f97316; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .panel-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      background: #faf5ff;
+      border: 1.5px solid #e9d5ff;
+      border-radius: 14px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .panel-banner h2 {
+      margin: 0;
+      font-size: 1.45rem;
+      color: var(--violet-dark);
+    }
+
+    .panel-banner p {
+      margin: 0.2rem 0 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .subtask-heading {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin: 1.75rem 0 0.4rem;
+      padding-left: 0.65rem;
+      border-left: 4px solid var(--magenta);
+    }
+
+    .subtask-heading:first-of-type {
+      margin-top: 0;
+    }
+
+    /* Section 1B wrapper so sticky box only sticks within 1B and disappears for 1C */
+    .subtask-section-1b {
+      position: relative;
+      padding-bottom: 0.25rem;
+    }
+
+    /* Two stacked sub-activities inside Activity 2 on the same page */
+    .exercise-block {
+      position: relative;
+      isolation: isolate;
+      padding: 1.25rem;
+      border: 1.5px solid #e0f2fe;
+      background: #fcfdff;
+      border-radius: 16px;
+      margin-bottom: 2rem;
+    }
+
+    .exercise-block-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .exercise-block-title {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: #0369a1;
+    }
+
+    .exercise-block-sub {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .exercise-divider {
+      border: 0;
+      border-top: 2px dashed #bae6fd;
+      margin: 2.25rem 0;
+    }
+
+    /* Question Items */
+    .q-list {
+      list-style: none;
+      padding: 0;
+      margin: 0.75rem 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .q-item {
+      background: #fafafa;
+      border: 1.5px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 0.85rem 1.1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      transition: all 0.2s ease;
+    }
+
+    .q-text {
+      flex: 1 1 430px;
+      font-size: 1rem;
+    }
+
+    .q-num {
+      font-weight: 900;
+      color: var(--violet);
+      margin-right: 0.35rem;
+    }
+
+    select.gap-select {
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--violet-dark);
+      background: #ffffff;
+      border: 2px solid #c084fc;
+      border-radius: 8px;
+      padding: 0.25rem 0.65rem;
+      margin: 0.15rem 0.25rem;
+      cursor: pointer;
+    }
+
+    select.gap-select:focus {
+      outline: none;
+      border-color: var(--magenta);
+      box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.2);
+    }
+
+    /* Sticky Definition Reference Box in 1B */
+    .idiom-box {
+      position: sticky;
+      top: 0.65rem;
+      z-index: 25;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+      gap: 0.45rem 1.15rem;
+      background: linear-gradient(135deg, #fdf4ff, #eff6ff);
+      border: 2px solid #c084fc;
+      border-radius: 14px;
+      padding: 0.85rem 1.1rem;
+      margin: 0.75rem 0 1rem;
+      font-size: 0.9rem;
+      box-shadow: 0 10px 24px rgba(108, 43, 217, 0.15);
+    }
+
+    .idiom-box strong {
+      color: #be185d;
+      margin-right: 0.3rem;
+    }
+
+    /* Fixed-on-Top Word Bank Box per Activity */
+    .pinned-bank-spacer {
+      display: none;
+      margin-bottom: 1rem;
+    }
+
+    .pinned-bank-spacer.is-active {
+      display: block;
+    }
+
+    .sticky-bank-wrap {
+      position: relative;
+      z-index: 30;
+      background: linear-gradient(135deg, #f0f9ff, #fdf2f8);
+      border: 2px solid #7dd3fc;
+      border-radius: 14px;
+      padding: 0.85rem 1rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 8px 20px rgba(14, 165, 233, 0.14);
+      transition: box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .sticky-bank-wrap.is-fixed-top {
+      position: fixed;
+      top: 0.65rem;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(852px, calc(100vw - 5.5rem));
+      margin-bottom: 0;
+      z-index: 45;
+      border-color: #0284c7;
+      background: rgba(248, 250, 255, 0.98);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 14px 32px rgba(14, 165, 233, 0.25);
+    }
+
+    .bank-helper {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #0369a1;
+      margin-bottom: 0.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .bank-tag-badge {
+      display: inline-block;
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1px solid #7dd3fc;
+      border-radius: 999px;
+      padding: 0.08rem 0.55rem;
+      font-size: 0.75rem;
+      font-weight: 800;
+      margin-right: 0.35rem;
+    }
+
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .word-pill {
+      background: #ffffff;
+      border: 1.5px solid #38bdf8;
+      color: #0369a1;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 0.28rem 0.78rem;
+      border-radius: 999px;
+      cursor: grab;
+      user-select: none;
+      transition: transform 0.12s ease, background 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+      box-shadow: 0 2px 6px rgba(14, 165, 233, 0.12);
+    }
+
+    .word-pill:hover {
+      background: #e0f2fe;
+      transform: translateY(-1px);
+    }
+
+    .word-pill:active {
+      cursor: grabbing;
+    }
+
+    .word-pill.is-dragging {
+      opacity: 0.45;
+    }
+
+    .word-pill.is-selected {
+      background: linear-gradient(135deg, #6c2bd9, #ec4899);
+      color: #ffffff;
+      border-color: #6c2bd9;
+      box-shadow: 0 4px 12px rgba(108, 43, 217, 0.3);
+    }
+
+    /* Drag & Drop Gap Zones (Activity 2) */
+    .drop-gap-wrap {
+      display: inline-flex;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0.15rem 0.25rem;
+    }
+
+    .drop-gap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.35rem;
+      min-width: 155px;
+      min-height: 34px;
+      padding: 0.2rem 0.55rem;
+      border: 2px dashed #38bdf8;
+      border-radius: 9px;
+      background: #f0f9ff;
+      color: #64748b;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .drop-gap:hover,
+    .drop-gap.drag-over {
+      border-color: #ec4899;
+      background: #fdf2f8;
+      box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.18);
+    }
+
+    .drop-gap.has-value {
+      border-style: solid;
+      border-color: #6c2bd9;
+      background: #f3e8ff;
+      color: var(--violet-dark);
+    }
+
+    .drop-gap-clear {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border: none;
+      border-radius: 50%;
+      background: rgba(108, 43, 217, 0.15);
+      color: var(--violet-dark);
+      font-size: 0.78rem;
+      font-weight: 900;
+      line-height: 1;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .drop-gap-clear:hover {
+      background: #ef4444;
+      color: #ffffff;
+    }
+
+    /* Multiple Choice Pills (Activity 3) */
+    .choice-pills {
+      display: inline-flex;
+      background: #f3e8ff;
+      padding: 3px;
+      border-radius: 9px;
+      margin: 0 0.25rem;
+      vertical-align: middle;
+    }
+
+    .choice-pills label {
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .choice-pills input[type="radio"] {
+      display: none;
+    }
+
+    .choice-pills input[type="radio"] + span {
+      display: inline-block;
+      padding: 0.2rem 0.7rem;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 0.93rem;
+      color: #4c1d95;
+      transition: all 0.15s ease;
+    }
+
+    .choice-pills input[type="radio"]:checked + span {
+      background: linear-gradient(135deg, #ec4899, #f97316);
+      color: #ffffff;
+    }
+
+    /* Feedback States */
+    .q-item.is-correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+    }
+
+    .q-item.is-wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+    }
+
+    .badge-fb {
+      display: none;
+      font-size: 0.84rem;
+      font-weight: 800;
+      padding: 0.22rem 0.65rem;
+      border-radius: 7px;
+    }
+
+    .q-item.is-correct .badge-fb {
+      display: inline-block;
+      background: #bbf7d0;
+      color: var(--correct-text);
+    }
+
+    .q-item.is-wrong .badge-fb {
+      display: inline-block;
+      background: #fecaca;
+      color: var(--wrong-text);
+    }
+
+    /* Actions */
+    .action-bar {
+      margin-top: 1.5rem;
+      padding-top: 1.25rem;
+      border-top: 2px dashed #e5e7eb;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    button.action-btn {
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 800;
+      padding: 0.68rem 1.3rem;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.2s ease;
+    }
+
+    button.action-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-check {
+      background: linear-gradient(135deg, #6c2bd9, #ec4899);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(236, 72, 153, 0.3);
+    }
+
+    .btn-reset {
+      background: #f3f4f6;
+      color: #374151;
+      border: 1.5px solid #d1d5db;
+    }
+
+    .score-text {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--violet-dark);
+    }
+
+    .results-heading-icon {
+      display: inline-block;
+      margin-right: 0.35em;
+      font-size: 0.9em;
+      vertical-align: 0.02em;
+    }
+
+    .results-tab-icon {
+      display: inline-block;
+      width: 1.15rem;
+      height: 1.15rem;
+      flex: 0 0 1.15rem;
+      vertical-align: middle;
+    }
+
+    /* Results Panel */
+    .results-panel {
+      border-top-color: var(--violet);
+    }
+    .results-intro {
+      color: var(--muted);
+      margin: 0.25rem 0 1.4rem;
+      font-size: 1.02rem;
+    }
+    .results-cards {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.5rem;
+    }
+    .result-card {
+      background: linear-gradient(135deg, #faf5ff, #fff7fa);
+      border: 1.5px solid #e9d5ff;
+      border-radius: 14px;
+      padding: 1rem 1.1rem;
+      min-width: 0;
+    }
+    .result-card:nth-child(2) { background: linear-gradient(135deg, #f0f9ff, #eff6ff); border-color: #bae6fd; }
+    .result-card:nth-child(3) { background: linear-gradient(135deg, #fff7ed, #fffbeb); border-color: #fed7aa; }
+    .result-card:nth-child(4) { background: linear-gradient(135deg, #fdf2f8, #fff1f2); border-color: #fbcfe8; }
+    .result-label {
+      display: block;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.045em;
+      text-transform: uppercase;
+      margin-bottom: 0.55rem;
+    }
+    .result-value {
+      display: block;
+      color: var(--ink);
+      font-size: clamp(1.35rem, 3vw, 1.8rem);
+      line-height: 1.2;
+      font-weight: 900;
+    }
+    .status-pill {
+      display: inline-block;
+      border-radius: 999px;
+      padding: 0.38rem 0.8rem;
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 0.9rem;
+      font-weight: 900;
+    }
+    .status-pill.pass { background: var(--correct-bg); color: var(--correct-text); }
+    .status-pill.fail { background: var(--wrong-bg); color: var(--wrong-text); }
+    .results-table-wrap { overflow-x: auto; }
+    .results-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 420px;
+    }
+    .results-table th, .results-table td {
+      text-align: left;
+      padding: 0.85rem 0.75rem;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .results-table th {
+      color: var(--violet-dark);
+      font-weight: 900;
+    }
+    .task-status { font-weight: 700; color: var(--muted); }
+    .task-status.done { color: var(--correct-text); }
+    .results-note {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin: 1rem 0 0;
+    }
+
+    /* Student Submission Receipt Card */
+    .student-receipt-box {
+      margin-top: 1.75rem;
+      background: #faf5ff;
+      border: 1.5px solid #d8b4fe;
+      border-radius: 14px;
+      padding: 1.25rem 1.4rem;
+    }
+
+    .student-receipt-box h4 {
+      margin: 0 0 0.9rem;
+      color: var(--violet-dark);
+      font-size: 1.05rem;
+      font-weight: 900;
+    }
+
+    .student-fields-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    .student-field-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 0.35rem;
+    }
+
+    .student-field-group input {
+      width: 100%;
+      padding: 0.6rem 0.8rem;
+      border: 1.5px solid #d8b4fe;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--ink);
+      background: #ffffff;
+    }
+
+    .receipt-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.65rem 1.1rem;
+      background: #ffffff;
+      border: 1px solid #e9d5ff;
+      border-radius: 12px;
+      padding: 0.9rem 1rem;
+      font-size: 0.88rem;
+    }
+
+    .receipt-item span {
+      color: var(--muted);
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .receipt-item strong {
+      color: var(--violet-dark);
+      font-size: 0.95rem;
+    }
+
+    .print-only-meta {
+      display: none;
+    }
+
+    @media (max-width: 720px) {
+      .results-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .idiom-box, .sticky-bank-wrap {
+        max-height: 36vh;
+        overflow-y: auto;
+      }
+      .sticky-bank-wrap.is-fixed-top {
+        width: calc(100vw - 2.5rem);
+      }
+      .exercise-block {
+        padding: 0.9rem;
+      }
+    }
+    @media (max-width: 420px) {
+      .results-cards { grid-template-columns: 1fr 1fr; gap: 0.55rem; }
+      .result-card { padding: 0.8rem; }
+    }
+
+    /* Print / PDF Export Stylesheet */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 13mm 13mm 15mm 13mm;
+      }
+
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      body {
+        background: #ffffff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        font-size: 10pt;
+      }
+
+      header {
+        padding: 1.4rem 1.5rem !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .btn-pdf-download,
+      .header-actions-area .btn-pdf-download,
+      .task-tags,
+      .action-bar,
+      .pinned-bank-spacer {
+        display: none !important;
+      }
+
+      .print-only-meta {
+        display: flex !important;
+        justify-content: space-between;
+        align-items: center;
+        background: #faf5ff;
+        border: 1px solid #d8b4fe;
+        border-radius: 10px;
+        padding: 0.55rem 0.9rem;
+        margin-bottom: 1rem;
+        font-size: 8.5pt;
+        color: var(--violet-dark);
+        font-weight: 700;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .container {
+        max-width: 100% !important;
+        margin: 0.75rem 0 0 !important;
+        padding: 0 !important;
+      }
+
+      .task-panel {
+        display: block !important;
+        box-shadow: none !important;
+        margin-bottom: 1.25rem !important;
+        padding: 1.25rem !important;
+      }
+
+      #activity-2,
+      #activity-3,
+      #results {
+        page-break-before: always;
+        break-before: page;
+      }
+
+      .idiom-box,
+      .sticky-bank-wrap,
+      .sticky-bank-wrap.is-fixed-top {
+        position: static !important;
+        transform: none !important;
+        width: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
+        box-shadow: none !important;
+        backdrop-filter: none !important;
+      }
+
+      .q-item,
+      .student-receipt-box,
+      .receipt-summary-grid,
+      .result-card {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .panel-banner {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+
+      .exercise-block {
+        break-inside: auto;
+        page-break-inside: auto;
+      }
+
+      .exercise-block-header {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+
+      h2, h3, h4, .subtask-heading {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+
+      p, li {
+        orphans: 3;
+        widows: 3;
+      }
+
+      .student-field-group input {
+        border: none !important;
+        border-bottom: 1.5px solid var(--violet) !important;
+        border-radius: 0 !important;
+        padding: 0.15rem 0.25rem !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="header-text">
+        <div class="badge">Advanced Vocabulary</div>
+        <h1>Education &amp; Learning</h1>
+        <div class="author">Blanca Climent Domínguez</div>
+      </div>
+      <div class="header-actions-area">
+        <button type="button" class="btn-pdf-download" onclick="exportWorkshopPDF()" title="Download complete worksheet and results as a styled PDF">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Download PDF</span>
+        </button>
+        <div class="header-progress" aria-label="Overall vocabulary progress">
+          <div class="header-progress-top">
+            <span>Vocabulary Average:</span>
+            <span class="header-progress-score" id="header-average">0.0 / 10 (Provisional)</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-label="Average score out of 10" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="header-progress-track">
+            <div class="progress-fill" id="header-progress-fill"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="print-only-meta">
+      <span>Education &amp; Learning — Advanced Vocabulary Dossier</span>
+      <span id="pdf-export-date"></span>
+    </div>
+
+    <!-- Clickable Task Tags (single Activity 2 tag) -->
+    <div class="task-tags" role="tablist" aria-label="Choose a task">
+      <button type="button" class="tag-btn active" data-tab="activity-1" role="tab" aria-selected="true" onclick="openTab('activity-1')">
+        <span class="tag-num">01</span>
+        <span>Activity 1</span>
+      </button>
+      <button type="button" class="tag-btn" data-tab="activity-2" role="tab" aria-selected="false" onclick="openTab('activity-2')">
+        <span class="tag-num">02</span>
+        <span>Activity 2</span>
+      </button>
+      <button type="button" class="tag-btn" data-tab="activity-3" role="tab" aria-selected="false" onclick="openTab('activity-3')">
+        <span class="tag-num">03</span>
+        <span>Activity 3</span>
+      </button>
+      <button type="button" class="tag-btn results-tab" data-tab="results" role="tab" aria-selected="false" onclick="openTab('results')">
+        <svg class="results-tab-icon" aria-hidden="true" viewBox="0 0 24 24" focusable="false">
+          <path d="M4 19.5h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          <rect x="5" y="11" width="3.5" height="8" rx="1" fill="#ec4899"/>
+          <rect x="10.25" y="6.5" width="3.5" height="12.5" rx="1" fill="#0ea5e9"/>
+          <rect x="15.5" y="3.5" width="3.5" height="15.5" rx="1" fill="#f97316"/>
+        </svg>
+        <span>Results Panel</span>
+      </button>
+    </div>
+
+    <!-- ACTIVITY 1 PANEL -->
+    <div class="task-panel active" data-panel="activity-1" id="activity-1" role="tabpanel">
+      <div class="panel-banner">
+        <div>
+          <h2>Activity 1</h2>
+          <p>Collocations: education — matching meanings &amp; completing sentences.</p>
+        </div>
+      </div>
+
+      <!-- 1B Section: Sticky definitions box stays pinned only while scrolling through 1B, then scrolls away before 1C -->
+      <div class="subtask-section-1b">
+        <h3 class="subtask-heading">1B. Match the collocations in bold in 1–10 with their meanings (a–j)</h3>
+        <p style="color: var(--muted); margin: 0.25rem 0 0.75rem;">Look at these different responses to Question 3 in Ex 1A. Match the collocations in bold in 1–10 with their meanings (a–j).</p>
+
+        <div class="idiom-box" aria-label="Meanings a to j">
+          <div><strong>a.</strong> never settling for second best</div>
+          <div><strong>b.</strong> doing things first, not waiting to be told to do them</div>
+          <div><strong>c.</strong> providing a context where someone is helped to grow</div>
+          <div><strong>d.</strong> becoming as good as you're able to be</div>
+          <div><strong>e.</strong> meeting challenging or difficult requirements</div>
+          <div><strong>f.</strong> not treating people as if they are all the same</div>
+          <div><strong>g.</strong> helping people to get along in a positive way</div>
+          <div><strong>h.</strong> encouraging the belief that the other person is as worthy as oneself</div>
+          <div><strong>i.</strong> providing educational content of a high standard</div>
+          <div><strong>j.</strong> discovering what interests you in life</div>
+        </div>
+
+        <ol class="q-list">
+          <li class="q-item" data-item-id="a1b_1">
+            <div class="q-text"><span class="q-num">1.</span> For me, <strong>developing a nurturing environment</strong> is essential.</div>
+            <div>
+              <select class="gap-select" data-sub="1" aria-label="Activity 1B Question 1">
+                <option value="">— a–j —</option>
+                <option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option><option value="e">e</option>
+                <option value="f">f</option><option value="g">g</option><option value="h">h</option><option value="i">i</option><option value="j">j</option>
+              </select>
+              <span class="badge-fb"></span>
+            </div>
+          </li>
+
+          <li class="q-item" data-item-id="a1b_2">
+            <div class="q-text"><span class="q-num">2.</span> In my opinion, <strong>finding your own path</strong> is key.</div>
+            <div>
+              <select class="gap-select" data-sub="1" aria-label="Activity 1B Question 2">
+                <option value="">— a–j —</option>
+                <option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option><option value="e">e</option>
+                <option value="f">f</option><option value="g">g</option><option value="h">h</option><option value="i">i</option><option value="j">j</option>
+              </select>
+              <span class="badge-fb"></span>
+            </div>
+          </li>
+
+          <li class="q-item" data-item-id="a1b_3">
+            <div class="q-text"><span class="q-num">3.</span> <strong>Striving for excellence</strong> has always got to be the aim.</div>
+            <div>
+              <select class="gap-select" data-sub="1" aria-label="Activity 1B Question 3">
+                <option value="">— a–j —</option>
+                <option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option><option value="e">e</option>
+                <option value="f">f</option><option value="g">g</option><option value="h">h</option><option value="i">i</option><option value="j">j</option>
+              </select>
+              <span class="badge-fb"></span>
+            </div>
+          </li>
+
+          <li class="q-item" data-item-id="a1b_4">
+            <div class="q-text"><span class="q-num">4.</span> <strong>Fostering good relationships</strong> is definitely one of the goals of a teacher.</div>
+            <div>
+              <select class="gap-select" data-sub="1" aria-label="Activity 1B Question 4">
+                <option value="">— a–j —</option>
+                <option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option><option value="e">e</option>
+                <option value="f">f</option><option value="g">g</option><option value="h">h</option><option value="i">i</option><option value="j">j</option>
+              </select>
+              <span class="badge-fb"></span>
+            </div>
+          </li>
+
+          <li class="q-item" data-item-id="a1b_5">
+            <div class="q-text"><span class="q-num">5.</span> I would say that <strong>fulfilling your potential</strong> is the main focus of education.</div>
+            <div>
+              <select class="gap-select" data-sub="1" aria-label="Activity 1B Question 5">
+                <option value="">— a–j —</option>
+                <option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option><option value="e">e</option>
+                <option value="f">f</option><option value="g">g</option><option value="h">h</option><option value="i">i</option><option value="j">j</option>
+              </select>
+              <span class="badge-fb"></span>
+            </div>
+          </li>
+
+          <li class="q-item" data-item-id="a1b_6">
+            <div class="q-text"><span class="q-num">6.</span> For a school or college, it's <strong>delivering a quality curriculum</strong> that is at the heart of education.</div>
+            <div>
+              <select class="gap-select" data-sub="1" aria-label="Activity 1B Question 6">
+                <option value="">— a–j —</option>
+                <option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option><option value="e">e</option>
+                <option value="f">f</option><option value="g">g</option><option value="h">h</option><option value="i">i</option><option value="j">j</option>
+              </select>
+              <span class="badge-fb"></span>
+            </div>
+          </li>
+
+          <li class="q-item" data-item-id="a1b_7">
+            <div class="q-text"><span class="q-num">7.</span> As a parent, I believe that <strong>maintaining rigorous standards</strong> is vital.</div>
+            <div>
+              <select class="gap-select" data-sub="1" aria-label="Activity 1B Question 7">
+                <option value="">— a–j —</option>
+                <option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option><option value="e">e</option>
+                <option value="f">f</option><option value="g">g</option><option value="h">h</option><option value="i">i</option><option value="j">j</option>
+              </select>
+              <span class="badge-fb"></span>
+            </div>
+          </li>
+
+          <li class="q-item" data-item-id="a1b_8">
+            <div class="q-text"><span class="q-num">8.</span> <strong>Taking the initiative</strong> is something we all need to learn for our future lives.</div>
+            <div>
+              <select class="gap-select" data-sub="1" aria-label="Activity 1B Question 8">
+                <option value="">— a–j —</option>
+                <option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option><option value="e">e</option>
+                <option value="f">f</option><option value="g">g</option><option value="h">h</option><option value="i">i</option><option value="j">j</option>
+              </select>
+              <span class="badge-fb"></span>
+            </div>
+          </li>
+
+          <li class="q-item" data-item-id="a1b_9">
+            <div class="q-text"><span class="q-num">9.</span> An educational environment is the ideal place to learn about <strong>establishing mutual respect</strong>.</div>
+            <div>
+              <select class="gap-select" data-sub="1" aria-label="Activity 1B Question 9">
+                <option value="">— a–j —</option>
+                <option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option><option value="e">e</option>
+                <option value="f">f</option><option value="g">g</option><option value="h">h</option><option value="i">i</option><option value="j">j</option>
+              </select>
+              <span class="badge-fb"></span>
+            </div>
+          </li>
+
+          <li class="q-item" data-item-id="a1b_10">
+            <div class="q-text"><span class="q-num">10.</span> A newer, but significant, element of teaching is <strong>focusing on individuality</strong>.</div>
+            <div>
+              <select class="gap-select" data-sub="1" aria-label="Activity 1B Question 10">
+                <option value="">— a–j —</option>
+                <option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option><option value="e">e</option>
+                <option value="f">f</option><option value="g">g</option><option value="h">h</option><option value="i">i</option><option value="j">j</option>
+              </select>
+              <span class="badge-fb"></span>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <!-- 1C Section: No sticky box here -->
+      <div class="subtask-section-1c">
+        <h3 class="subtask-heading">1C. Complete the sentences with the correct form of the collocations in Ex 1B</h3>
+        <ol class="q-list">
+          <li class="q-item" data-item-id="a1c_1">
+            <div class="q-text">
+              <span class="q-num">1.</span> Nobody wanted to speak, so I
+              <select class="gap-select" data-sub="1" aria-label="Activity 1C Question 1">
+                <option value="">— select —</option>
+                <option value="took the initiative">took the initiative</option>
+                <option value="find my own path">find my own path</option>
+                <option value="fulfil your potential">fulfil your potential</option>
+                <option value="focus on individuality">focus on individuality</option>
+                <option value="foster good relationships">foster good relationships</option>
+                <option value="deliver a quality curriculum">deliver a quality curriculum</option>
+              </select>
+              and kicked off the discussion.
+            </div>
+            <span class="badge-fb"></span>
+          </li>
+
+          <li class="q-item" data-item-id="a1c_2">
+            <div class="q-text">
+              <span class="q-num">2.</span> It took me a long time to
+              <select class="gap-select" data-sub="1" aria-label="Activity 1C Question 2">
+                <option value="">— select —</option>
+                <option value="took the initiative">took the initiative</option>
+                <option value="find my own path">find my own path</option>
+                <option value="fulfil your potential">fulfil your potential</option>
+                <option value="focus on individuality">focus on individuality</option>
+                <option value="foster good relationships">foster good relationships</option>
+                <option value="deliver a quality curriculum">deliver a quality curriculum</option>
+              </select>
+              and I tried several career options before settling on teaching.
+            </div>
+            <span class="badge-fb"></span>
+          </li>
+
+          <li class="q-item" data-item-id="a1c_3">
+            <div class="q-text">
+              <span class="q-num">3.</span> If you do not strive for excellence in life, it's likely you won't
+              <select class="gap-select" data-sub="1" aria-label="Activity 1C Question 3">
+                <option value="">— select —</option>
+                <option value="took the initiative">took the initiative</option>
+                <option value="find my own path">find my own path</option>
+                <option value="fulfil your potential">fulfil your potential</option>
+                <option value="focus on individuality">focus on individuality</option>
+                <option value="foster good relationships">foster good relationships</option>
+                <option value="deliver a quality curriculum">deliver a quality curriculum</option>
+              </select>
+              and you'll feel undervalued.
+            </div>
+            <span class="badge-fb"></span>
+          </li>
+
+          <li class="q-item" data-item-id="a1c_4">
+            <div class="q-text">
+              <span class="q-num">4.</span> A good manager should
+              <select class="gap-select" data-sub="1" aria-label="Activity 1C Question 4">
+                <option value="">— select —</option>
+                <option value="took the initiative">took the initiative</option>
+                <option value="find my own path">find my own path</option>
+                <option value="fulfil your potential">fulfil your potential</option>
+                <option value="focus on individuality">focus on individuality</option>
+                <option value="foster good relationships">foster good relationships</option>
+                <option value="deliver a quality curriculum">deliver a quality curriculum</option>
+              </select>
+              and realise what each person can bring to a team.
+            </div>
+            <span class="badge-fb"></span>
+          </li>
+
+          <li class="q-item" data-item-id="a1c_5">
+            <div class="q-text">
+              <span class="q-num">5.</span> Arranging social events outside school or work will
+              <select class="gap-select" data-sub="1" aria-label="Activity 1C Question 5">
+                <option value="">— select —</option>
+                <option value="took the initiative">took the initiative</option>
+                <option value="find my own path">find my own path</option>
+                <option value="fulfil your potential">fulfil your potential</option>
+                <option value="focus on individuality">focus on individuality</option>
+                <option value="foster good relationships">foster good relationships</option>
+                <option value="deliver a quality curriculum">deliver a quality curriculum</option>
+              </select>
+              between classmates or colleagues.
+            </div>
+            <span class="badge-fb"></span>
+          </li>
+
+          <li class="q-item" data-item-id="a1c_6">
+            <div class="q-text">
+              <span class="q-num">6.</span> In my school, we work hard to
+              <select class="gap-select" data-sub="1" aria-label="Activity 1C Question 6">
+                <option value="">— select —</option>
+                <option value="took the initiative">took the initiative</option>
+                <option value="find my own path">find my own path</option>
+                <option value="fulfil your potential">fulfil your potential</option>
+                <option value="focus on individuality">focus on individuality</option>
+                <option value="foster good relationships">foster good relationships</option>
+                <option value="deliver a quality curriculum">deliver a quality curriculum</option>
+              </select>
+              and we reassess it at the end of each academic year.
+            </div>
+            <span class="badge-fb"></span>
+          </li>
+        </ol>
+      </div>
+
+      <div class="action-bar">
+        <div class="btn-row">
+          <button type="button" class="action-btn btn-check" onclick="checkPanel('activity-1')">Check Answers</button>
+          <button type="button" class="action-btn btn-reset" onclick="resetPanel('activity-1')">Reset</button>
+        </div>
+        <div class="score-text" id="score-activity-1"></div>
+      </div>
+    </div>
+
+    <!-- ACTIVITY 2 PANEL -->
+    <div class="task-panel" data-panel="activity-2" id="activity-2" role="tabpanel">
+      <div class="panel-banner">
+        <div>
+          <h2>Activity 2</h2>
+          <p>Drag &amp; drop (or click a word, then click a gap) in each activity.</p>
+        </div>
+      </div>
+
+      <!-- Activity 2A -->
+      <section class="exercise-block" id="scope-2a" aria-labelledby="title-2a">
+        <div class="exercise-block-header">
+          <h3 class="exercise-block-title" id="title-2a">Activity 2A</h3>
+          <p class="exercise-block-sub">10 expressions &bull; 10 sentences</p>
+        </div>
+
+        <div class="pinned-bank-spacer" id="spacer-2a"></div>
+        <div class="sticky-bank-wrap" id="bank-wrap-2a">
+          <div class="bank-helper">
+            <span><span class="bank-tag-badge">Activity 2A Word Bank</span></span>
+            <span>Click <strong>&times;</strong> on a gap to clear</span>
+          </div>
+          <div class="word-bank" id="a2a-word-bank" aria-label="Activity 2A word bank"></div>
+        </div>
+
+        <ol class="q-list" id="a2a-list"></ol>
+      </section>
+
+      <hr class="exercise-divider" />
+
+      <!-- Activity 2B -->
+      <section class="exercise-block" id="scope-2b" aria-labelledby="title-2b">
+        <div class="exercise-block-header">
+          <h3 class="exercise-block-title" id="title-2b">Activity 2B</h3>
+          <p class="exercise-block-sub">10 expressions &bull; 10 sentences</p>
+        </div>
+
+        <div class="pinned-bank-spacer" id="spacer-2b"></div>
+        <div class="sticky-bank-wrap" id="bank-wrap-2b">
+          <div class="bank-helper">
+            <span><span class="bank-tag-badge">Activity 2B Word Bank</span></span>
+            <span>Click <strong>&times;</strong> on a gap to clear</span>
+          </div>
+          <div class="word-bank" id="a2b-word-bank" aria-label="Activity 2B word bank"></div>
+        </div>
+
+        <ol class="q-list" id="a2b-list"></ol>
+      </section>
+
+      <div class="action-bar">
+        <div class="btn-row">
+          <button type="button" class="action-btn btn-check" onclick="checkPanel('activity-2')">Check Answers</button>
+          <button type="button" class="action-btn btn-reset" onclick="resetPanel('activity-2')">Reset</button>
+        </div>
+        <div class="score-text" id="score-activity-2"></div>
+      </div>
+    </div>
+
+    <!-- ACTIVITY 3 PANEL -->
+    <div class="task-panel" data-panel="activity-3" id="activity-3" role="tabpanel">
+      <div class="panel-banner">
+        <div>
+          <h2>Activity 3</h2>
+          <p>Choose the correct option. Use your dictionary to help you.</p>
+        </div>
+      </div>
+
+      <ol class="q-list">
+        <li class="q-item" data-item-id="a3_1">
+          <div class="q-text">
+            <span class="q-num">1.</span> Learners’ opinions should be taken seriously and shouldn’t be dismissed
+            <span class="choice-pills">
+              <label><input type="radio" name="a3q1" value="out of hand"><span>out of hand</span></label>
+              <label><input type="radio" name="a3q1" value="out of mouth"><span>out of mouth</span></label>
+            </span>
+            simply on the grounds of age.
+          </div>
+          <span class="badge-fb"></span>
+        </li>
+
+        <li class="q-item" data-item-id="a3_2">
+          <div class="q-text">
+            <span class="q-num">2.</span> His English has improved
+            <span class="choice-pills">
+              <label><input type="radio" name="a3q2" value="in jumps and bounds"><span>in jumps and bounds</span></label>
+              <label><input type="radio" name="a3q2" value="in leaps and bounds"><span>in leaps and bounds</span></label>
+            </span>
+            and his teachers are very pleased with him.
+          </div>
+          <span class="badge-fb"></span>
+        </li>
+
+        <li class="q-item" data-item-id="a3_3">
+          <div class="q-text">
+            <span class="q-num">3.</span> If they develop good relationships with their peers and learn to cooperate, they
+            <span class="choice-pills">
+              <label><input type="radio" name="a3q3" value="stand a good chance"><span>stand a good chance</span></label>
+              <label><input type="radio" name="a3q3" value="sit a good chance"><span>sit a good chance</span></label>
+            </span>
+            of doing well in school.
+          </div>
+          <span class="badge-fb"></span>
+        </li>
+
+        <li class="q-item" data-item-id="a3_4">
+          <div class="q-text">
+            <span class="q-num">4.</span> School policies may limit innovative ways of teaching and so sometimes we need to break or
+            <span class="choice-pills">
+              <label><input type="radio" name="a3q4" value="bend the rules"><span>bend the rules</span></label>
+              <label><input type="radio" name="a3q4" value="turn the rules"><span>turn the rules</span></label>
+            </span>
+            rather than follow them to the letter.
+          </div>
+          <span class="badge-fb"></span>
+        </li>
+
+        <li class="q-item" data-item-id="a3_5">
+          <div class="q-text">
+            <span class="q-num">5.</span> How do Greek people say “
+            <span class="choice-pills">
+              <label><input type="radio" name="a3q5" value="it’s all Greek to me"><span>it’s all Greek to me</span></label>
+              <label><input type="radio" name="a3q5" value="it’s all Arabic to me"><span>it’s all Arabic to me</span></label>
+            </span>
+            ”?
+          </div>
+          <span class="badge-fb"></span>
+        </li>
+
+        <li class="q-item" data-item-id="a3_6">
+          <div class="q-text">
+            <span class="q-num">6.</span> One reason why teachers
+            <span class="choice-pills">
+              <label><input type="radio" name="a3q6" value="lose brain"><span>lose brain</span></label>
+              <label><input type="radio" name="a3q6" value="lose heart"><span>lose heart</span></label>
+            </span>
+            is that teaching can be a very challenging profession.
+          </div>
+          <span class="badge-fb"></span>
+        </li>
+
+        <li class="q-item" data-item-id="a3_7">
+          <div class="q-text">
+            <span class="q-num">7.</span> There will be days when lessons don’t go according to plan, so learn to
+            <span class="choice-pills">
+              <label><input type="radio" name="a3q7" value="go with the current"><span>go with the current</span></label>
+              <label><input type="radio" name="a3q7" value="go with the flow"><span>go with the flow</span></label>
+            </span>
+            and be willing to adjust your teaching as needed.
+          </div>
+          <span class="badge-fb"></span>
+        </li>
+
+        <li class="q-item" data-item-id="a3_8">
+          <div class="q-text">
+            <span class="q-num">8.</span> Students
+            <span class="choice-pills">
+              <label><input type="radio" name="a3q8" value="started the ball bouncing"><span>started the ball bouncing</span></label>
+              <label><input type="radio" name="a3q8" value="started the ball rolling"><span>started the ball rolling</span></label>
+            </span>
+            by getting parents to understand their anxiety, and how parental attitudes can have an impact on their ability to concentrate.
+          </div>
+          <span class="badge-fb"></span>
+        </li>
+
+        <li class="q-item" data-item-id="a3_9">
+          <div class="q-text">
+            <span class="q-num">9.</span> In the end, the learners were more successful when they were
+            <span class="choice-pills">
+              <label><input type="radio" name="a3q9" value="left to their own devices"><span>left to their own devices</span></label>
+              <label><input type="radio" name="a3q9" value="left to their own gadgets"><span>left to their own gadgets</span></label>
+            </span>.
+          </div>
+          <span class="badge-fb"></span>
+        </li>
+
+        <li class="q-item" data-item-id="a3_10">
+          <div class="q-text">
+            <span class="q-num">10.</span> A career in education may not be a fast track to riches
+            <span class="choice-pills">
+              <label><input type="radio" name="a3q10" value="beyond your craziest dreams"><span>beyond your craziest dreams</span></label>
+              <label><input type="radio" name="a3q10" value="beyond your wildest dreams"><span>beyond your wildest dreams</span></label>
+            </span>, but it can offer a good living, stability, and great benefits.
+          </div>
+          <span class="badge-fb"></span>
+        </li>
+
+        <li class="q-item" data-item-id="a3_11">
+          <div class="q-text">
+            <span class="q-num">11.</span> Although some teachers and parents may not
+            <span class="choice-pills">
+              <label><input type="radio" name="a3q11" value="see eye to eye"><span>see eye to eye</span></label>
+              <label><input type="radio" name="a3q11" value="hear ear to ear"><span>hear ear to ear</span></label>
+            </span>
+            on what critical thinking means, we can all agree that it’s one of the most-wanted skills for learners.
+          </div>
+          <span class="badge-fb"></span>
+        </li>
+
+        <li class="q-item" data-item-id="a3_12">
+          <div class="q-text">
+            <span class="q-num">12.</span> The assessments we provide can work
+            <span class="choice-pills">
+              <label><input type="radio" name="a3q12" value="on the spur of the second"><span>on the spur of the second</span></label>
+              <label><input type="radio" name="a3q12" value="on the spur of the moment"><span>on the spur of the moment</span></label>
+            </span>
+            or be part of planned class activities.
+          </div>
+          <span class="badge-fb"></span>
+        </li>
+
+        <li class="q-item" data-item-id="a3_13">
+          <div class="q-text">
+            <span class="q-num">13.</span> Although she left school with no qualifications after
+            <span class="choice-pills">
+              <label><input type="radio" name="a3q13" value="acting truant"><span>acting truant</span></label>
+              <label><input type="radio" name="a3q13" value="playing truant"><span>playing truant</span></label>
+            </span>
+            for years, she has now begun a degree course at university after discovering a love of learning.
+          </div>
+          <span class="badge-fb"></span>
+        </li>
+
+        <li class="q-item" data-item-id="a3_14">
+          <div class="q-text">
+            <span class="q-num">14.</span> I had to
+            <span class="choice-pills">
+              <label><input type="radio" name="a3q14" value="make an assisted guess"><span>make an assisted guess</span></label>
+              <label><input type="radio" name="a3q14" value="make an educated guess"><span>make an educated guess</span></label>
+            </span>
+            as I wasn’t sure of the correct answer.
+          </div>
+          <span class="badge-fb"></span>
+        </li>
+
+        <li class="q-item" data-item-id="a3_15">
+          <div class="q-text">
+            <span class="q-num">15.</span> As a supply teacher I enjoyed teaching maths, science and English but I
+            <span class="choice-pills">
+              <label><input type="radio" name="a3q15" value="drew the dot"><span>drew the dot</span></label>
+              <label><input type="radio" name="a3q15" value="drew the line"><span>drew the line</span></label>
+            </span>
+            at French and German, where I had to learn the vocabulary ahead of the class.
+          </div>
+          <span class="badge-fb"></span>
+        </li>
+      </ol>
+
+      <div class="action-bar">
+        <div class="btn-row">
+          <button type="button" class="action-btn btn-check" onclick="checkPanel('activity-3')">Check Answers</button>
+          <button type="button" class="action-btn btn-reset" onclick="resetPanel('activity-3')">Reset</button>
+        </div>
+        <div class="score-text" id="score-activity-3"></div>
+      </div>
+    </div>
+
+    <!-- RESULTS PANEL -->
+    <div class="task-panel results-panel" data-panel="results" id="results" role="tabpanel">
+      <div class="panel-banner">
+        <div>
+          <h2><span class="results-heading-icon" aria-hidden="true">📊</span> Results Panel</h2>
+          <p>Track your progress across the three activities.</p>
+        </div>
+        <div>
+          <button type="button" class="action-btn btn-reset" onclick="resetAll()">Reset All Activities</button>
+        </div>
+      </div>
+      <p class="results-intro">Your provisional average is calculated across completed activities only. A final average of 6.5 or higher is required to pass.</p>
+
+      <div class="results-cards" aria-live="polite">
+        <div class="result-card">
+          <span class="result-label">Average score</span>
+          <strong class="result-value" id="average-score">— / 10</strong>
+        </div>
+        <div class="result-card">
+          <span class="result-label">Completed</span>
+          <strong class="result-value" id="completed-count">0 / 3</strong>
+        </div>
+        <div class="result-card">
+          <span class="result-label">Pending</span>
+          <strong class="result-value" id="pending-count">3 / 3</strong>
+        </div>
+        <div class="result-card">
+          <span class="result-label">Status</span>
+          <strong class="result-value"><span class="status-pill" id="overall-status">PROVISIONAL</span></strong>
+        </div>
+      </div>
+
+      <div class="results-table-wrap">
+        <table class="results-table">
+          <thead>
+            <tr><th>Activity</th><th>Status</th><th>Score (/ 10)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Activity 1</td><td class="task-status" id="status-activity-1">Pending</td><td id="result-activity-1">—</td></tr>
+            <tr><td>Activity 2</td><td class="task-status" id="status-activity-2">Pending</td><td id="result-activity-2">—</td></tr>
+            <tr><td>Activity 3</td><td class="task-status" id="status-activity-3">Pending</td><td id="result-activity-3">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="results-note">Your results are updated whenever you select <strong>Check Answers</strong> in an activity. Resetting an activity removes its result from this panel.</p>
+
+      <div class="student-receipt-box" id="student-receipt-panel">
+        <h4>📝 Student Submission Receipt</h4>
+        <div class="student-fields-grid">
+          <div class="student-field-group">
+            <label for="student-name-input">Student Full Name</label>
+            <input type="text" id="student-name-input" placeholder="e.g. Ana García López" oninput="syncPrintReceipt()">
+          </div>
+          <div class="student-field-group">
+            <label for="student-group-input">Group / Class (Optional)</label>
+            <input type="text" id="student-group-input" placeholder="e.g. C1.2A - Evening" oninput="syncPrintReceipt()">
+          </div>
+        </div>
+        <div class="receipt-summary-grid">
+          <div class="receipt-item">
+            <span>Student</span>
+            <strong id="rec-student-name">Not specified</strong>
+          </div>
+          <div class="receipt-item">
+            <span>Group</span>
+            <strong id="rec-student-group">—</strong>
+          </div>
+          <div class="receipt-item">
+            <span>A1 / A2 / A3</span>
+            <strong id="rec-tasks-breakdown">-- / -- / --</strong>
+          </div>
+          <div class="receipt-item">
+            <span>Average &amp; Status</span>
+            <strong id="rec-avg-status">0.0 / 10 (PROVISIONAL)</strong>
+          </div>
+          <div class="receipt-item">
+            <span>Date &amp; Time</span>
+            <strong id="rec-timestamp">—</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    /* =====================================================================
+       1. EXERCISE CONTENT (ACTIVITY 2: TWO SEPARATE 1–10 ACTIVITIES ON ONE PAGE)
+    ===================================================================== */
+    const BOX_2A_WORDS = [
+      'shcolarship',
+      'expelled',
+      'deciding factor',
+      'enrol',
+      'skip',
+      'resit',
+      'dropped out',
+      'miss out on',
+      'settle in',
+      'leapt at',
+      'workshop',
+      'equip with'
+    ];
+
+    const BOX_2B_WORDS = [
+      'apply to',
+      'assignments',
+      'put your mind to',
+      'make an exception',
+      'keep it to yourself',
+      'attendance',
+      'admitted',
+      'took in',
+      'took on',
+      'given in'
+    ];
+
+    const ACTIVITY_2A_ITEMS = [
+      { id: 'a2a_1', num: '1.', parts: ['One $1000 ', ' is offered to students studying primary education that pursue a career in teaching.'] },
+      { id: 'a2a_2', num: '2.', parts: ['In the UK, a child can be excluded or ', ' from school when there is a serious breach of school rules.'] },
+      { id: 'a2a_3', num: '3.', parts: ['The school’s emphasis on practical learning was the ', ' for many parents choosing where to ', ' their children.'] },
+      { id: 'a2a_4', num: '4.', parts: ['Children that ', ' kindergarten often arrive in first grade behind their peers in key areas like reading.'] },
+      { id: 'a2a_5', num: '5.', parts: ['If you don’t meet the criteria to pass the exam the first time around, you can ', ' the exam.'] },
+      { id: 'a2a_6', num: '6.', parts: ['He ', ' of college because of personal reasons and not because of academic ability.'] },
+      { id: 'a2a_7', num: '7.', parts: ['If your child is homeschooled, they ', ' the chance to play in the school sports teams.'] },
+      { id: 'a2a_8', num: '8.', parts: ['It can take your child a while to ', ' at their new school before they are ready to begin to learn.'] },
+      { id: 'a2a_9', num: '9.', parts: ['It was a great opportunity and I ', ' the chance to learn strategies for teaching more effectively'] },
+      { id: 'a2a_10', num: '10.', parts: ['This 2-day ', ' aims to ', ' teachers a better understading of the syllabus.'] }
+    ];
+
+    const ACTIVITY_2B_ITEMS = [
+      { id: 'a2b_1', num: '1.', parts: ['You should ', ' more than one university, in case you are not admitted to your first choice.'] },
+      { id: 'a2b_2', num: '2.', parts: ['I still have two ', ' due this week.'] },
+      { id: 'a2b_3', num: '3.', parts: ['They say maths is quite hard, but if you ', ' it, it can be quite easy.'] },
+      { id: 'a2b_4', num: '4.', parts: ['The teacher agreed to ', ' and accept my assignment late.'] },
+      { id: 'a2b_5', num: '5.', parts: ['If you are struggling, don’t ', ', ask your teachers for help.'] },
+      { id: 'a2b_6', num: '6.', parts: ['School ', ' is important for students’ long-term academic and career success.'] },
+      { id: 'a2b_7', num: '7.', parts: ['You will be notified whether you have been ', ' to the programme a week after you apply.'] },
+      { id: 'a2b_8', num: '8.', parts: ['His lecture was so complicated that I hardly ', ' a word of what he said'] },
+      { id: 'a2b_9', num: '9.', parts: ['Some of my classmates ', ' too many assignements and underestimated how much time was involved'] },
+      { id: 'a2b_10', num: '10.', parts: ['Haven’t you ', ' your homework yet?'] }
+    ];
+
+    let draggedWord = null;
+    let selectedPillValue = null;
+
+    function selectWordPill(pillEl) {
+      const wasSelected = pillEl.classList.contains('is-selected');
+      document.querySelectorAll('.word-pill').forEach(p => p.classList.remove('is-selected'));
+      if (wasSelected) {
+        selectedPillValue = null;
+      } else {
+        pillEl.classList.add('is-selected');
+        selectedPillValue = pillEl.dataset.word;
+      }
+    }
+
+    function setDropGapValue(gapEl, value) {
+      const cleanVal = (value || '').trim();
+      gapEl.dataset.value = cleanVal;
+      gapEl.innerHTML = '';
+
+      if (!cleanVal) {
+        gapEl.classList.remove('has-value');
+        const placeholder = document.createElement('span');
+        placeholder.textContent = 'drop here';
+        gapEl.appendChild(placeholder);
+      } else {
+        gapEl.classList.add('has-value');
+        const label = document.createElement('span');
+        label.textContent = cleanVal;
+        gapEl.appendChild(label);
+
+        const clearBtn = document.createElement('button');
+        clearBtn.type = 'button';
+        clearBtn.className = 'drop-gap-clear';
+        clearBtn.setAttribute('aria-label', 'Clear gap');
+        clearBtn.textContent = '×';
+        clearBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          setDropGapValue(gapEl, '');
+          capturePanelAnswers('activity-2');
+          persistState();
+        });
+        gapEl.appendChild(clearBtn);
+      }
+    }
+
+    function populateExercisePart(bankId, listId, wordsList, items, panelId) {
+      const bank = document.getElementById(bankId);
+      wordsList.forEach(word => {
+        const pill = document.createElement('span');
+        pill.className = 'word-pill';
+        pill.draggable = true;
+        pill.dataset.word = word;
+        pill.textContent = word;
+
+        pill.addEventListener('dragstart', (e) => {
+          draggedWord = word;
+          pill.classList.add('is-dragging');
+          if (e.dataTransfer) {
+            e.dataTransfer.setData('text/plain', word);
+            e.dataTransfer.effectAllowed = 'copy';
+          }
+        });
+
+        pill.addEventListener('dragend', () => {
+          pill.classList.remove('is-dragging');
+          draggedWord = null;
+        });
+
+        pill.addEventListener('click', () => selectWordPill(pill));
+        bank.appendChild(pill);
+      });
+
+      const list = document.getElementById(listId);
+      items.forEach(item => {
+        const li = document.createElement('li');
+        li.className = 'q-item';
+        li.dataset.itemId = item.id;
+
+        const textDiv = document.createElement('div');
+        textDiv.className = 'q-text';
+
+        const numSpan = document.createElement('span');
+        numSpan.className = 'q-num';
+        numSpan.textContent = item.num + ' ';
+        textDiv.appendChild(numSpan);
+
+        item.parts.forEach((part, idx) => {
+          textDiv.appendChild(document.createTextNode(part));
+          if (idx < item.parts.length - 1) {
+            const wrap = document.createElement('span');
+            wrap.className = 'drop-gap-wrap';
+
+            const gap = document.createElement('div');
+            gap.className = 'drop-gap';
+            gap.tabIndex = 0;
+            gap.dataset.sub = String(idx + 1);
+            gap.setAttribute('role', 'button');
+            gap.setAttribute('aria-label', `Activity 2 Question ${item.num} Gap ${idx + 1}`);
+            setDropGapValue(gap, '');
+
+            gap.addEventListener('dragover', (e) => {
+              e.preventDefault();
+              gap.classList.add('drag-over');
+            });
+
+            gap.addEventListener('dragleave', () => {
+              gap.classList.remove('drag-over');
+            });
+
+            gap.addEventListener('drop', (e) => {
+              e.preventDefault();
+              gap.classList.remove('drag-over');
+              const dropped = (e.dataTransfer && e.dataTransfer.getData('text/plain')) || draggedWord;
+              if (dropped) {
+                setDropGapValue(gap, dropped);
+                capturePanelAnswers(panelId);
+                persistState();
+              }
+            });
+
+            gap.addEventListener('click', () => {
+              if (selectedPillValue) {
+                setDropGapValue(gap, selectedPillValue);
+                document.querySelectorAll('.word-pill').forEach(p => p.classList.remove('is-selected'));
+                selectedPillValue = null;
+                capturePanelAnswers(panelId);
+                persistState();
+              }
+            });
+
+            wrap.appendChild(gap);
+            textDiv.appendChild(wrap);
+          }
+        });
+
+        const fbSpan = document.createElement('span');
+        fbSpan.className = 'badge-fb';
+
+        li.appendChild(textDiv);
+        li.appendChild(fbSpan);
+        list.appendChild(li);
+      });
+    }
+
+    function renderActivity2() {
+      populateExercisePart('a2a-word-bank', 'a2a-list', BOX_2A_WORDS, ACTIVITY_2A_ITEMS, 'activity-2');
+      populateExercisePart('a2b-word-bank', 'a2b-list', BOX_2B_WORDS, ACTIVITY_2B_ITEMS, 'activity-2');
+    }
+
+    const PINNED_BOX_CONFIGS = [
+      { scopeId: 'scope-2a', spacerId: 'spacer-2a', wrapId: 'bank-wrap-2a' },
+      { scopeId: 'scope-2b', spacerId: 'spacer-2b', wrapId: 'bank-wrap-2b' }
+    ];
+
+    function syncPinnedBoxes() {
+      const panel = document.getElementById('activity-2');
+      const isPanelVisible = panel && panel.classList.contains('active');
+      const topThreshold = 10;
+
+      if (!isPanelVisible) {
+        PINNED_BOX_CONFIGS.forEach(cfg => {
+          const wrap = document.getElementById(cfg.wrapId);
+          const spacer = document.getElementById(cfg.spacerId);
+          if (wrap) wrap.classList.remove('is-fixed-top');
+          if (spacer) {
+            spacer.classList.remove('is-active');
+            spacer.style.height = '';
+          }
+        });
+        return;
+      }
+
+      let activePinnedIndex = -1;
+      const metrics = PINNED_BOX_CONFIGS.map(cfg => {
+        const scope = document.getElementById(cfg.scopeId);
+        const spacer = document.getElementById(cfg.spacerId);
+        const wrap = document.getElementById(cfg.wrapId);
+        const anchorEl = (spacer && spacer.classList.contains('is-active')) ? spacer : wrap;
+        const anchorRect = anchorEl.getBoundingClientRect();
+        const bottomList = scope.querySelector('.q-list');
+        const listBottom = bottomList ? bottomList.getBoundingClientRect().bottom : scope.getBoundingClientRect().bottom;
+        const boxHeight = wrap.offsetHeight || 105;
+        const canPinNow = (anchorRect.top <= topThreshold) && ((listBottom - boxHeight) > (topThreshold + 16));
+        return { scope, spacer, wrap, boxHeight, canPinNow };
+      });
+
+      for (let i = metrics.length - 1; i >= 0; i--) {
+        if (metrics[i].canPinNow) {
+          activePinnedIndex = i;
+          break;
+        }
+      }
+
+      metrics.forEach((m, idx) => {
+        if (idx === activePinnedIndex) {
+          m.spacer.style.height = `${m.boxHeight}px`;
+          m.spacer.classList.add('is-active');
+          m.wrap.classList.add('is-fixed-top');
+        } else {
+          m.wrap.classList.remove('is-fixed-top');
+          m.spacer.classList.remove('is-active');
+          m.spacer.style.height = '';
+        }
+      });
+    }
+
+    /* =====================================================================
+       2. EXACT PDF ANSWER KEYS
+    ===================================================================== */
+    const ANSWER_KEYS = {
+      'activity-1': {
+        'a1b_1': ['c'],
+        'a1b_2': ['j'],
+        'a1b_3': ['a'],
+        'a1b_4': ['g'],
+        'a1b_5': ['d'],
+        'a1b_6': ['i'],
+        'a1b_7': ['e'],
+        'a1b_8': ['b'],
+        'a1b_9': ['h'],
+        'a1b_10': ['f'],
+        'a1c_1': ['took the initiative'],
+        'a1c_2': ['find my own path'],
+        'a1c_3': ['fulfil your potential'],
+        'a1c_4': ['focus on individuality'],
+        'a1c_5': ['foster good relationships'],
+        'a1c_6': ['deliver a quality curriculum']
+      },
+      'activity-2': {
+        'a2a_1': ['shcolarship'],
+        'a2a_2': ['expelled'],
+        'a2a_3': ['deciding factor', 'enrol'],
+        'a2a_4': ['skip'],
+        'a2a_5': ['resit'],
+        'a2a_6': ['dropped out'],
+        'a2a_7': ['miss out on'],
+        'a2a_8': ['settle in'],
+        'a2a_9': ['leapt at'],
+        'a2a_10': ['workshop', 'equip with'],
+        'a2b_1': ['apply to'],
+        'a2b_2': ['assignments'],
+        'a2b_3': ['put your mind to'],
+        'a2b_4': ['make an exception'],
+        'a2b_5': ['keep it to yourself'],
+        'a2b_6': ['attendance'],
+        'a2b_7': ['admitted'],
+        'a2b_8': ['took in'],
+        'a2b_9': ['took on'],
+        'a2b_10': ['given in']
+      },
+      'activity-3': {
+        'a3_1': ['out of hand'],
+        'a3_2': ['in leaps and bounds'],
+        'a3_3': ['stand a good chance'],
+        'a3_4': ['bend the rules'],
+        'a3_5': ['it’s all Greek to me'],
+        'a3_6': ['lose heart'],
+        'a3_7': ['go with the flow'],
+        'a3_8': ['started the ball rolling'],
+        'a3_9': ['left to their own devices'],
+        'a3_10': ['beyond your wildest dreams'],
+        'a3_11': ['see eye to eye'],
+        'a3_12': ['on the spur of the moment'],
+        'a3_13': ['playing truant'],
+        'a3_14': ['make an educated guess'],
+        'a3_15': ['drew the line']
+      }
+    };
+
+    const PDF_KEY_LABELS = {
+      'a2a_3': 'deciding factor / enrol',
+      'a2a_10': 'workshop / equip with',
+      'a2b_5': 'keep it to yourself',
+      'a3_2': 'In leaps and bounds',
+      'a3_5': 'it’s all Gree to me',
+      'a3_11': 'see eye to eye.'
+    };
+
+    /* =====================================================================
+       3. SCORM 1.2 & PERSISTENCE LAYER
+    ===================================================================== */
+    const STORAGE_KEY = 'worksheet_education_learning_blanca_climent_v5';
+    const PANEL_IDS = ['activity-1', 'activity-2', 'activity-3'];
+
+    const SCORM12 = (function () {
+      let api = null;
+      let initialized = false;
+      const startTime = Date.now();
+
+      function findAPI(win) {
+        let attempts = 0;
+        while (win && !win.API && win.parent && win.parent !== win && attempts < 10) {
+          attempts++;
+          win = win.parent;
+        }
+        return win && win.API ? win.API : null;
+      }
+
+      function formatSessionTime(ms) {
+        const totalSeconds = Math.floor(ms / 1000);
+        const h = String(Math.floor(totalSeconds / 3600)).padStart(2, '0');
+        const m = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, '0');
+        const s = String(totalSeconds % 60).padStart(2, '0');
+        return `${h}:${m}:${s}`;
+      }
+
+      return {
+        init() {
+          api = findAPI(window) || (window.opener ? findAPI(window.opener) : null);
+          if (api) {
+            const res = api.LMSInitialize('');
+            initialized = (res === 'true' || res === true);
+            if (initialized) {
+              api.LMSSetValue('cmi.core.score.min', '0');
+              api.LMSSetValue('cmi.core.score.max', '10');
+              const status = api.LMSGetValue('cmi.core.lesson_status');
+              if (!status || status === 'not attempted') {
+                api.LMSSetValue('cmi.core.lesson_status', 'incomplete');
+              }
+              api.LMSCommit('');
+            }
+          }
+        },
+        loadState() {
+          if (initialized && api) {
+            const raw = api.LMSGetValue('cmi.suspend_data');
+            if (raw) {
+              try { return JSON.parse(raw); } catch (e) {}
+            }
+          }
+          try {
+            const local = localStorage.getItem(STORAGE_KEY);
+            return local ? JSON.parse(local) : null;
+          } catch (e) {
+            return null;
+          }
+        },
+        saveState(state) {
+          const serialized = JSON.stringify(state);
+          try { localStorage.setItem(STORAGE_KEY, serialized); } catch (e) {}
+          if (initialized && api) {
+            api.LMSSetValue('cmi.suspend_data', serialized);
+            api.LMSSetValue('cmi.core.session_time', formatSessionTime(Date.now() - startTime));
+            if (state.average !== null) {
+              api.LMSSetValue('cmi.core.score.raw', state.average.toFixed(1));
+            }
+            if (state.completedCount < PANEL_IDS.length) {
+              api.LMSSetValue('cmi.core.lesson_status', 'incomplete');
+            } else {
+              api.LMSSetValue('cmi.core.lesson_status', state.average >= 6.5 ? 'passed' : 'failed');
+            }
+            api.LMSCommit('');
+          }
+        },
+        finish() {
+          if (initialized && api) {
+            api.LMSSetValue('cmi.core.session_time', formatSessionTime(Date.now() - startTime));
+            api.LMSSetValue('cmi.core.exit', 'suspend');
+            api.LMSCommit('');
+            api.LMSFinish('');
+            initialized = false;
+          }
+        }
+      };
+    })();
+
+    let state = {
+      activeTab: 'activity-1',
+      answers: {},
+      checked: {},
+      scores: {}
+    };
+
+    function persistState() {
+      const completed = PANEL_IDS.filter(id => Object.prototype.hasOwnProperty.call(state.scores, id));
+      const average = completed.length
+        ? completed.reduce((acc, id) => acc + state.scores[id], 0) / completed.length
+        : null;
+      SCORM12.saveState({
+        ...state,
+        completedCount: completed.length,
+        average
+      });
+    }
+
+    /* =====================================================================
+       4. NAVIGATION, GRADING, TOP RESULTS COUNTER & RESULTS PANEL
+    ===================================================================== */
+    function openTab(tabName) {
+      state.activeTab = tabName;
+      document.querySelectorAll('.tag-btn').forEach(btn => {
+        const isTarget = btn.dataset.tab === tabName;
+        btn.classList.toggle('active', isTarget);
+        btn.setAttribute('aria-selected', isTarget ? 'true' : 'false');
+      });
+
+      document.querySelectorAll('.task-panel').forEach(panel => {
+        panel.classList.toggle('active', panel.dataset.panel === tabName);
+      });
+
+      document.querySelectorAll('.sticky-bank-wrap').forEach(w => w.classList.remove('is-fixed-top'));
+      document.querySelectorAll('.pinned-bank-spacer').forEach(sp => {
+        sp.classList.remove('is-active');
+        sp.style.height = '';
+      });
+
+      syncPinnedBoxes();
+      persistState();
+    }
+
+    function readItemValues(item) {
+      const dropGaps = item.querySelectorAll('.drop-gap');
+      if (dropGaps.length > 0) {
+        return Array.from(dropGaps).map(g => (g.dataset.value || '').trim());
+      }
+      const selects = item.querySelectorAll('select');
+      if (selects.length > 0) {
+        return Array.from(selects).map(s => s.value.trim());
+      }
+      const checkedRadio = item.querySelector('input[type="radio"]:checked');
+      return [checkedRadio ? checkedRadio.value.trim() : ''];
+    }
+
+    function capturePanelAnswers(panelId) {
+      const panel = document.getElementById(panelId);
+      panel.querySelectorAll('.q-item').forEach(item => {
+        state.answers[item.dataset.itemId] = readItemValues(item);
+      });
+    }
+
+    function evaluatePanel(panelId) {
+      const panel = document.getElementById(panelId);
+      const items = panel.querySelectorAll('.q-item');
+      const keyMap = ANSWER_KEYS[panelId];
+      let correctCount = 0;
+
+      items.forEach(item => {
+        const itemId = item.dataset.itemId;
+        const expectedArr = keyMap[itemId];
+        const chosenArr = readItemValues(item);
+        const badge = item.querySelector('.badge-fb');
+
+        item.classList.remove('is-correct', 'is-wrong');
+
+        const isAnswered = chosenArr.some(v => v !== '');
+        const isCorrect = expectedArr.every((exp, idx) => (chosenArr[idx] || '') === exp.trim());
+
+        if (isCorrect) {
+          item.classList.add('is-correct');
+          badge.textContent = '✓ Correct';
+          correctCount++;
+        } else {
+          item.classList.add('is-wrong');
+          const keyText = PDF_KEY_LABELS[itemId] || expectedArr.join(' / ');
+          badge.textContent = isAnswered
+            ? `✗ Answer: ${keyText}`
+            : `• Answer: ${keyText}`;
+        }
+      });
+
+      const wrongCount = items.length - correctCount;
+      const scoreOutOf10 = (correctCount / items.length) * 10;
+      const scoreEl = document.getElementById('score-' + panelId);
+      scoreEl.textContent = `Score: ${scoreOutOf10.toFixed(1)} / 10 (${correctCount} correct, ${wrongCount} incorrect)`;
+      state.scores[panelId] = scoreOutOf10;
+      state.checked[panelId] = true;
+    }
+
+    function checkPanel(panelId) {
+      capturePanelAnswers(panelId);
+      evaluatePanel(panelId);
+      updateResults();
+      persistState();
+    }
+
+    function resetPanel(panelId) {
+      const panel = document.getElementById(panelId);
+      panel.querySelectorAll('.q-item').forEach(item => {
+        item.classList.remove('is-correct', 'is-wrong');
+        const badge = item.querySelector('.badge-fb');
+        if (badge) badge.textContent = '';
+
+        item.querySelectorAll('.drop-gap').forEach(g => setDropGapValue(g, ''));
+        item.querySelectorAll('select').forEach(s => { s.selectedIndex = 0; });
+        item.querySelectorAll('input[type="radio"]').forEach(r => { r.checked = false; });
+        delete state.answers[item.dataset.itemId];
+      });
+
+      const scoreEl = document.getElementById('score-' + panelId);
+      if (scoreEl) scoreEl.textContent = '';
+      delete state.scores[panelId];
+      delete state.checked[panelId];
+      updateResults();
+      persistState();
+    }
+
+    function resetAll() {
+      PANEL_IDS.forEach(id => resetPanel(id));
+      openTab('activity-1');
+    }
+
+    function syncPrintReceipt() {
+      const completed = PANEL_IDS.filter(id => Object.prototype.hasOwnProperty.call(state.scores, id));
+      const average = completed.length
+        ? completed.reduce((total, id) => total + state.scores[id], 0) / completed.length
+        : 0;
+
+      let statusLabel = 'PROVISIONAL';
+      if (completed.length === PANEL_IDS.length) {
+        statusLabel = average >= 6.5 ? 'PASSED' : 'NOT PASSED';
+      }
+
+      const nameInput = document.getElementById('student-name-input');
+      const groupInput = document.getElementById('student-group-input');
+      const studentName = nameInput ? nameInput.value.trim() : '';
+      const studentGroup = groupInput ? groupInput.value.trim() : '';
+
+      const fmt = id => (Object.prototype.hasOwnProperty.call(state.scores, id) ? state.scores[id].toFixed(1) : '--');
+      const recName = document.getElementById('rec-student-name');
+      const recGroup = document.getElementById('rec-student-group');
+      const recBreakdown = document.getElementById('rec-tasks-breakdown');
+      const recAvgStatus = document.getElementById('rec-avg-status');
+      const recTime = document.getElementById('rec-timestamp');
+
+      if (recName) recName.textContent = studentName || 'Not specified';
+      if (recGroup) recGroup.textContent = studentGroup || '—';
+      if (recBreakdown) recBreakdown.textContent = `${fmt('activity-1')} / ${fmt('activity-2')} / ${fmt('activity-3')}`;
+      if (recAvgStatus) recAvgStatus.textContent = `${average.toFixed(1)} / 10 (${statusLabel})`;
+      if (recTime) {
+        recTime.textContent = (completed.length > 0 || studentName)
+          ? new Date().toLocaleString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })
+          : '—';
+      }
+    }
+
+    function exportWorkshopPDF() {
+      updateResults();
+
+      const dateEl = document.getElementById('pdf-export-date');
+      if (dateEl) {
+        dateEl.textContent = 'Exported: ' + new Date().toLocaleDateString('en-GB', {
+          day: '2-digit',
+          month: 'short',
+          year: 'numeric'
+        });
+      }
+
+      document.querySelectorAll('input[type="text"]').forEach(inp => {
+        inp.setAttribute('value', inp.value);
+      });
+
+      // Ensure all tabs are visible before printing
+      const panels = document.querySelectorAll('.task-panel');
+      const previousStates = Array.from(panels, p => p.style.display);
+      panels.forEach(p => { p.style.display = 'block'; });
+
+      const restore = () => {
+        panels.forEach((p, i) => { p.style.display = previousStates[i]; });
+        window.removeEventListener('afterprint', restore);
+      };
+      window.addEventListener('afterprint', restore);
+
+      window.print();
+      setTimeout(restore, 1000);
+    }
+
+    function updateResults() {
+      const completed = PANEL_IDS.filter(id => Object.prototype.hasOwnProperty.call(state.scores, id));
+      const pending = PANEL_IDS.length - completed.length;
+      const average = completed.length
+        ? completed.reduce((total, id) => total + state.scores[id], 0) / completed.length
+        : null;
+
+      document.getElementById('average-score').textContent =
+        average === null ? '— / 10' : `${average.toFixed(1)} / 10`;
+
+      const headerAverage = document.getElementById('header-average');
+      const headerProgressFill = document.getElementById('header-progress-fill');
+      const headerProgressTrack = document.getElementById('header-progress-track');
+      const headerStatus = completed.length < PANEL_IDS.length
+        ? 'Provisional'
+        : (average >= 6.5 ? 'Passed' : 'Not Passed');
+      const displayedAverage = average === null ? 0 : average;
+      headerAverage.textContent = `${displayedAverage.toFixed(1)} / 10 (${headerStatus})`;
+      headerProgressFill.style.width = `${Math.max(0, Math.min(100, displayedAverage * 10))}%`;
+      headerProgressTrack.setAttribute('aria-valuenow', displayedAverage.toFixed(1));
+
+      document.getElementById('completed-count').textContent = `${completed.length} / ${PANEL_IDS.length}`;
+      document.getElementById('pending-count').textContent = `${pending} / ${PANEL_IDS.length}`;
+
+      const status = document.getElementById('overall-status');
+      status.className = 'status-pill';
+      if (completed.length < PANEL_IDS.length) {
+        status.textContent = 'PROVISIONAL';
+      } else if (average >= 6.5) {
+        status.textContent = 'PASSED';
+        status.classList.add('pass');
+      } else {
+        status.textContent = 'NOT PASSED';
+        status.classList.add('fail');
+      }
+
+      PANEL_IDS.forEach(id => {
+        const statusCell = document.getElementById('status-' + id);
+        const scoreCell = document.getElementById('result-' + id);
+        if (Object.prototype.hasOwnProperty.call(state.scores, id)) {
+          statusCell.textContent = 'Completed';
+          statusCell.classList.add('done');
+          scoreCell.textContent = `${state.scores[id].toFixed(1)} / 10`;
+        } else {
+          statusCell.textContent = 'Pending';
+          statusCell.classList.remove('done');
+          scoreCell.textContent = '—';
+        }
+      });
+
+      syncPrintReceipt();
+    }
+
+    function restoreSavedState() {
+      const saved = SCORM12.loadState();
+      if (!saved) {
+        updateResults();
+        return;
+      }
+      state = {
+        activeTab: saved.activeTab || 'activity-1',
+        answers: saved.answers || {},
+        checked: saved.checked || {},
+        scores: saved.scores || {}
+      };
+
+      document.querySelectorAll('.q-item').forEach(item => {
+        const vals = state.answers[item.dataset.itemId];
+        if (!vals) return;
+        const dropGaps = item.querySelectorAll('.drop-gap');
+        if (dropGaps.length > 0) {
+          dropGaps.forEach((gap, idx) => {
+            if (vals[idx] !== undefined) setDropGapValue(gap, vals[idx]);
+          });
+          return;
+        }
+        const selects = item.querySelectorAll('select');
+        if (selects.length > 0) {
+          selects.forEach((sel, idx) => {
+            if (vals[idx] !== undefined) sel.value = vals[idx];
+          });
+        } else if (vals[0]) {
+          const radio = item.querySelector(`input[type="radio"][value="${CSS.escape(vals[0])}"]`);
+          if (radio) radio.checked = true;
+        }
+      });
+
+      PANEL_IDS.forEach(id => {
+        if (state.checked[id]) {
+          evaluatePanel(id);
+        }
+      });
+
+      openTab(state.activeTab);
+      updateResults();
+    }
+
+    document.addEventListener('change', (e) => {
+      const item = e.target.closest('.q-item');
+      const panel = e.target.closest('.task-panel');
+      if (item && panel && PANEL_IDS.includes(panel.id)) {
+        capturePanelAnswers(panel.id);
+        persistState();
+      }
+    });
+
+    window.addEventListener('scroll', syncPinnedBoxes, { passive: true });
+    window.addEventListener('resize', syncPinnedBoxes, { passive: true });
+    window.addEventListener('beforeunload', () => SCORM12.finish());
+
+    renderActivity2();
+    SCORM12.init();
+    restoreSavedState();
+    syncPinnedBoxes();
+  </script>
+
+</body>
+</html>

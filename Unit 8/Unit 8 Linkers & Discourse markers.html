@@ -1,0 +1,2317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Linkers & Discourse Markers — Advanced Grammar</title>
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #eff6ff 0%, #f0f9ff 48%, #f5f3ff 100%);
+      --surface: #ffffff;
+      --ink: #1e293b;
+      --muted: #475569;
+
+      /* Blue-led Vivid Palette */
+      --blue-deep: #1e3a8a;
+      --blue-royal: #2563eb;
+      --cyan: #0ea5e9;
+      --indigo: #4f46e5;
+      --violet: #7c3aed;
+      --magenta: #ec4899;
+      --emerald: #10b981;
+
+      --correct-bg: #dcfce7;
+      --correct-border: #16a34a;
+      --correct-text: #14532d;
+
+      --wrong-bg: #fee2e2;
+      --wrong-border: #ef4444;
+      --wrong-text: #7f1d1d;
+
+      --radius: 18px;
+      --shadow: 0 12px 32px rgba(30, 58, 138, 0.11);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Segoe UI', Roboto, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-gradient);
+      color: var(--ink);
+      line-height: 1.6;
+      overflow-x: clip;
+    }
+
+    /* Blue-Led Vivid Header */
+    header {
+      position: relative;
+      z-index: 1;
+      background: linear-gradient(125deg, #0f172a 0%, #1d4ed8 42%, #0284c7 76%, #7c3aed 100%);
+      color: #ffffff;
+      padding: 2.4rem 1.5rem 2.2rem;
+      box-shadow: 0 8px 28px rgba(29, 78, 216, 0.28);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .header-text {
+      text-align: left;
+      flex: 1 1 360px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #38bdf8;
+      color: #0f172a;
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 0.5rem;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
+    }
+
+    header .author {
+      margin-top: 0.35rem;
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: #e0f2fe;
+    }
+
+    .header-progress {
+      flex: 0 1 350px;
+      min-width: 265px;
+      padding: 1rem 1.15rem;
+      border: 1.5px solid rgba(255,255,255,0.3);
+      border-radius: 16px;
+      background: rgba(15, 23, 42, 0.28);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.14);
+      text-align: left;
+    }
+
+    .header-progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.65rem;
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .header-progress-score {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.25);
+    }
+
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #38bdf8, #a5f3fc);
+      transition: width 0.35s ease;
+    }
+
+
+    .pdf-export-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: .55rem;
+      flex: 0 0 auto; padding: .72rem 1rem; border: 1px solid #93c5fd;
+      border-radius: 11px; background: #dbeafe; color: #1e40af;
+      font: 800 .92rem 'Segoe UI', Roboto, sans-serif; cursor: pointer;
+      transition: background .18s ease, border-color .18s ease;
+      white-space: nowrap;
+    }
+    .pdf-export-btn:hover { background: #bfdbfe; border-color: #60a5fa; }
+    .pdf-export-btn svg { width: 18px; height: 18px; }
+
+    @media (max-width: 640px) {
+      .header-inner { justify-content: center; }
+      .header-text { text-align: center; flex-basis: 100%; }
+      .header-progress { flex: 1 1 100%; max-width: 420px; }
+    }
+
+    /* Main Container */
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 980px;
+      margin: 2rem auto 4rem;
+      padding: 0 1.25rem;
+    }
+
+    /* Navigation Tabs */
+    .task-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .tag-btn {
+      flex: 1 1 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.85rem 1rem;
+      border-radius: 14px;
+      border: 2.5px solid transparent;
+      background: #ffffff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(30, 58, 138, 0.08);
+      transition: all 0.2s ease;
+    }
+
+    .tag-btn .tag-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 28px;
+      padding: 0 6px;
+      border-radius: 8px;
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 900;
+    }
+
+    .tag-btn[data-tab="sec-linkers"] .tag-num { background: #2563eb; }
+    .tag-btn[data-tab="sec-discourse"] .tag-num { background: #0ea5e9; }
+    .tag-btn[data-tab="results"] .tag-num { background: #7c3aed; }
+
+    .tag-btn:hover {
+      transform: translateY(-2px);
+      border-color: #93c5fd;
+    }
+
+    .tag-btn.active[data-tab="sec-linkers"] {
+      background: linear-gradient(135deg, #eff6ff, #dbeafe);
+      border-color: #2563eb;
+      color: #1e3a8a;
+    }
+
+    .tag-btn.active[data-tab="sec-discourse"] {
+      background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+      border-color: #0ea5e9;
+      color: #075985;
+    }
+
+    .tag-btn.active[data-tab="results"] {
+      background: linear-gradient(135deg, #f5f3ff, #ede9fe);
+      border-color: #7c3aed;
+      color: #4c1d95;
+    }
+
+    /* Panels */
+    .task-panel {
+      display: none;
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      border-top: 6px solid var(--blue-royal);
+      animation: fadeIn 0.22s ease;
+    }
+
+    .task-panel.active { display: block; }
+    .task-panel[data-panel="sec-linkers"] { border-top-color: #2563eb; }
+    .task-panel[data-panel="sec-discourse"] { border-top-color: #0ea5e9; }
+    .task-panel[data-panel="results"] { border-top-color: #7c3aed; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .panel-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      background: linear-gradient(135deg, #eff6ff, #f5f3ff);
+      border: 1.5px solid #bfdbfe;
+      border-radius: 14px;
+      padding: 1.1rem 1.3rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .panel-banner h2 {
+      margin: 0;
+      font-size: 1.45rem;
+      color: var(--blue-deep);
+    }
+
+    .panel-banner p {
+      margin: 0.2rem 0 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    /* Interactive Grammar Presentation Deck */
+    .grammar-deck {
+      background: linear-gradient(145deg, #0f172a 0%, #1e3a8a 58%, #0369a1 100%);
+      color: #f8fafc;
+      border-radius: 16px;
+      padding: 1.4rem 1.5rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.2);
+    }
+
+    .slide-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .slide-tab {
+      background: rgba(255, 255, 255, 0.12);
+      color: #e0f2fe;
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      border-radius: 10px;
+      padding: 0.45rem 0.85rem;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .slide-tab.active {
+      background: #ffffff;
+      color: #1e3a8a;
+      border-color: #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+    }
+
+    .slide-card {
+      display: none;
+      background: rgba(255, 255, 255, 0.97);
+      color: var(--ink);
+      border-radius: 14px;
+      padding: 1.35rem 1.45rem;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .slide-card.active { display: block; }
+
+    .slide-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .slide-header h3 {
+      margin: 0;
+      font-size: 1.15rem;
+      color: #1e3a8a;
+    }
+
+    .formula-tag {
+      background: #dbeafe;
+      color: #1e3a8a;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 0.24rem 0.72rem;
+      border-radius: 8px;
+      border: 1px solid #93c5fd;
+    }
+
+    .rule-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+      gap: 0.85rem;
+      margin-top: 0.65rem;
+    }
+
+    .rule-box {
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-left: 4px solid #2563eb;
+      border-radius: 11px;
+      padding: 0.85rem 1rem;
+      font-size: 0.93rem;
+    }
+
+    .rule-box.accent-cyan { border-left-color: #0ea5e9; background: #f0f9ff; border-color: #bae6fd; }
+    .rule-box.accent-violet { border-left-color: #7c3aed; background: #f5f3ff; border-color: #ddd6fe; }
+    .rule-box.accent-indigo { border-left-color: #4f46e5; background: #eef2ff; border-color: #c7d2fe; }
+
+    .rule-box strong.rule-label {
+      display: block;
+      color: #1e3a8a;
+      font-size: 0.96rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .ex-quote {
+      display: block;
+      margin-top: 0.45rem;
+      padding: 0.45rem 0.7rem;
+      background: #eff6ff;
+      border-radius: 8px;
+      color: #1e40af;
+      font-style: italic;
+      font-size: 0.9rem;
+    }
+
+    .note-line {
+      display: block;
+      margin-top: 0.35rem;
+      font-size: 0.86rem;
+      color: #334155;
+    }
+
+    .deck-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 1rem;
+      font-size: 0.86rem;
+      color: #bae6fd;
+    }
+
+    .deck-nav-btns {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .deck-nav-btn {
+      background: rgba(255,255,255,0.16);
+      color: #ffffff;
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 8px;
+      padding: 0.35rem 0.8rem;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .deck-nav-btn:hover { background: rgba(255,255,255,0.28); }
+
+    /* Practice Blocks */
+    .practice-block {
+      border: 1.5px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 1.4rem 1.5rem;
+      margin-bottom: 1.75rem;
+      background: #ffffff;
+    }
+
+    .practice-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 0 0 0.35rem;
+      font-size: 1.22rem;
+      color: var(--blue-deep);
+    }
+
+    .subtask-heading {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin: 1.35rem 0 0.35rem;
+      padding-left: 0.65rem;
+      border-left: 4px solid #0ea5e9;
+    }
+
+    .example-banner {
+      background: #f0f9ff;
+      border: 1px dashed #7dd3fc;
+      border-radius: 10px;
+      padding: 0.6rem 0.95rem;
+      font-size: 0.92rem;
+      color: #0369a1;
+      margin-bottom: 0.85rem;
+    }
+
+    /* Sticky Word/Phrase Bank for Drag & Drop */
+    .word-bank-sticky {
+      position: sticky;
+      top: 10px;
+      z-index: 25;
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      color: #ffffff;
+      border: 2px solid #60a5fa;
+      border-radius: 14px;
+      padding: 0.75rem 1rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.22);
+    }
+
+    .word-bank-label {
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #bae6fd;
+      margin-bottom: 0.45rem;
+    }
+
+    .word-bank-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .bank-chip {
+      display: inline-flex;
+      align-items: center;
+      background: #ffffff;
+      color: #1e3a8a;
+      border: 1.5px solid #93c5fd;
+      border-radius: 999px;
+      padding: 0.25rem 0.75rem;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: grab;
+      user-select: none;
+      transition: transform 0.14s ease, opacity 0.14s ease;
+    }
+
+    .bank-chip:active { cursor: grabbing; transform: scale(0.97); }
+    .bank-chip.used { opacity: 0.42; border-style: dashed; }
+
+    .drop-zone {
+      display: inline-flex;
+      align-items: center;
+      min-width: 120px;
+      min-height: 30px;
+      padding: 0.12rem 0.55rem;
+      margin: 0 0.2rem;
+      border: 2px dashed #3b82f6;
+      border-radius: 8px;
+      background: #eff6ff;
+      color: #1e3a8a;
+      font-weight: 800;
+      font-size: 0.9rem;
+      vertical-align: baseline;
+      cursor: pointer;
+    }
+
+    .drop-zone.drag-over {
+      background: #dbeafe;
+      border-color: #1d4ed8;
+    }
+
+    .drop-zone.filled {
+      border-style: solid;
+      background: #dbeafe;
+    }
+
+    /* Inline Cloze Paragraph Styling */
+    .cloze-box {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 1.1rem 1.35rem;
+      font-size: 0.98rem;
+      line-height: 1.95;
+      text-align: left;
+    }
+
+    .cloze-box h4 {
+      margin: 0 0 0.65rem;
+      font-size: 1.12rem;
+      color: #1e3a8a;
+      line-height: 1.4;
+    }
+
+    .cloze-box p {
+      display: block;
+      margin: 0 0 1rem;
+    }
+
+    .cloze-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .cloze-gap,
+    span.cloze-gap.q-item {
+      display: inline;
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      padding: 0;
+      margin: 0;
+      gap: 0;
+    }
+
+    span.cloze-gap.q-item.is-correct,
+    span.cloze-gap.q-item.is-wrong {
+      background: transparent;
+      border: none;
+    }
+
+    .cloze-num {
+      display: inline;
+      font-weight: 900;
+      color: var(--blue-royal);
+      font-size: 0.86rem;
+      margin-right: 0.15rem;
+    }
+
+    input.cloze-input {
+      display: inline-block;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--blue-deep);
+      background: #ffffff;
+      border: 1.8px solid #93c5fd;
+      border-radius: 6px;
+      padding: 0.05rem 0.38rem;
+      width: 140px;
+      vertical-align: baseline;
+    }
+
+    input.cloze-input:focus {
+      outline: none;
+      border-color: var(--blue-royal);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+    }
+
+    .cloze-gap.is-correct input.cloze-input,
+    .cloze-gap.is-correct .drop-zone {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: var(--correct-text);
+    }
+
+    .cloze-gap.is-wrong input.cloze-input,
+    .cloze-gap.is-wrong .drop-zone {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      color: var(--wrong-text);
+    }
+
+    .cloze-fb {
+      display: none;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 0.06rem 0.4rem;
+      border-radius: 5px;
+      margin-left: 0.2rem;
+      vertical-align: baseline;
+    }
+
+    .cloze-gap.is-correct .cloze-fb {
+      display: inline;
+      background: #bbf7d0;
+      color: var(--correct-text);
+    }
+
+    .cloze-gap.is-wrong .cloze-fb {
+      display: inline;
+      background: #fecaca;
+      color: var(--wrong-text);
+    }
+
+    /* Question Lists */
+    .q-list {
+      list-style: none;
+      padding: 0;
+      margin: 0.6rem 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .q-item {
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 0.85rem 1.1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      transition: all 0.2s ease;
+    }
+
+    .q-text {
+      flex: 1 1 460px;
+      font-size: 0.99rem;
+    }
+
+    .q-num {
+      font-weight: 900;
+      color: var(--blue-royal);
+      margin-right: 0.35rem;
+    }
+
+    .cue-badge {
+      display: inline-block;
+      background: #e0e7ff;
+      color: #3730a3;
+      font-weight: 800;
+      font-size: 0.84rem;
+      padding: 0.12rem 0.55rem;
+      border-radius: 6px;
+      margin-left: 0.35rem;
+    }
+
+    input.gap-input {
+      font-family: inherit;
+      font-size: 0.93rem;
+      font-weight: 700;
+      color: var(--blue-deep);
+      background: #ffffff;
+      border: 2px solid #93c5fd;
+      border-radius: 8px;
+      padding: 0.22rem 0.6rem;
+      width: 175px;
+    }
+
+    input.gap-input.wide {
+      width: min(100%, 480px);
+      margin-top: 0.35rem;
+    }
+
+    input.gap-input:focus {
+      outline: none;
+      border-color: var(--blue-royal);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+    }
+
+    /* Choice Pills */
+    .choice-pills {
+      display: inline-flex;
+      flex-wrap: wrap;
+      background: #e0f2fe;
+      padding: 3px;
+      border-radius: 9px;
+      margin: 0 0.2rem;
+      vertical-align: middle;
+      gap: 2px;
+    }
+
+    .choice-pills label { cursor: pointer; user-select: none; }
+    .choice-pills input[type="radio"] { display: none; }
+
+    .choice-pills input[type="radio"] + span {
+      display: inline-block;
+      padding: 0.18rem 0.65rem;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 0.91rem;
+      color: #1e3a8a;
+      transition: all 0.15s ease;
+    }
+
+    .choice-pills input[type="radio"]:checked + span {
+      background: linear-gradient(135deg, #2563eb, #0ea5e9);
+      color: #ffffff;
+    }
+
+    /* Feedback States */
+    .q-item.is-correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+    }
+
+    .q-item.is-wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+    }
+
+    .badge-fb {
+      display: none;
+      font-size: 0.83rem;
+      font-weight: 800;
+      padding: 0.24rem 0.68rem;
+      border-radius: 7px;
+    }
+
+    .q-item.is-correct .badge-fb {
+      display: inline-block;
+      background: #bbf7d0;
+      color: var(--correct-text);
+    }
+
+    .q-item.is-wrong .badge-fb {
+      display: inline-block;
+      background: #fecaca;
+      color: var(--wrong-text);
+    }
+
+    /* Action Bar */
+    .activity-box {
+      margin-top: 1rem;
+      padding-bottom: 0.4rem;
+    }
+
+    .activity-box + .activity-box {
+      margin-top: 1.6rem;
+      padding-top: 1.15rem;
+      border-top: 1.5px solid #e2e8f0;
+    }
+
+    .activity-box > .subtask-heading:first-child {
+      margin-top: 0;
+    }
+
+    .action-bar.act-bar {
+      margin-top: 0.85rem;
+      padding-top: 0.75rem;
+      border-top: 1px dashed #cbd5e1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+
+    button.action-btn {
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 800;
+      padding: 0.66rem 1.25rem;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.2s ease;
+    }
+
+    button.action-btn:hover { transform: translateY(-1px); }
+
+    .btn-check {
+      background: linear-gradient(135deg, #1d4ed8, #0ea5e9);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.28);
+    }
+
+    .btn-reset {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1.5px solid #cbd5e1;
+    }
+
+    .score-text {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--blue-deep);
+    }
+
+    /* Results Panel */
+    .results-intro {
+      color: var(--muted);
+      margin: 0.25rem 0 1.4rem;
+      font-size: 1rem;
+    }
+
+    .results-cards {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .result-card {
+      background: linear-gradient(135deg, #eff6ff, #f8fafc);
+      border: 1.5px solid #bfdbfe;
+      border-radius: 14px;
+      padding: 1rem 1.1rem;
+    }
+
+    .result-card:nth-child(2) { background: linear-gradient(135deg, #f0f9ff, #ecfeff); border-color: #bae6fd; }
+    .result-card:nth-child(3) { background: linear-gradient(135deg, #f5f3ff, #ede9fe); border-color: #ddd6fe; }
+    .result-card:nth-child(4) { background: linear-gradient(135deg, #eef2ff, #e0e7ff); border-color: #c7d2fe; }
+
+    .result-label {
+      display: block;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.045em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    .result-value {
+      display: block;
+      color: var(--ink);
+      font-size: clamp(1.3rem, 3vw, 1.75rem);
+      font-weight: 900;
+    }
+
+    .status-pill {
+      display: inline-block;
+      border-radius: 999px;
+      padding: 0.35rem 0.8rem;
+      background: #e0f2fe;
+      color: #0369a1;
+      font-size: 0.88rem;
+      font-weight: 900;
+    }
+
+    .status-pill.pass { background: var(--correct-bg); color: var(--correct-text); }
+    .status-pill.fail { background: var(--wrong-bg); color: var(--wrong-text); }
+
+    .results-table-wrap { overflow-x: auto; }
+
+    .results-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 440px;
+    }
+
+    .results-table th, .results-table td {
+      text-align: left;
+      padding: 0.85rem 0.75rem;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .results-table th {
+      color: var(--blue-deep);
+      font-weight: 900;
+    }
+
+    .task-status { font-weight: 700; color: var(--muted); }
+    .task-status.done { color: var(--correct-text); }
+
+    .results-note {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin: 1rem 0 0;
+    }
+
+    @media (max-width: 720px) {
+      .results-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .submission-receipt {
+      margin-top: 1.8rem; padding: 1.35rem 1.5rem; border: 2px solid #c4b5fd;
+      border-radius: 14px; background: linear-gradient(135deg,#faf5ff,#f8fafc);
+      break-inside: avoid; page-break-inside: avoid;
+    }
+    .submission-receipt h3 { margin: 0 0 1rem; color: #4c1d95; font-size: 1.2rem; }
+    .receipt-grid { display:grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap:.8rem 1.2rem; }
+    .receipt-field { display:flex; flex-direction:column; gap:.25rem; }
+    .receipt-field label { font-size:.78rem; font-weight:900; letter-spacing:.04em; text-transform:uppercase; color:#64748b; }
+    .receipt-field input { width:100%; padding:.55rem .65rem; border:1px solid #c4b5fd; border-radius:8px; font:600 .95rem inherit; color:#1e293b; background:#fff; }
+    .receipt-value { font-weight:800; color:#1e293b; min-height:1.5rem; }
+    .receipt-foot { margin:.9rem 0 0; color:#64748b; font-size:.82rem; }
+    @media print {
+      @page { size: A4; margin: 14mm 13mm; }
+      body { background:#fff !important; color:#111827 !important; overflow:visible !important; }
+      header { box-shadow:none !important; break-after:page !important; page-break-after:always !important; print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+      .pdf-export-btn, .task-tags, .slide-tabs, .deck-footer, .action-bar, .btn-row { display:none !important; }
+      .container { max-width:none !important; margin:0 !important; padding:0 !important; }
+      .task-panel { display:block !important; visibility:visible !important; box-shadow:none !important; border:0 !important; padding:0 !important; margin:0 !important; animation:none !important; break-inside:auto !important; }
+      #sec-linkers, #sec-discourse, #results { break-before:page !important; page-break-before:always !important; }
+      .slide-card { display:block !important; visibility:visible !important; animation:none !important; margin:0 0 12px !important; break-inside:avoid !important; page-break-inside:avoid !important; }
+      .grammar-deck { break-inside:auto !important; box-shadow:none !important; }
+      .practice-block { break-inside:auto !important; page-break-inside:auto !important; }
+      .activity-box { break-inside:auto !important; page-break-inside:auto !important; }
+      .subtask-heading, .practice-title, .panel-banner { break-after:avoid !important; page-break-after:avoid !important; }
+      .q-item, .rule-box, .result-card, .submission-receipt { break-inside:avoid !important; page-break-inside:avoid !important; }
+      .word-bank-sticky { position:static !important; box-shadow:none !important; }
+      input, textarea, select, .choice-pills { display:none !important; }
+      .print-answer { display:inline !important; }
+      .results-table-wrap { overflow:visible !important; }
+      .results-table { min-width:0 !important; }
+      .submission-receipt { background:#faf5ff !important; }
+      * { print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="header-text">
+        <div class="badge">Advanced Grammar</div>
+        <h1>Linkers & Discourse Markers</h1>
+        <div class="author">Blanca Climent Domínguez</div>
+      </div>
+      <button type="button" class="pdf-export-btn" onclick="exportFullPDF()" aria-label="Download complete PDF">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+        Download PDF
+      </button>
+      <div class="header-progress" aria-label="Overall grammar progress">
+        <div class="header-progress-top">
+          <span>Grammar Average:</span>
+          <span class="header-progress-score" id="header-average">0.0 / 10 (Provisional)</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-label="Average score out of 10" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="header-progress-track">
+          <div class="progress-fill" id="header-progress-fill"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Navigation Tabs -->
+    <div class="task-tags" role="tablist" aria-label="Grammar sections">
+      <button type="button" class="tag-btn active" data-tab="sec-linkers" role="tab" aria-selected="true" onclick="openTab('sec-linkers')">
+        <span class="tag-num">01</span>
+        <span>Linkers</span>
+      </button>
+      <button type="button" class="tag-btn" data-tab="sec-discourse" role="tab" aria-selected="false" onclick="openTab('sec-discourse')">
+        <span class="tag-num">02</span>
+        <span>Discourse Markers</span>
+      </button>
+      <button type="button" class="tag-btn" data-tab="results" role="tab" aria-selected="false" onclick="openTab('results')">
+        <span class="tag-num">📊</span>
+        <span>Results Panel</span>
+      </button>
+    </div>
+
+    <!-- SECTION 1: LINKERS -->
+    <div class="task-panel active" data-panel="sec-linkers" id="sec-linkers" role="tabpanel">
+      <div class="panel-banner">
+        <div>
+          <h2>01. Linkers</h2>
+          <p>Result, Reason, Purpose &amp; Contrast</p>
+        </div>
+      </div>
+
+      <!-- Interactive Presentation Deck: Linkers -->
+      <section class="grammar-deck" data-deck="linkers" aria-label="Linkers Grammar Presentation">
+        <div class="slide-tabs">
+          <button type="button" class="slide-tab active" onclick="goSlide('linkers', 0)">1. Result</button>
+          <button type="button" class="slide-tab" onclick="goSlide('linkers', 1)">2. Reason</button>
+          <button type="button" class="slide-tab" onclick="goSlide('linkers', 2)">3. Purpose</button>
+          <button type="button" class="slide-tab" onclick="goSlide('linkers', 3)">4. Contrast</button>
+        </div>
+
+        <div class="slide-card active" data-slide="0">
+          <div class="slide-header">
+            <h3>Result Linkers</h3>
+            <span class="formula-tag">so · as a result · therefore · consequently</span>
+          </div>
+          <div class="rule-grid">
+            <div class="rule-box">
+              <strong class="rule-label">so</strong>
+              Most common way of introducing a result or a logical connection.
+              <span class="ex-quote">“I have a job interview next week, so I’ve bought myself a suit!”</span>
+            </div>
+            <div class="rule-box accent-cyan">
+              <strong class="rule-label">as a result, therefore, consequently</strong>
+              More formal than <em>so</em>; often used at the beginning of a sentence or clause. <em>therefore</em> and <em>consequently</em> can also be used before a main verb.
+              <span class="ex-quote">“It had snowed hard all night. As a result, the airport was closed until 11.00 a.m.”<br />“We have therefore / consequently decided not to offer you the job.”</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-card" data-slide="1">
+          <div class="slide-header">
+            <h3>Reason Linkers</h3>
+            <span class="formula-tag">because / as / since · because of / due to / owing to</span>
+          </div>
+          <div class="rule-grid">
+            <div class="rule-box">
+              <strong class="rule-label">because, as, since, seeing as / that</strong>
+              <em>because</em>, <em>as</em>, and <em>since</em> (more formal) are synonyms introducing reason clauses. <em>as</em> and <em>since</em> are often used at the beginning of a sentence.
+              <span class="ex-quote">“As / Since the rain hasn’t stopped, we’ve decided not to go out.”<br />“Can I go home, seeing as / seeing that there’s no work to do?”</span>
+            </div>
+            <div class="rule-box accent-indigo">
+              <strong class="rule-label">because of, due to, owing to</strong>
+              Usually followed by a noun, a gerund, or <em>the fact that</em> + clause. <em>due to</em> and <em>owing to</em> are more formal than <em>because of</em>.
+              <span class="ex-quote">“The plane was late because of the fog.”<br />“Flight 341 has been delayed due to / owing to adverse weather conditions.”</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-card" data-slide="2">
+          <div class="slide-header">
+            <h3>Purpose Linkers</h3>
+            <span class="formula-tag">to / in order to / so as to · so (that) · in case</span>
+          </div>
+          <div class="rule-grid">
+            <div class="rule-box">
+              <strong class="rule-label">Infinitive of purpose &amp; negatives</strong>
+              <em>to</em>, <em>in order to</em>, and <em>so as to</em> are followed by an infinitive (<em>to</em> is most informal). Negative purpose: <em>so as not to</em> or <em>in order not to</em>.
+              <span class="ex-quote">“I did a language course to / in order to / so as to improve my English.”<br />“He closed the door quietly so as not to / in order not to wake the baby.”</span>
+            </div>
+            <div class="rule-box accent-cyan">
+              <strong class="rule-label">so (that) &amp; in case</strong>
+              <em>so (that)</em> + <em>can / could / will / would</em> + verb (especially with a change of subject). <em>in case</em> + clause for future situations/problems.
+              <span class="ex-quote">“They moved to London so (that) they could see their grandchildren more often.”<br />“I’m not going to tell Amy, in case she tells everyone else.”</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-card" data-slide="3">
+          <div class="slide-header">
+            <h3>Contrast Linkers</h3>
+            <span class="formula-tag">but / yet · however / nevertheless · although · despite</span>
+          </div>
+          <div class="rule-grid">
+            <div class="rule-box">
+              <strong class="rule-label">but, yet, however, nevertheless</strong>
+              <em>but</em> is most common/informal; <em>yet</em> is more formal/literary. <em>however</em> and <em>nevertheless</em> (or <em>nonetheless</em>) normally start a sentence followed by a comma.
+              <span class="ex-quote">“Agnes was attracted to the stranger, yet something in her head was telling her not to get close to him.”<br />“The moon shone brightly. Nevertheless, it was hard to find our way.”</span>
+            </div>
+            <div class="rule-box accent-violet">
+              <strong class="rule-label">although / even though / though &amp; in spite of / despite</strong>
+              <em>even though</em> is more emphatic than <em>although</em>; <em>though</em> is more common in informal speech. After <em>in spite of</em> and <em>despite</em>, use a gerund, noun, or <em>the fact that</em> + clause.
+              <span class="ex-quote">“We enjoyed the film although / even though / though it was long.”<br />“In spite of / Despite being 85, she still travels all over the world.”</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="deck-footer">
+          <span class="deck-counter" id="counter-linkers">Slide 1 of 4</span>
+          <div class="deck-nav-btns">
+            <button type="button" class="deck-nav-btn" onclick="stepSlide('linkers', -1)">← Prev</button>
+            <button type="button" class="deck-nav-btn" onclick="stepSlide('linkers', 1)">Next →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRACTICE 1 (Linkers: Activities 1, 2, 3, 4a, 4b, 4c) -->
+      <div class="practice-block" id="practice-1">
+        <h3 class="practice-title">Practice 1 — Linkers</h3>
+
+        <!-- Activity 1 -->
+        <div class="activity-box" id="act-l1" data-parent="practice-1">
+          <h4 class="subtask-heading">Activity 1. Choose the correct linker.</h4>
+          <div class="example-banner"><strong>Example:</strong> <u>Even though</u> / Despite she’s working really hard, I don’t think she’ll be able to catch up.</div>
+          <ol class="q-list">
+            <li class="q-item" data-type="radio" data-answer="as">
+              <div class="q-text">
+                <span class="q-num">1.</span> We can’t afford to have a holiday this year
+                <span class="choice-pills">
+                  <label><input type="radio" name="l1q1" value="as"><span>as</span></label>
+                  <label><input type="radio" name="l1q1" value="yet"><span>yet</span></label>
+                </span>
+                we’ve got an overdraft at the bank.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="radio" data-answer="so that">
+              <div class="q-text">
+                <span class="q-num">2.</span> Could we rearrange my timetable
+                <span class="choice-pills">
+                  <label><input type="radio" name="l1q2" value="so that"><span>so that</span></label>
+                  <label><input type="radio" name="l1q2" value="in case"><span>in case</span></label>
+                </span>
+                I don’t have so many classes on Fridays?
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="radio" data-answer="in spite of the fact that">
+              <div class="q-text">
+                <span class="q-num">3.</span> I got to the interview on time
+                <span class="choice-pills">
+                  <label><input type="radio" name="l1q3" value="due to"><span>due to</span></label>
+                  <label><input type="radio" name="l1q3" value="in spite of the fact that"><span>in spite of the fact that</span></label>
+                </span>
+                my train was late.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="radio" data-answer="seeing that">
+              <div class="q-text">
+                <span class="q-num">4.</span> It isn’t worth phoning John,
+                <span class="choice-pills">
+                  <label><input type="radio" name="l1q4" value="seeing that"><span>seeing that</span></label>
+                  <label><input type="radio" name="l1q4" value="so that"><span>so that</span></label>
+                </span>
+                he’s arriving in five minutes.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="radio" data-answer="though">
+              <div class="q-text">
+                <span class="q-num">5.</span> He gets a good salary
+                <span class="choice-pills">
+                  <label><input type="radio" name="l1q5" value="though"><span>though</span></label>
+                  <label><input type="radio" name="l1q5" value="since"><span>since</span></label>
+                </span>
+                the job itself is quite monotonous.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+          </ol>
+          <div class="action-bar act-bar">
+            <div class="btn-row">
+              <button type="button" class="action-btn btn-check" onclick="checkActivity('act-l1')">Check Answers</button>
+              <button type="button" class="action-btn btn-reset" onclick="resetActivity('act-l1')">Reset</button>
+            </div>
+            <div class="score-text" id="score-act-l1"></div>
+          </div>
+        </div>
+
+        <!-- Activity 2 -->
+        <div class="activity-box" id="act-l2" data-parent="practice-1">
+          <h4 class="subtask-heading">Activity 2. Choose the better option according to register.</h4>
+          <div class="example-banner"><strong>Example:</strong> Sales have increased over the last six months. So / <u>Therefore</u> we will be taking on five new employees.</div>
+          <ol class="q-list">
+            <li class="q-item" data-type="radio" data-answer="because of">
+              <div class="q-text">
+                <span class="q-num">1.</span> I’ve been off work for the last three days
+                <span class="choice-pills">
+                  <label><input type="radio" name="l2q1" value="because of"><span>because of</span></label>
+                  <label><input type="radio" name="l2q1" value="owing to"><span>owing to</span></label>
+                </span>
+                this nasty cough I’ve got.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="radio" data-answer="consequently">
+              <div class="q-text">
+                <span class="q-num">2.</span> The organization has severe financial problems, and
+                <span class="choice-pills">
+                  <label><input type="radio" name="l2q2" value="so"><span>so</span></label>
+                  <label><input type="radio" name="l2q2" value="consequently"><span>consequently</span></label>
+                </span>
+                half the staff have been laid off.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="radio" data-answer="Nevertheless">
+              <div class="q-text">
+                <span class="q-num">3.</span> The company has reported declining sales this year.
+                <span class="choice-pills">
+                  <label><input type="radio" name="l2q3" value="Nevertheless"><span>Nevertheless</span></label>
+                  <label><input type="radio" name="l2q3" value="But"><span>But</span></label>
+                </span>, they have so far managed to avoid any staff cuts.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="radio" data-answer="to">
+              <div class="q-text">
+                <span class="q-num">4.</span> I stopped at a service station
+                <span class="choice-pills">
+                  <label><input type="radio" name="l2q4" value="to"><span>to</span></label>
+                  <label><input type="radio" name="l2q4" value="in order to"><span>in order to</span></label>
+                </span>
+                fill up with petrol.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="radio" data-answer="though">
+              <div class="q-text">
+                <span class="q-num">5.</span> I thought it was an amazing book. It was a bit depressing,
+                <span class="choice-pills">
+                  <label><input type="radio" name="l2q5" value="though"><span>though</span></label>
+                  <label><input type="radio" name="l2q5" value="however"><span>however</span></label>
+                </span>.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="radio" data-answer="due to">
+              <div class="q-text">
+                <span class="q-num">6.</span> We regret to announce that the performance has been cancelled
+                <span class="choice-pills">
+                  <label><input type="radio" name="l2q6" value="due to"><span>due to</span></label>
+                  <label><input type="radio" name="l2q6" value="because of"><span>because of</span></label>
+                </span>
+                technical problems.
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+          </ol>
+          <div class="action-bar act-bar">
+            <div class="btn-row">
+              <button type="button" class="action-btn btn-check" onclick="checkActivity('act-l2')">Check Answers</button>
+              <button type="button" class="action-btn btn-reset" onclick="resetActivity('act-l2')">Reset</button>
+            </div>
+            <div class="score-text" id="score-act-l2"></div>
+          </div>
+        </div>
+
+        <!-- Activity 3 -->
+        <div class="activity-box" id="act-l3" data-parent="practice-1">
+          <h4 class="subtask-heading">Activity 3. Join the sentences using the bold word(s), making any necessary changes.</h4>
+          <div class="example-banner"><strong>Example:</strong> We only use energy-efficient light bulbs. We don’t want to waste electricity. <strong>so as</strong> → <em>We only use energy-efficient light bulbs so as not to waste electricity.</em></div>
+          <ol class="q-list">
+            <li class="q-item" data-type="text" data-answer="We enjoyed the play in spite of our seats being a long way from the stage.|in spite of our seats being a long way from the stage|We enjoyed the play in spite of the fact that our seats were a long way from the stage.|in spite of the fact that our seats were a long way from the stage|We enjoyed the play in spite of having seats which were a long way from the stage.|in spite of having seats which were a long way from the stage" data-display="We enjoyed the play in spite of our seats being a long way from the stage. / in spite of the fact that our seats were a long way from the stage. / in spite of having seats which were a long way from the stage.">
+              <div class="q-text">
+                <span class="q-num">1.</span> Our seats were a long way from the stage. We enjoyed the play. <strong>In spite</strong><br />
+                We <input type="text" class="gap-input wide" placeholder="Complete the sentence..." />
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="It took us ages to get there because of the heavy traffic.|because of the heavy traffic" data-display="It took us ages to get there because of the heavy traffic.">
+              <div class="q-text">
+                <span class="q-num">2.</span> It took us ages to get there. The traffic was heavy. <strong>because of</strong><br />
+                It <input type="text" class="gap-input wide" placeholder="Complete the sentence..." />
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="I took the price off the bag so that Becky wouldn't know how much it had cost.|I took the price off the bag so Becky wouldn't know how much it had cost.|so that Becky wouldn't know how much it had cost|so Becky wouldn't know how much it had cost" data-display="I took the price off the bag so (that) Becky wouldn't know how much it had cost.">
+              <div class="q-text">
+                <span class="q-num">3.</span> I took the price off the bag. I didn’t want Becky to know how much it had cost. <strong>so</strong><br />
+                I <input type="text" class="gap-input wide" placeholder="Complete the sentence..." />
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="Keep the receipt for the sweater in case your dad doesn't like it.|in case your dad doesn't like it" data-display="Keep the receipt for the sweater, in case your dad doesn't like it.">
+              <div class="q-text">
+                <span class="q-num">4.</span> Keep the receipt for the sweater. Your dad might not like it. <strong>in case</strong><br />
+                Keep <input type="text" class="gap-input wide" placeholder="Complete the sentence..." />
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="Susanna isn't at all spoilt even though she's an only child.|even though she's an only child" data-display="Susanna isn't at all spoilt, even though she's an only child.">
+              <div class="q-text">
+                <span class="q-num">5.</span> Susanna is an only child. She isn’t at all spoilt. <strong>Even though</strong><br />
+                Susanna <input type="text" class="gap-input wide" placeholder="Complete the sentence..." />
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="Prices have risen due to increased production costs.|due to increased production costs|Prices have risen due to the increase in production costs.|due to the increase in production costs|Prices have risen due to the fact that production costs have increased.|due to the fact that production costs have increased" data-display="Prices have risen due to increased production costs. / the increase in production costs. / the fact that production costs have increased.">
+              <div class="q-text">
+                <span class="q-num">6.</span> Prices have risen. Production costs have increased. <strong>due to</strong><br />
+                Prices <input type="text" class="gap-input wide" placeholder="Complete the sentence..." />
+              </div>
+              <span class="badge-fb"></span>
+            </li>
+          </ol>
+          <div class="action-bar act-bar">
+            <div class="btn-row">
+              <button type="button" class="action-btn btn-check" onclick="checkActivity('act-l3')">Check Answers</button>
+              <button type="button" class="action-btn btn-reset" onclick="resetActivity('act-l3')">Reset</button>
+            </div>
+            <div class="score-text" id="score-act-l3"></div>
+          </div>
+        </div>
+
+        <!-- Activity 4a -->
+        <div class="activity-box" id="act-l4a" data-parent="practice-1">
+          <h4 class="subtask-heading">Activity 4a. Choose the correct linker.</h4>
+          <div class="cloze-box">
+            <p>I would say that the most challenging period in my career so far was my first junior management position in the company where I still work today. I had always wanted to be an accounts manager, <sup>1</sup><strong>so</strong> / although / despite I was thrilled when I got the job, but little did I know what was waiting for me on my first day. The office environment was rather disorganized, and to make matters worse, my boss was completely unsupportive of me. For some reason, he just refused to take any responsibility for dealing with the clients, and
+              <span class="cloze-gap q-item" data-type="radio" data-answer="consequently">
+                <span class="cloze-num">2</span>
+                <span class="choice-pills">
+                  <label><input type="radio" name="l4aq2" value="consequently"><span>consequently</span></label>
+                  <label><input type="radio" name="l4aq2" value="so as to"><span>so as to</span></label>
+                  <label><input type="radio" name="l4aq2" value="although"><span>although</span></label>
+                </span>
+                <span class="cloze-fb"></span>
+              </span>, I was forced to deal with all the problems by myself. I used to stay late at the office almost every night
+              <span class="cloze-gap q-item" data-type="radio" data-answer="so as not to">
+                <span class="cloze-num">3</span>
+                <span class="choice-pills">
+                  <label><input type="radio" name="l4aq3" value="because of"><span>because of</span></label>
+                  <label><input type="radio" name="l4aq3" value="so that"><span>so that</span></label>
+                  <label><input type="radio" name="l4aq3" value="so as not to"><span>so as not to</span></label>
+                </span>
+                <span class="cloze-fb"></span>
+              </span>
+              miss any of the clients’ deadlines. It seems ridiculous now, but I was so stressed that I used to check my emails every five minutes, even at weekends,
+              <span class="cloze-gap q-item" data-type="radio" data-answer="in case">
+                <span class="cloze-num">4</span>
+                <span class="choice-pills">
+                  <label><input type="radio" name="l4aq4" value="so that"><span>so that</span></label>
+                  <label><input type="radio" name="l4aq4" value="in case"><span>in case</span></label>
+                  <label><input type="radio" name="l4aq4" value="as a result"><span>as a result</span></label>
+                </span>
+                <span class="cloze-fb"></span>
+              </span>
+              there was an urgent message asking me to sort something out. It was worth it in the end,
+              <span class="cloze-gap q-item" data-type="radio" data-answer="though">
+                <span class="cloze-num">5</span>
+                <span class="choice-pills">
+                  <label><input type="radio" name="l4aq5" value="though"><span>though</span></label>
+                  <label><input type="radio" name="l4aq5" value="but"><span>but</span></label>
+                  <label><input type="radio" name="l4aq5" value="as"><span>as</span></label>
+                </span>
+                <span class="cloze-fb"></span>
+              </span>, because eventually my boss was fired and I got promoted in his place!</p>
+          </div>
+          <div class="action-bar act-bar">
+            <div class="btn-row">
+              <button type="button" class="action-btn btn-check" onclick="checkActivity('act-l4a')">Check Answers</button>
+              <button type="button" class="action-btn btn-reset" onclick="resetActivity('act-l4a')">Reset</button>
+            </div>
+            <div class="score-text" id="score-act-l4a"></div>
+          </div>
+        </div>
+
+        <!-- Activity 4b (Sticky Drag-and-Drop Word Bank) -->
+        <div class="activity-box" id="act-l4b" data-parent="practice-1">
+          <h4 class="subtask-heading">Activity 4b. Complete the text with a linker from the list. There are two you don’t need to use.</h4>
+          <div class="word-bank-sticky" data-bank-for="act-l4b">
+            <div class="word-bank-label">Word Bank (Drag or click a chip, then click a blank)</div>
+            <div class="word-bank-chips">
+              <span class="bank-chip" draggable="true" data-word="although">although</span>
+              <span class="bank-chip" draggable="true" data-word="as">as</span>
+              <span class="bank-chip" draggable="true" data-word="as a result">as a result</span>
+              <span class="bank-chip" draggable="true" data-word="but">but</span>
+              <span class="bank-chip" draggable="true" data-word="despite">despite</span>
+              <span class="bank-chip" draggable="true" data-word="however">however</span>
+              <span class="bank-chip" draggable="true" data-word="so that">so that</span>
+            </div>
+          </div>
+          <div class="cloze-box">
+            <p>The toughest time I’ve ever had was definitely my first term here at university. <sup>1</sup><strong>Although</strong> I really love student life now, it wasn’t so easy in the beginning. My bad luck started on the very first day. My parents had just dropped me off with all my stuff when some of the guys whose rooms were on the same corridor as mine suggested going to play basketball in the park nearby. I don’t know exactly how it happened,
+              <span class="cloze-gap q-item" data-type="dnd" data-answer="but">
+                <span class="cloze-num">2</span><span class="drop-zone" data-bank="act-l4b" tabindex="0"></span><span class="cloze-fb"></span>
+              </span>
+              somehow, during the game, I tripped and fell really hard on my right arm and broke it. Apart from not being able to play any sports for weeks, it was especially annoying because my injury meant I wasn’t able to write properly.
+              <span class="cloze-gap q-item" data-type="dnd" data-answer="As a result">
+                <span class="cloze-num">3</span><span class="drop-zone" data-bank="act-l4b" tabindex="0"></span><span class="cloze-fb"></span>
+              </span>, I got really behind with my essays and I had to take an extra class later in the year
+              <span class="cloze-gap q-item" data-type="dnd" data-answer="so that">
+                <span class="cloze-num">4</span><span class="drop-zone" data-bank="act-l4b" tabindex="0"></span><span class="cloze-fb"></span>
+              </span>
+              I could catch up. On top of that, it wasn’t as easy as I had expected to find friends, and I was pretty homesick for a while.
+              <span class="cloze-gap q-item" data-type="dnd" data-answer="However">
+                <span class="cloze-num">5</span><span class="drop-zone" data-bank="act-l4b" tabindex="0"></span><span class="cloze-fb"></span>
+              </span>, things got better eventually. Once my arm was better, I managed to get into the university basketball team and made loads of new friends.</p>
+          </div>
+          <div class="action-bar act-bar">
+            <div class="btn-row">
+              <button type="button" class="action-btn btn-check" onclick="checkActivity('act-l4b')">Check Answers</button>
+              <button type="button" class="action-btn btn-reset" onclick="resetActivity('act-l4b')">Reset</button>
+            </div>
+            <div class="score-text" id="score-act-l4b"></div>
+          </div>
+        </div>
+
+        <!-- Activity 4c -->
+        <div class="activity-box" id="act-l4c" data-parent="practice-1">
+          <h4 class="subtask-heading">Activity 4c. Complete the text with a suitable linker. Sometimes more than one answer is possible.</h4>
+          <div class="cloze-box">
+            <p>Most people can’t wait until the day they retire, but I can tell you it’s not as simple as you might think. <sup>1</sup><strong>Despite</strong> all the free time, retirement isn’t just a question of enjoying yourself and feeling happy that you never have to work again. When my husband Frank retired after 40 rewarding years as a lawyer, he had terrible trouble adjusting to his new lifestyle.
+              <span class="cloze-gap q-item" data-type="text" data-answer="As|Since|Because">
+                <span class="cloze-num">2</span><input type="text" class="cloze-input" /><span class="cloze-fb"></span>
+              </span>
+              he had always been committed to his career, it wasn’t easy just to give it up overnight. We decided to move to the countryside
+              <span class="cloze-gap q-item" data-type="text" data-answer="to|in order to|so as to">
+                <span class="cloze-num">3</span><input type="text" class="cloze-input" /><span class="cloze-fb"></span>
+              </span>
+              be nearer to our daughter and her family, but when we arrived, we found that they were all so busy with their own lives that they didn’t have much time for us. Of course, we did babysit for our daughter sometimes
+              <span class="cloze-gap q-item" data-type="text" data-answer="so|so that">
+                <span class="cloze-num">4</span><input type="text" class="cloze-input" /><span class="cloze-fb"></span>
+              </span>
+              she could go out in the evenings, but somehow it wasn’t the life we had imagined. Just when we were feeling really down, a friend of ours invited us along to a ballroom dancing class in the village. Frank wasn’t keen at first,
+              <span class="cloze-gap q-item" data-type="text" data-answer="but|yet">
+                <span class="cloze-num">5</span><input type="text" class="cloze-input" /><span class="cloze-fb"></span>
+              </span>
+              once we got there, we had a wonderful time. Now we go three times a week and it’s changed our lives. We keep fit and we’ve met so many fantastic people. And it’s all
+              <span class="cloze-gap q-item" data-type="text" data-answer="because of|due to|owing to">
+                <span class="cloze-num">6</span><input type="text" class="cloze-input" /><span class="cloze-fb"></span>
+              </span>
+              the dance class. I don’t know what we would have done without it!</p>
+          </div>
+          <div class="action-bar act-bar">
+            <div class="btn-row">
+              <button type="button" class="action-btn btn-check" onclick="checkActivity('act-l4c')">Check Answers</button>
+              <button type="button" class="action-btn btn-reset" onclick="resetActivity('act-l4c')">Reset</button>
+            </div>
+            <div class="score-text" id="score-act-l4c"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 2: DISCOURSE MARKERS -->
+    <div class="task-panel" data-panel="sec-discourse" id="sec-discourse" role="tabpanel">
+      <div class="panel-banner">
+        <div>
+          <h2>02. Discourse Markers</h2>
+          <p>Managing Conversation, Emphasis, Clarification &amp; Contrast</p>
+        </div>
+      </div>
+
+      <!-- Interactive Presentation Deck: Discourse Markers -->
+      <section class="grammar-deck" data-deck="discourse" aria-label="Discourse Markers Grammar Presentation">
+        <div class="slide-tabs">
+          <button type="button" class="slide-tab active" onclick="goSlide('discourse', 0)">1. Topic &amp; Shift</button>
+          <button type="button" class="slide-tab" onclick="goSlide('discourse', 1)">2. Stance &amp; Qualification</button>
+          <button type="button" class="slide-tab" onclick="goSlide('discourse', 2)">3. Clarification &amp; Balance</button>
+        </div>
+
+        <div class="slide-card active" data-slide="0">
+          <div class="slide-header">
+            <h3>Changing Direction, Digressing &amp; Returning</h3>
+            <span class="formula-tag">Talking of · By the way · Actually · Anyway</span>
+          </div>
+          <div class="rule-grid">
+            <div class="rule-box">
+              <strong class="rule-label">Talking of / Speaking of &amp; By the way / Incidentally</strong>
+              Change the direction of a conversation with a link (<em>Talking of</em>), or introduce something just thought of / change the subject (<em>By the way / Incidentally</em>).
+              <span class="ex-quote">“Talking of / Speaking of Harry, did he get the job?” / “By the way / Incidentally, could you possibly lend me some money?”</span>
+            </div>
+            <div class="rule-box accent-cyan">
+              <strong class="rule-label">Actually / In fact / As a matter of fact &amp; In any case / Anyway</strong>
+              Introduce surprising/unexpected info (<em>Actually / In fact</em>), or show what was said before is less important / return after a digression (<em>In any case / Anyway</em>).
+              <span class="ex-quote">“No. Actually / In fact / As a matter of fact, I don’t really like football.”</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-card" data-slide="1">
+          <div class="slide-header">
+            <h3>Qualifying, Summarizing &amp; Adding Arguments</h3>
+            <span class="formula-tag">At least · On the whole · All in all · After all · Besides</span>
+          </div>
+          <div class="rule-grid">
+            <div class="rule-box">
+              <strong class="rule-label">At least, As I was saying, On the whole, All in all</strong>
+              Qualify a point (<em>at least</em>), return after interruption (<em>As I was saying</em>), generalize (<em>on the whole</em>), or consider everything (<em>all in all</em>).
+              <span class="ex-quote">“He’s still a great director but, on the whole, I prefer his earlier films.”</span>
+            </div>
+            <div class="rule-box accent-indigo">
+              <strong class="rule-label">After all, Besides, Basically, Obviously</strong>
+              Introduce an overlooked argument (<em>After all</em>), an additional point (<em>Besides</em>), the fundamental point (<em>Basically</em>), or a clear fact (<em>Obviously</em>).
+              <span class="ex-quote">“After all, we’ll never find them anywhere cheaper than this.”</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-card" data-slide="2">
+          <div class="slide-header">
+            <h3>Clarifying, Consequences, Topics &amp; Balance</h3>
+            <span class="formula-tag">I mean · In other words · Otherwise · As far as · On the other hand</span>
+          </div>
+          <div class="rule-grid">
+            <div class="rule-box">
+              <strong class="rule-label">I mean, In other words, Otherwise, That is to say</strong>
+              Clarify/rephrase (<em>I mean</em>, <em>in other words</em>, <em>that is to say</em>), or state the result if something differs (<em>otherwise</em>).
+              <span class="ex-quote">“In other words, it was a complete disaster.” / “Otherwise I’m going to have to clean the kitchen again.”</span>
+            </div>
+            <div class="rule-box accent-violet">
+              <strong class="rule-label">As far as ... is concerned, As regards / Regarding, On the other hand</strong>
+              Announce a new topic or balance contrasting facts/points.
+              <span class="ex-quote">“As regards / Regarding the accommodation...” / “On the one hand... On the other hand...”</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="deck-footer">
+          <span class="deck-counter" id="counter-discourse">Slide 1 of 3</span>
+          <div class="deck-nav-btns">
+            <button type="button" class="deck-nav-btn" onclick="stepSlide('discourse', -1)">← Prev</button>
+            <button type="button" class="deck-nav-btn" onclick="stepSlide('discourse', 1)">Next →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRACTICE 2 (Discourse Markers: Activities 1, 2, 3) -->
+      <div class="practice-block" id="practice-2">
+        <h3 class="practice-title">Practice 2 — Discourse Markers</h3>
+
+        <!-- Activity 1 -->
+        <div class="activity-box" id="act-d1" data-parent="practice-2">
+          <h4 class="subtask-heading">Activity 1. Choose the correct discourse marker.</h4>
+          <div class="example-banner"><strong>Example:</strong> <strong>B:</strong> <u>Actually</u> / Incidentally I didn’t like it very much.</div>
+          <div class="cloze-box">
+            <p><strong>A:</strong> What a good film! I really enjoyed it. And you?<br />
+            <strong>B:</strong> Actually I didn’t like it very much.<br />
+            <strong>A:</strong> Why not?<br />
+            <strong>B:</strong>
+              <span class="cloze-gap q-item" data-type="radio" data-answer="Basically">
+                <span class="cloze-num">1</span>
+                <span class="choice-pills">
+                  <label><input type="radio" name="d1q1" value="Basically"><span>Basically</span></label>
+                  <label><input type="radio" name="d1q1" value="After all"><span>After all</span></label>
+                </span>, I thought the plot was completely unbelievable.<br />
+              </span>
+            <strong>A:</strong> I wouldn’t call it unbelievable.
+              <span class="cloze-gap q-item" data-type="radio" data-answer="In any case">
+                <span class="cloze-num">2</span>
+                <span class="choice-pills">
+                  <label><input type="radio" name="d1q2" value="In other words"><span>In other words</span></label>
+                  <label><input type="radio" name="d1q2" value="In any case"><span>In any case</span></label>
+                </span>, it wasn’t supposed to be a true story.<br />
+              </span>
+            <strong>B:</strong> I know, but it was set in a specific historical period.
+              <span class="cloze-gap q-item" data-type="radio" data-answer="Obviously">
+                <span class="cloze-num">3</span>
+                <span class="choice-pills">
+                  <label><input type="radio" name="d1q3" value="Otherwise"><span>Otherwise</span></label>
+                  <label><input type="radio" name="d1q3" value="Obviously"><span>Obviously</span></label>
+                </span>, you can’t expect the dialogue to be totally authentic,
+              <span class="cloze-gap q-item" data-type="radio" data-answer="I mean">
+                <span class="cloze-num">4</span>
+                <span class="choice-pills">
+                  <label><input type="radio" name="d1q4" value="I mean"><span>I mean</span></label>
+                  <label><input type="radio" name="d1q4" value="on the other hand"><span>on the other hand</span></label>
+                </span>, nobody knows exactly how people spoke in Roman times, but
+              <span class="cloze-gap q-item" data-type="radio" data-answer="at least">
+                <span class="cloze-num">5</span>
+                <span class="choice-pills">
+                  <label><input type="radio" name="d1q5" value="besides"><span>besides</span></label>
+                  <label><input type="radio" name="d1q5" value="at least"><span>at least</span></label>
+                </span>
+                the details should be right. There were cannons in the battle scene and they weren’t invented till a thousand years later!
+              <span class="cloze-gap q-item" data-type="radio" data-answer="All in all">
+                <span class="cloze-num">6</span>
+                <span class="choice-pills">
+                  <label><input type="radio" name="d1q6" value="All in all"><span>All in all</span></label>
+                  <label><input type="radio" name="d1q6" value="That is to say"><span>That is to say</span></label>
+                </span>, I thought it was a pretty awful film.<br />
+              </span>
+            <strong>A:</strong> We’ll have to agree to disagree then.
+              <span class="cloze-gap q-item" data-type="radio" data-answer="By the way">
+                <span class="cloze-num">7</span>
+                <span class="choice-pills">
+                  <label><input type="radio" name="d1q7" value="By the way"><span>By the way</span></label>
+                  <label><input type="radio" name="d1q7" value="As a matter of fact"><span>As a matter of fact</span></label>
+                </span>, do you know what time the last bus leaves? I don’t want to miss it.
+              <span class="cloze-gap q-item" data-type="radio" data-answer="Otherwise">
+                <span class="cloze-num">8</span>
+                <span class="choice-pills">
+                  <label><input type="radio" name="d1q8" value="Otherwise"><span>Otherwise</span></label>
+                  <label><input type="radio" name="d1q8" value="In any case"><span>In any case</span></label>
+                </span>, I’ll have to get a taxi home.<br />
+              </span>
+            <strong>B:</strong> 11.40. Don’t worry, we’ve got plenty of time.
+              <span class="cloze-gap q-item" data-type="radio" data-answer="In fact">
+                <span class="cloze-num">9</span>
+                <span class="choice-pills">
+                  <label><input type="radio" name="d1q9" value="In fact"><span>In fact</span></label>
+                  <label><input type="radio" name="d1q9" value="Besides"><span>Besides</span></label>
+                </span>, I think we’ve even got time to have something to eat. There’s a good Italian restaurant just round the corner.<br />
+              </span>
+            <strong>A:</strong> Good idea.
+              <span class="cloze-gap q-item" data-type="radio" data-answer="Talking of">
+                <span class="cloze-num">10</span>
+                <span class="choice-pills">
+                  <label><input type="radio" name="d1q10" value="As I was saying"><span>As I was saying</span></label>
+                  <label><input type="radio" name="d1q10" value="Talking of"><span>Talking of</span></label>
+                </span>
+                Italian food, I made a wonderful mushroom risotto last night...</p>
+          </div>
+          <div class="action-bar act-bar">
+            <div class="btn-row">
+              <button type="button" class="action-btn btn-check" onclick="checkActivity('act-d1')">Check Answers</button>
+              <button type="button" class="action-btn btn-reset" onclick="resetActivity('act-d1')">Reset</button>
+            </div>
+            <div class="score-text" id="score-act-d1"></div>
+          </div>
+        </div>
+
+        <!-- Activity 2 -->
+        <div class="activity-box" id="act-d2" data-parent="practice-2">
+          <h4 class="subtask-heading">Activity 2. Complete the sentences with a discourse marker. Sometimes more than one answer is possible.</h4>
+          <div class="example-banner"><strong>Example:</strong> The film was a box office disaster. <u>That is to say</u>, it cost more to produce than it made in receipts.</div>
+          <ol class="q-list">
+            <li class="q-item" data-type="text" data-answer="anyway|in any case|besides">
+              <div class="q-text"><span class="q-num">1.</span> <strong>A:</strong> Did you buy the shoes in the end? <strong>B:</strong> No, they were too expensive. And <input type="text" class="gap-input" />, I decided that I didn’t really like them that much.</div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="After all|I mean">
+              <div class="q-text"><span class="q-num">2.</span> I really think you ought to apply for the post of Head of Department. <input type="text" class="gap-input" />, you’ve got nothing to lose.</div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="Talking of|Speaking of">
+              <div class="q-text"><span class="q-num">3.</span> <strong>A:</strong> I’ve just read a brilliant book that Simon lent me. <strong>B:</strong> <input type="text" class="gap-input" /> Simon, did you know he’s moving?</div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="By the way|Incidentally">
+              <div class="q-text"><span class="q-num">4.</span> <strong>A:</strong> How was your day? <strong>B:</strong> Fine. I finished work earlier than usual. <input type="text" class="gap-input" />, did you remember to get a birthday present for Mum?</div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="As regards|Regarding">
+              <div class="q-text"><span class="q-num">5.</span> <input type="text" class="gap-input" /> salary, you will be paid on the last day of each month, with a bonus in December.</div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="at least|on the other hand">
+              <div class="q-text"><span class="q-num">6.</span> It was a very overcast day, but <input type="text" class="gap-input" /> it didn’t rain.</div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="multi-text" data-answer="On the one hand|on the other hand">
+              <div class="q-text"><span class="q-num">7.</span> I’m not sure what the best solution is. <input type="text" class="gap-input" />, buying our own place would mean not paying rent, but <input type="text" class="gap-input" />, I’m not sure we can afford a mortgage.</div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="in other words|that's to say|that is to say">
+              <div class="q-text"><span class="q-num">8.</span> They’ve employed me as a troubleshooter – <input type="text" class="gap-input" />, somebody who sorts out any problems.</div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="All in all">
+              <div class="q-text"><span class="q-num">9.</span> The food was delicious and the service was excellent. <input type="text" class="gap-input" />, the meal was a great success.</div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="Actually|In fact|As a matter of fact">
+              <div class="q-text"><span class="q-num">10.</span> <strong>A:</strong> Do your wife’s parents live near you, then? <strong>B:</strong> <input type="text" class="gap-input" />, they live in the flat below us. It’s not ideal, but it does have some advantages.</div>
+              <span class="badge-fb"></span>
+            </li>
+            <li class="q-item" data-type="text" data-answer="otherwise">
+              <div class="q-text"><span class="q-num">11.</span> You’d better hurry up with your homework, <input type="text" class="gap-input" /> you won’t be able to watch TV tonight.</div>
+              <span class="badge-fb"></span>
+            </li>
+          </ol>
+          <div class="action-bar act-bar">
+            <div class="btn-row">
+              <button type="button" class="action-btn btn-check" onclick="checkActivity('act-d2')">Check Answers</button>
+              <button type="button" class="action-btn btn-reset" onclick="resetActivity('act-d2')">Reset</button>
+            </div>
+            <div class="score-text" id="score-act-d2"></div>
+          </div>
+        </div>
+
+        <!-- Activity 3 (Sticky Drag-and-Drop Word Bank) -->
+        <div class="activity-box" id="act-d3" data-parent="practice-2">
+          <h4 class="subtask-heading">Activity 3. Complete the extracts from the presentation with a discourse marker from the list.</h4>
+          <div class="word-bank-sticky" data-bank-for="act-d3">
+            <div class="word-bank-label">Word Bank (Drag or click a chip, then click a blank)</div>
+            <div class="word-bank-chips">
+              <span class="bank-chip used" draggable="true" data-word="after all">after all</span>
+              <span class="bank-chip" draggable="true" data-word="all in all">all in all</span>
+              <span class="bank-chip" draggable="true" data-word="anyway">anyway</span>
+              <span class="bank-chip" draggable="true" data-word="as far as">as far as</span>
+              <span class="bank-chip" draggable="true" data-word="at least">at least</span>
+              <span class="bank-chip" draggable="true" data-word="basically">basically</span>
+              <span class="bank-chip" draggable="true" data-word="by the way">by the way</span>
+              <span class="bank-chip" draggable="true" data-word="in fact">in fact</span>
+              <span class="bank-chip" draggable="true" data-word="obviously">obviously</span>
+              <span class="bank-chip" draggable="true" data-word="that is to say">that is to say</span>
+            </div>
+          </div>
+          <div class="cloze-box">
+            <p><strong>A:</strong> Hi, everyone. The historical figure I’ve chosen for my mini-presentation today is Guy Fawkes. I’m pretty sure the name will be familiar to you. <sup>1</sup><strong>After all</strong>, we do have a well-known celebration named after him. I expect, however, that you might not know much about his story.
+              <span class="cloze-gap q-item" data-type="dnd" data-answer="Obviously">
+                <span class="cloze-num">2</span><span class="drop-zone" data-bank="act-d3" tabindex="0"></span><span class="cloze-fb"></span>
+              </span>
+              I don’t have time to tell you everything about him in just five minutes, but let’s start with some information about his early life...</p>
+            <p><strong>B:</strong> ...Despite his parents being members of the Church of England,
+              <span class="cloze-gap q-item" data-type="dnd" data-answer="that is to say">
+                <span class="cloze-num">3</span><span class="drop-zone" data-bank="act-d3" tabindex="0"></span><span class="cloze-fb"></span>
+              </span>
+              Protestants, Fawkes’s mother remarried a Catholic after his father’s death. Several years later, Fawkes became influenced by his stepfather’s religious practices, and those of his school friends, and converted to Catholicism, even though it was
+              <span class="cloze-gap q-item" data-type="dnd" data-answer="in fact">
+                <span class="cloze-num">4</span><span class="drop-zone" data-bank="act-d3" tabindex="0"></span><span class="cloze-fb"></span>
+              </span>
+              a crime to be a Catholic at that time in England...</p>
+            <p><strong>C:</strong> ...While fighting for the Spanish in 1604, Fawkes met Thomas Wintour, who encouraged him to join a group of conspirators in a plot to assassinate the new Protestant king of England.
+              <span class="cloze-gap q-item" data-type="dnd" data-answer="By the way">
+                <span class="cloze-num">5</span><span class="drop-zone" data-bank="act-d3" tabindex="0"></span><span class="cloze-fb"></span>
+              </span>
+              interestingly, the king was both James VI and I. He was King of Scotland as James VI and then later King of England as James I.
+              <span class="cloze-gap q-item" data-type="dnd" data-answer="Anyway">
+                <span class="cloze-num">6</span><span class="drop-zone" data-bank="act-d3" tabindex="0"></span><span class="cloze-fb"></span>
+              </span>, back to what I was saying about Guy Fawkes...</p>
+            <p><strong>D:</strong> ...So, over the next 18 months, Fawkes and 12 others worked out a careful plan.
+              <span class="cloze-gap q-item" data-type="dnd" data-answer="Basically">
+                <span class="cloze-num">7</span><span class="drop-zone" data-bank="act-d3" tabindex="0"></span><span class="cloze-fb"></span>
+              </span>, they plotted to blow up the Houses of Parliament, kill the King, and replace him with a Catholic monarch.
+              <span class="cloze-gap q-item" data-type="dnd" data-answer="As far as">
+                <span class="cloze-num">8</span><span class="drop-zone" data-bank="act-d3" tabindex="0"></span><span class="cloze-fb"></span>
+              </span>
+              the method was concerned, they decided to use gunpowder. Thirty-six barrels of it, to be precise. They placed these in the cellar and planned to set them alight when the King opened parliament on 5 November. The plan was bound to succeed, or
+              <span class="cloze-gap q-item" data-type="dnd" data-answer="at least">
+                <span class="cloze-num">9</span><span class="drop-zone" data-bank="act-d3" tabindex="0"></span><span class="cloze-fb"></span>
+              </span>
+              that’s what the conspirators thought!</p>
+            <p><strong>E:</strong> ...Fawkes was sentenced to death and executed. Now, every year on 5 November, people mark the anniversary of the failure of the Gunpowder Plot by setting off fireworks and building large bonfires. And that brings me to the end of my presentation.
+              <span class="cloze-gap q-item" data-type="dnd" data-answer="All in all">
+                <span class="cloze-num">10</span><span class="drop-zone" data-bank="act-d3" tabindex="0"></span><span class="cloze-fb"></span>
+              </span>, I think it’s fair to say that Guy Fawkes led a very eventful life, driven by his cause. If you have any questions, I’ll do my best to answer them.</p>
+          </div>
+          <div class="action-bar act-bar">
+            <div class="btn-row">
+              <button type="button" class="action-btn btn-check" onclick="checkActivity('act-d3')">Check Answers</button>
+              <button type="button" class="action-btn btn-reset" onclick="resetActivity('act-d3')">Reset</button>
+            </div>
+            <div class="score-text" id="score-act-d3"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESULTS PANEL -->
+    <div class="task-panel results-panel" data-panel="results" id="results" role="tabpanel">
+      <div class="panel-banner">
+        <div>
+          <h2>📊 Results Panel</h2>
+          <p>Track your progress across the grammar sections.</p>
+        </div>
+      </div>
+      <p class="results-intro">Your provisional average is calculated across completed sections only. A final average of 6.5 or higher is required to pass.</p>
+
+      <div class="results-cards" aria-live="polite">
+        <div class="result-card">
+          <span class="result-label">Average score</span>
+          <strong class="result-value" id="average-score">— / 10</strong>
+        </div>
+        <div class="result-card">
+          <span class="result-label">Completed</span>
+          <strong class="result-value" id="completed-count">0 / 2</strong>
+        </div>
+        <div class="result-card">
+          <span class="result-label">Pending</span>
+          <strong class="result-value" id="pending-count">2 / 2</strong>
+        </div>
+        <div class="result-card">
+          <span class="result-label">Status</span>
+          <strong class="result-value"><span class="status-pill" id="overall-status">PROVISIONAL</span></strong>
+        </div>
+      </div>
+
+      <div class="results-table-wrap">
+        <table class="results-table">
+          <thead>
+            <tr><th>Section</th><th>Status</th><th>Score (/ 10)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>01. Linkers (Practice 1)</td><td class="task-status" id="status-practice-1">Pending</td><td id="result-practice-1">—</td></tr>
+            <tr><td>02. Discourse Markers (Practice 2)</td><td class="task-status" id="status-practice-2">Pending</td><td id="result-practice-2">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="results-note">Your results are updated whenever you select <strong>Check Answers</strong> in an activity. Resetting an activity updates its section result in this panel.</p>
+
+      <section class="submission-receipt" aria-label="Student submission receipt">
+        <h3>Student Submission Receipt</h3>
+        <div class="receipt-grid">
+          <div class="receipt-field"><label for="receipt-student">Student Full Name</label><input id="receipt-student" type="text" placeholder="Enter your full name"></div>
+          <div class="receipt-field"><label for="receipt-group">Group / Class</label><input id="receipt-group" type="text" placeholder="Enter your group or class"></div>
+          <div class="receipt-field"><label>Practice 1 — Linkers</label><div class="receipt-value" id="receipt-practice-1">—</div></div>
+          <div class="receipt-field"><label>Practice 2 — Discourse Markers</label><div class="receipt-value" id="receipt-practice-2">—</div></div>
+          <div class="receipt-field"><label>Overall Average</label><div class="receipt-value" id="receipt-average">— / 10</div></div>
+          <div class="receipt-field"><label>Status</label><div class="receipt-value" id="receipt-status">PROVISIONAL</div></div>
+          <div class="receipt-field"><label>Exported</label><div class="receipt-value" id="receipt-exported">—</div></div>
+        </div>
+        <p class="receipt-foot">Keep this document as a record of your completed grammar practice.</p>
+      </section>
+
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'blanca_c1_grammar_clauses_v1';
+    const PRACTICE_IDS = ['practice-1', 'practice-2'];
+    const ACTIVITY_IDS = ['act-l1', 'act-l2', 'act-l3', 'act-l4a', 'act-l4b', 'act-l4c', 'act-d1', 'act-d2', 'act-d3'];
+    const slideState = { linkers: 0, discourse: 0 };
+    let taskScores = {};
+    let actScores = {};
+    let selectedChip = null;
+
+    /* Presentation Deck Controls */
+    function goSlide(deckName, idx) {
+      const deck = document.querySelector(`.grammar-deck[data-deck="${deckName}"]`);
+      if (!deck) return;
+      const cards = deck.querySelectorAll('.slide-card');
+      const tabs = deck.querySelectorAll('.slide-tab');
+      const total = cards.length;
+      const target = ((idx % total) + total) % total;
+      slideState[deckName] = target;
+
+      cards.forEach((c, i) => c.classList.toggle('active', i === target));
+      tabs.forEach((t, i) => t.classList.toggle('active', i === target));
+      const counter = document.getElementById('counter-' + deckName);
+      if (counter) counter.textContent = `Slide ${target + 1} of ${total}`;
+    }
+
+    function stepSlide(deckName, delta) {
+      goSlide(deckName, (slideState[deckName] || 0) + delta);
+    }
+
+    /* Section Tabs */
+    function openTab(tabName) {
+      document.querySelectorAll('.tag-btn').forEach(btn => {
+        const isTarget = btn.dataset.tab === tabName;
+        btn.classList.toggle('active', isTarget);
+        btn.setAttribute('aria-selected', isTarget ? 'true' : 'false');
+      });
+      document.querySelectorAll('.task-panel').forEach(panel => {
+        panel.classList.toggle('active', panel.dataset.panel === tabName);
+      });
+    }
+
+    /* Drag-and-Drop + Click-to-Place Word Bank */
+    function refreshBankUsage(bankId) {
+      const bank = document.querySelector(`.word-bank-sticky[data-bank-for="${bankId}"]`);
+      if (!bank) return;
+      const usedWords = Array.from(document.querySelectorAll(`.drop-zone[data-bank="${bankId}"]`))
+        .map(z => z.dataset.value || '');
+      bank.querySelectorAll('.bank-chip').forEach(chip => {
+        const w = chip.dataset.word;
+        if (bankId === 'act-d3' && w === 'after all') {
+          chip.classList.add('used');
+          return;
+        }
+        chip.classList.toggle('used', usedWords.includes(w));
+      });
+    }
+
+    function assignDropZone(zone, word) {
+      zone.dataset.value = word;
+      zone.textContent = word;
+      zone.classList.toggle('filled', Boolean(word));
+      refreshBankUsage(zone.dataset.bank);
+      saveProgress();
+    }
+
+    document.querySelectorAll('.bank-chip').forEach(chip => {
+      chip.addEventListener('dragstart', e => {
+        e.dataTransfer.setData('text/plain', chip.dataset.word);
+      });
+      chip.addEventListener('click', () => {
+        const bank = chip.closest('.word-bank-sticky');
+        const bankId = bank ? bank.dataset.bankFor : '';
+        if (bankId === 'act-d3' && chip.dataset.word === 'after all') return;
+        document.querySelectorAll('.bank-chip').forEach(c => c.style.outline = '');
+        selectedChip = { bankId, word: chip.dataset.word };
+        chip.style.outline = '3px solid #38bdf8';
+      });
+    });
+
+    document.querySelectorAll('.drop-zone').forEach(zone => {
+      zone.addEventListener('dragover', e => {
+        e.preventDefault();
+        zone.classList.add('drag-over');
+      });
+      zone.addEventListener('dragleave', () => zone.classList.remove('drag-over'));
+      zone.addEventListener('drop', e => {
+        e.preventDefault();
+        zone.classList.remove('drag-over');
+        const word = e.dataTransfer.getData('text/plain');
+        if (word) assignDropZone(zone, word);
+      });
+      zone.addEventListener('click', () => {
+        if (selectedChip && selectedChip.bankId === zone.dataset.bank) {
+          assignDropZone(zone, selectedChip.word);
+          selectedChip = null;
+          document.querySelectorAll('.bank-chip').forEach(c => c.style.outline = '');
+        } else if (zone.dataset.value) {
+          assignDropZone(zone, '');
+        }
+      });
+    });
+
+    /* Normalization */
+    function expandAuxiliaries(str) {
+      return str
+        .replace(/\bwon't\b/g, 'will not')
+        .replace(/\bshan't\b/g, 'shall not')
+        .replace(/\bcan't\b/g, 'can not')
+        .replace(/\bcannot\b/g, 'can not')
+        .replace(/([a-z]+)n't\b/g, (m, verb) => {
+          const map = {
+            do: 'do not', does: 'does not', did: 'did not',
+            is: 'is not', are: 'are not', was: 'was not', were: 'were not',
+            have: 'have not', has: 'has not', had: 'had not',
+            will: 'will not', would: 'would not', could: 'could not',
+            should: 'should not', must: 'must not', need: 'need not'
+          };
+          return map[verb] || `${verb} not`;
+        })
+        .replace(/\b([a-z]+)'m\b/g, '$1 am')
+        .replace(/\b([a-z]+)'re\b/g, '$1 are')
+        .replace(/\b([a-z]+)'ve\b/g, '$1 have')
+        .replace(/\b([a-z]+)'ll\b/g, '$1 will')
+        .replace(/\b([a-z]+)'s\b/g, (m, subj) => {
+          if (['he', 'she', 'it', 'what', 'who', 'that', 'there', 'here', 'becky', 'john', 'simon'].includes(subj)) {
+            return `${subj} is`;
+          }
+          return m;
+        })
+        .replace(/\b([a-z]+)'d\b/g, '$1 had')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function norm(str) {
+      const cleaned = (str || '')
+        .replace(/[’‘]/g, "'")
+        .replace(/,/g, '')
+        .trim()
+        .replace(/[.?!]+$/g, '')
+        .trim()
+        .toLowerCase();
+      return expandAuxiliaries(cleaned);
+    }
+
+    function checkItem(item) {
+      const type = item.dataset.type;
+      const expectedRaw = item.dataset.answer || '';
+
+      if (type === 'radio') {
+        const checked = item.querySelector('input[type="radio"]:checked');
+        const val = checked ? checked.value : '';
+        return { answered: val !== '', correct: norm(val) === norm(expectedRaw), expectedDisplay: expectedRaw };
+      }
+
+      if (type === 'dnd') {
+        const zone = item.querySelector('.drop-zone');
+        const val = zone ? (zone.dataset.value || '') : '';
+        const opts = expectedRaw.split('|');
+        return { answered: val !== '', correct: val !== '' && opts.map(norm).includes(norm(val)), expectedDisplay: opts.join(' / ') };
+      }
+
+      if (type === 'multi-text') {
+        const inputs = Array.from(item.querySelectorAll('input[type="text"]'));
+        const expectedParts = expectedRaw.split('|');
+        const allAnswered = inputs.every(i => i.value.trim() !== '');
+        const allCorrect = inputs.every((i, idx) => norm(i.value) === norm(expectedParts[idx] || ''));
+        return { answered: allAnswered, correct: allCorrect, expectedDisplay: expectedParts.join(' / ') };
+      }
+
+      const inp = item.querySelector('input[type="text"]');
+      const userVal = norm(inp ? inp.value : '');
+      const rawOptions = expectedRaw.split('|').map(s => s.trim()).filter(Boolean);
+      const validList = rawOptions.map(norm);
+      const isCorrect = userVal !== '' && validList.includes(userVal);
+      const alternatives = isCorrect ? rawOptions.filter(opt => norm(opt) !== userVal) : [];
+      const customDisplay = item.dataset.display || '';
+      return {
+        answered: userVal !== '',
+        correct: isCorrect,
+        expectedDisplay: customDisplay || rawOptions.join(' / '),
+        alsoPossible: customDisplay ? '' : (alternatives.length ? alternatives.join(' / ') : '')
+      };
+    }
+
+    function recalcParentFromActivities(panelId) {
+      const panel = document.getElementById(panelId);
+      if (!panel) return;
+      const acts = Array.from(panel.querySelectorAll('.activity-box'));
+      const totalItems = panel.querySelectorAll('.q-item').length;
+      const checkedActs = acts.filter(a => Object.prototype.hasOwnProperty.call(actScores, a.id));
+
+      if (!checkedActs.length) {
+        delete taskScores[panelId];
+        return;
+      }
+
+      let totalCorrect = 0;
+      checkedActs.forEach(a => {
+        totalCorrect += (actScores[a.id].correct / actScores[a.id].total) * a.querySelectorAll('.q-item').length;
+      });
+      taskScores[panelId] = totalItems ? (totalCorrect / totalItems) * 10 : 0;
+    }
+
+    function checkActivity(actId, skipSave, skipParentRecalc) {
+      const box = document.getElementById(actId);
+      if (!box) return;
+      const items = box.querySelectorAll('.q-item');
+      let correctCount = 0;
+
+      items.forEach(item => {
+        const res = checkItem(item);
+        const badge = item.querySelector('.badge-fb') || item.querySelector('.cloze-fb');
+        item.classList.remove('is-correct', 'is-wrong');
+
+        if (res.correct) {
+          item.classList.add('is-correct');
+          if (badge) badge.textContent = res.alsoPossible ? `✓ Correct (Also possible: ${res.alsoPossible})` : '✓ Correct';
+          correctCount++;
+        } else {
+          item.classList.add('is-wrong');
+          if (badge) badge.textContent = `✗ ${res.expectedDisplay}`;
+        }
+      });
+
+      const scoreEl = document.getElementById('score-' + actId);
+      if (scoreEl) scoreEl.textContent = `Score: ${correctCount} / ${items.length}`;
+      actScores[actId] = { correct: correctCount, total: items.length };
+
+      if (!skipParentRecalc) {
+        const parentId = box.dataset.parent;
+        if (parentId) recalcParentFromActivities(parentId);
+        updateResults();
+      }
+      if (!skipSave) saveProgress();
+    }
+
+    function resetActivity(actId, skipSave, skipParentRecalc) {
+      const box = document.getElementById(actId);
+      if (!box) return;
+      box.querySelectorAll('.q-item').forEach(item => {
+        item.classList.remove('is-correct', 'is-wrong');
+        const badge = item.querySelector('.badge-fb') || item.querySelector('.cloze-fb');
+        if (badge) badge.textContent = '';
+        item.querySelectorAll('input[type="text"]').forEach(t => t.value = '');
+        item.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+        item.querySelectorAll('.drop-zone').forEach(z => {
+          z.dataset.value = '';
+          z.textContent = '';
+          z.classList.remove('filled');
+        });
+      });
+      refreshBankUsage(actId);
+
+      const scoreEl = document.getElementById('score-' + actId);
+      if (scoreEl) scoreEl.textContent = '';
+      delete actScores[actId];
+
+      if (!skipParentRecalc) {
+        const parentId = box.dataset.parent;
+        if (parentId) recalcParentFromActivities(parentId);
+        updateResults();
+      }
+      if (!skipSave) saveProgress();
+    }
+
+    function updateResults() {
+      const completed = PRACTICE_IDS.filter(id => Object.prototype.hasOwnProperty.call(taskScores, id));
+      const pending = PRACTICE_IDS.length - completed.length;
+      const average = completed.length
+        ? completed.reduce((acc, id) => acc + taskScores[id], 0) / completed.length
+        : null;
+
+      document.getElementById('average-score').textContent = average === null ? '— / 10' : `${average.toFixed(1)} / 10`;
+
+      const headerAverage = document.getElementById('header-average');
+      const headerProgressFill = document.getElementById('header-progress-fill');
+      const headerProgressTrack = document.getElementById('header-progress-track');
+      const headerStatus = completed.length < PRACTICE_IDS.length ? 'Provisional' : (average >= 6.5 ? 'Passed' : 'Not Passed');
+      const displayedAverage = average === null ? 0 : average;
+
+      headerAverage.textContent = `${displayedAverage.toFixed(1)} / 10 (${headerStatus})`;
+      headerProgressFill.style.width = `${Math.max(0, Math.min(100, displayedAverage * 10))}%`;
+      headerProgressTrack.setAttribute('aria-valuenow', displayedAverage.toFixed(1));
+
+      document.getElementById('completed-count').textContent = `${completed.length} / ${PRACTICE_IDS.length}`;
+      document.getElementById('pending-count').textContent = `${pending} / ${PRACTICE_IDS.length}`;
+
+      const status = document.getElementById('overall-status');
+      status.className = 'status-pill';
+      if (completed.length < PRACTICE_IDS.length) {
+        status.textContent = 'PROVISIONAL';
+      } else if (average >= 6.5) {
+        status.textContent = 'PASSED';
+        status.classList.add('pass');
+      } else {
+        status.textContent = 'NOT PASSED';
+        status.classList.add('fail');
+      }
+
+      PRACTICE_IDS.forEach(id => {
+        const statusCell = document.getElementById('status-' + id);
+        const scoreCell = document.getElementById('result-' + id);
+        if (Object.prototype.hasOwnProperty.call(taskScores, id)) {
+          statusCell.textContent = 'Completed';
+          statusCell.classList.add('done');
+          scoreCell.textContent = `${taskScores[id].toFixed(1)} / 10`;
+        } else {
+          statusCell.textContent = 'Pending';
+          statusCell.classList.remove('done');
+          scoreCell.textContent = '—';
+        }
+      });
+
+      updateSubmissionReceipt(average, headerStatus);
+      syncScorm(average, completed.length === PRACTICE_IDS.length);
+    }
+
+
+    function updateSubmissionReceipt(average, status) {
+      const p1 = document.getElementById('receipt-practice-1');
+      const p2 = document.getElementById('receipt-practice-2');
+      if (p1) p1.textContent = Object.prototype.hasOwnProperty.call(taskScores, 'practice-1') ? `${taskScores['practice-1'].toFixed(1)} / 10` : '—';
+      if (p2) p2.textContent = Object.prototype.hasOwnProperty.call(taskScores, 'practice-2') ? `${taskScores['practice-2'].toFixed(1)} / 10` : '—';
+      const avg = document.getElementById('receipt-average');
+      const stat = document.getElementById('receipt-status');
+      if (avg) avg.textContent = average === null ? '— / 10' : `${average.toFixed(1)} / 10`;
+      if (stat) stat.textContent = status.toUpperCase();
+    }
+
+    function exportFullPDF() {
+      const stamp = document.getElementById('receipt-exported');
+      if (stamp) stamp.textContent = new Date().toLocaleString();
+      const replacements = [];
+      const addReplacement = (element, value) => {
+        const span = document.createElement('span');
+        span.className = 'print-answer';
+        span.textContent = value || '—';
+        span.style.display = 'none';
+        element.insertAdjacentElement('afterend', span);
+        replacements.push({ element, span });
+      };
+
+      document.querySelectorAll('.task-panel input[type="text"], .task-panel textarea').forEach(el => {
+        addReplacement(el, el.value.trim());
+      });
+      document.querySelectorAll('.task-panel .choice-pills').forEach(group => {
+        const checked = group.querySelector('input[type="radio"]:checked');
+        addReplacement(group, checked ? checked.value : '—');
+      });
+      document.querySelectorAll('.task-panel .receipt-field input').forEach(el => {
+        addReplacement(el, el.value.trim());
+      });
+
+      const cleanup = () => {
+        replacements.forEach(({ span }) => span.remove());
+        window.removeEventListener('afterprint', cleanup);
+      };
+      window.addEventListener('afterprint', cleanup);
+      window.print();
+      setTimeout(cleanup, 1500);
+    }
+
+    /* Persistence */
+    function serializeState() {
+      const inputs = {};
+      PRACTICE_IDS.forEach(pid => {
+        const panel = document.getElementById(pid);
+        inputs[pid] = Array.from(panel.querySelectorAll('.q-item')).map(item => ({
+          texts: Array.from(item.querySelectorAll('input[type="text"]')).map(t => t.value),
+          radios: Array.from(item.querySelectorAll('.choice-pills')).map(g => {
+            const c = g.querySelector('input[type="radio"]:checked');
+            return c ? c.value : '';
+          }),
+          drops: Array.from(item.querySelectorAll('.drop-zone')).map(z => z.dataset.value || '')
+        }));
+      });
+      return { taskScores, actScores, inputs };
+    }
+
+    function saveProgress() {
+      const payload = JSON.stringify(serializeState());
+      try { localStorage.setItem(STORAGE_KEY, payload); } catch (e) {}
+      if (scormAPI) {
+        try {
+          scormAPI.LMSSetValue('cmi.suspend_data', payload);
+          scormAPI.LMSCommit('');
+        } catch (e) {}
+      }
+    }
+
+    function restoreProgress() {
+      let raw = null;
+      if (scormAPI) {
+        try { raw = scormAPI.LMSGetValue('cmi.suspend_data'); } catch (e) {}
+      }
+      if (!raw) {
+        try { raw = localStorage.getItem(STORAGE_KEY); } catch (e) {}
+      }
+      if (!raw) return;
+
+      try {
+        const data = JSON.parse(raw);
+        if (data.inputs) {
+          PRACTICE_IDS.forEach(pid => {
+            const panel = document.getElementById(pid);
+            const items = panel.querySelectorAll('.q-item');
+            (data.inputs[pid] || []).forEach((saved, idx) => {
+              const item = items[idx];
+              if (!item) return;
+              item.querySelectorAll('input[type="text"]').forEach((t, i) => { if (saved.texts && saved.texts[i] !== undefined) t.value = saved.texts[i]; });
+              item.querySelectorAll('.choice-pills').forEach((g, i) => {
+                const v = saved.radios && saved.radios[i];
+                if (v) {
+                  const r = g.querySelector(`input[type="radio"][value="${CSS.escape(v)}"]`);
+                  if (r) r.checked = true;
+                }
+              });
+              item.querySelectorAll('.drop-zone').forEach((z, i) => {
+                const v = saved.drops && saved.drops[i];
+                if (v) {
+                  z.dataset.value = v;
+                  z.textContent = v;
+                  z.classList.add('filled');
+                }
+              });
+            });
+          });
+        }
+        ['act-l4b', 'act-d3'].forEach(refreshBankUsage);
+        if (data.actScores) {
+          Object.keys(data.actScores).forEach(aid => {
+            if (ACTIVITY_IDS.includes(aid)) checkActivity(aid, true, true);
+          });
+        }
+        PRACTICE_IDS.forEach(pid => recalcParentFromActivities(pid));
+      } catch (e) {}
+    }
+
+    /* Modular SCORM 1.2 Hook Layer */
+    let scormAPI = null;
+    const sessionStart = Date.now();
+
+    function findScormAPI(win) {
+      let attempts = 0;
+      while (win && !win.API && win.parent && win.parent !== win && attempts < 10) {
+        attempts++;
+        win = win.parent;
+      }
+      return win && win.API ? win.API : null;
+    }
+
+    function initScorm() {
+      scormAPI = findScormAPI(window);
+      if (!scormAPI) return;
+      try {
+        scormAPI.LMSInitialize('');
+        scormAPI.LMSSetValue('cmi.core.score.min', '0');
+        scormAPI.LMSSetValue('cmi.core.score.max', '10');
+        const status = scormAPI.LMSGetValue('cmi.core.lesson_status');
+        if (!status || status === 'not attempted') {
+          scormAPI.LMSSetValue('cmi.core.lesson_status', 'incomplete');
+        }
+        scormAPI.LMSCommit('');
+      } catch (e) {}
+    }
+
+    function syncScorm(average, allDone) {
+      if (!scormAPI) return;
+      try {
+        if (average !== null) scormAPI.LMSSetValue('cmi.core.score.raw', average.toFixed(1));
+        const lessonStatus = !allDone ? 'incomplete' : (average >= 6.5 ? 'passed' : 'failed');
+        scormAPI.LMSSetValue('cmi.core.lesson_status', lessonStatus);
+        scormAPI.LMSCommit('');
+      } catch (e) {}
+    }
+
+    window.addEventListener('beforeunload', () => {
+      saveProgress();
+      if (scormAPI) {
+        try {
+          const secs = Math.floor((Date.now() - sessionStart) / 1000);
+          const hh = String(Math.floor(secs / 3600)).padStart(2, '0');
+          const mm = String(Math.floor((secs % 3600) / 60)).padStart(2, '0');
+          const ss = String(secs % 60).padStart(2, '0');
+          scormAPI.LMSSetValue('cmi.core.session_time', `${hh}:${mm}:${ss}`);
+          scormAPI.LMSSetValue('cmi.core.exit', 'suspend');
+          scormAPI.LMSFinish('');
+        } catch (e) {}
+      }
+    });
+
+    document.addEventListener('change', saveProgress);
+
+    initScorm();
+    restoreProgress();
+    updateResults();
+  </script>
+</body>
+</html>

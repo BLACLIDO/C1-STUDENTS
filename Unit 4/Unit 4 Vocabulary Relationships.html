@@ -1,0 +1,1917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Relationships &amp; People — Advanced Vocabulary</title>
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #fff0f5 0%, #eef7ff 50%, #fff9e6 100%);
+      --surface: #ffffff;
+      --surface-soft: #fff7fa;
+      --ink: #1b1e2b;
+      --muted: #555c72;
+
+      /* Vivid Palette */
+      --violet: #6c2bd9;
+      --violet-dark: #4e1aa8;
+      --magenta: #ec4899;
+      --coral: #ff5a36;
+      --amber: #f59e0b;
+      --emerald: #10b981;
+      --sky: #0ea5e9;
+
+      --correct-bg: #dcfce7;
+      --correct-border: #16a34a;
+      --correct-text: #14532d;
+
+      --wrong-bg: #fee2e2;
+      --wrong-border: #ef4444;
+      --wrong-text: #7f1d1d;
+
+      --radius: 18px;
+      --shadow: 0 12px 32px rgba(78, 26, 168, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Segoe UI', Roboto, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-gradient);
+      color: var(--ink);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Header */
+    header {
+      position: relative;
+      z-index: 1;
+      background: linear-gradient(120deg, #6c2bd9 0%, #db2777 55%, #f97316 100%);
+      color: #ffffff;
+      padding: 2.5rem 1.5rem 2.25rem;
+      text-align: center;
+      box-shadow: 0 8px 28px rgba(108, 43, 217, 0.25);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .header-text {
+      text-align: left;
+      flex: 1 1 320px;
+    }
+
+    .header-actions-area {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-pdf-download {
+      background: linear-gradient(135deg, #EDE9FE 0%, #DDD6FE 100%);
+      color: #4C1D95;
+      border: 1.5px solid #C4B5FD;
+      padding: 0.78rem 1.15rem;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: 0 4px 12px rgba(139, 92, 246, 0.22);
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-pdf-download:hover {
+      background: linear-gradient(135deg, #DDD6FE 0%, #C4B5FD 100%);
+      color: #3B0764;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(139, 92, 246, 0.32);
+    }
+
+    .btn-pdf-download svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .header-progress {
+      flex: 0 1 320px;
+      min-width: 250px;
+      padding: 1rem 1.15rem;
+      border: 1.5px solid rgba(255,255,255,0.28);
+      border-radius: 16px;
+      background: rgba(255,255,255,0.13);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.12);
+      text-align: left;
+    }
+
+    .header-progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.65rem;
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .header-progress-score {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.28);
+    }
+
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #fde047, #ffffff);
+      transition: width 0.35s ease;
+    }
+
+    @media (max-width: 640px) {
+      .header-inner { justify-content: center; }
+      .header-text { text-align: center; flex-basis: 100%; }
+      .header-actions-area { justify-content: center; width: 100%; }
+      .header-progress { flex: 1 1 100%; max-width: 420px; }
+      .header-progress-top { font-size: 0.86rem; }
+    }
+
+    .badge {
+      display: inline-block;
+      background: #fde047;
+      color: #3b0764;
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.28rem 0.8rem;
+      border-radius: 999px;
+      margin-bottom: 0.5rem;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: clamp(1.85rem, 4vw, 2.75rem);
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+    }
+
+    header .author {
+      margin-top: 0.35rem;
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: #fff1f2;
+    }
+
+    /* Main Container */
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 940px;
+      margin: 2rem auto 4rem;
+      padding: 0 1.25rem;
+    }
+
+    /* Clickable Task Tags / Tabs */
+    .task-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .tag-btn {
+      flex: 1 1 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      padding: 0.9rem 1.2rem;
+      border-radius: 14px;
+      border: 2.5px solid transparent;
+      background: #ffffff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(27, 30, 43, 0.07);
+      transition: all 0.2s ease;
+    }
+
+    .tag-btn .tag-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 900;
+    }
+
+    .tag-btn[data-tab="practice-1"] .tag-num { background: #ec4899; }
+    .tag-btn[data-tab="practice-2"] .tag-num { background: #0ea5e9; }
+    .tag-btn[data-tab="practice-3"] .tag-num { background: #f97316; }
+
+    .tag-btn[data-tab="results"] .tag-num { background: var(--violet); }
+    .tag-btn.active[data-tab="results"] {
+      background: linear-gradient(135deg, #f3e8ff, #fce7f3);
+      border-color: var(--violet);
+      color: var(--violet-dark);
+    }
+
+    .tag-btn:hover {
+      transform: translateY(-2px);
+      border-color: #d8b4fe;
+    }
+
+    .tag-btn.active[data-tab="practice-1"] {
+      background: linear-gradient(135deg, #fdf2f8, #fce7f3);
+      border-color: #ec4899;
+      color: #9d174d;
+    }
+
+    .tag-btn.active[data-tab="practice-2"] {
+      background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+      border-color: #0ea5e9;
+      color: #075985;
+    }
+
+    .tag-btn.active[data-tab="practice-3"] {
+      background: linear-gradient(135deg, #fff7ed, #ffedd5);
+      border-color: #f97316;
+      color: #9a3412;
+    }
+
+    /* Single Active Task Panel */
+    .task-panel {
+      display: none;
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      border-top: 6px solid var(--violet);
+      animation: fadeIn 0.22s ease;
+    }
+
+    .task-panel.active {
+      display: block;
+    }
+
+    .task-panel[data-panel="practice-1"] { border-top-color: #ec4899; }
+    .task-panel[data-panel="practice-2"] { border-top-color: #0ea5e9; }
+    .task-panel[data-panel="practice-3"] { border-top-color: #f97316; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .panel-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      background: #faf5ff;
+      border: 1.5px solid #e9d5ff;
+      border-radius: 14px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .panel-banner h2 {
+      margin: 0;
+      font-size: 1.45rem;
+      color: var(--violet-dark);
+    }
+
+    .panel-banner p {
+      margin: 0.2rem 0 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .subtask-heading {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin: 1.5rem 0 0.4rem;
+      padding-left: 0.65rem;
+      border-left: 4px solid var(--magenta);
+    }
+
+    .subtask-heading:first-of-type {
+      margin-top: 0;
+    }
+
+    /* Question Items */
+    .q-list {
+      list-style: none;
+      padding: 0;
+      margin: 0.75rem 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .q-item {
+      background: #fafafa;
+      border: 1.5px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 0.85rem 1.1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      transition: all 0.2s ease;
+    }
+
+    .q-text {
+      flex: 1 1 430px;
+      font-size: 1rem;
+    }
+
+    .q-num {
+      font-weight: 900;
+      color: var(--violet);
+      margin-right: 0.35rem;
+    }
+
+    select.gap-select {
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--violet-dark);
+      background: #ffffff;
+      border: 2px solid #c084fc;
+      border-radius: 8px;
+      padding: 0.25rem 0.65rem;
+      margin: 0 0.25rem;
+      cursor: pointer;
+    }
+
+    select.gap-select:focus {
+      outline: none;
+      border-color: var(--magenta);
+      box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.2);
+    }
+
+    /* Idiom Reference Box */
+    .idiom-box {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+      gap: 0.6rem 1.25rem;
+      background: linear-gradient(135deg, #fdf4ff, #eff6ff);
+      border: 1.5px solid #d8b4fe;
+      border-radius: 12px;
+      padding: 0.85rem 1.1rem;
+      margin: 0.75rem 0 1rem;
+      font-size: 0.93rem;
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+      max-height: 38vh;
+      overflow-y: auto;
+      box-shadow: 0 8px 22px rgba(78, 26, 168, 0.12);
+      scrollbar-width: thin;
+      scrollbar-color: #c084fc #f3e8ff;
+    }
+
+    .idiom-box::before {
+      content: "MEANINGS A–H";
+      grid-column: 1 / -1;
+      display: block;
+      color: #6c2bd9;
+      font-size: 0.72rem;
+      font-weight: 900;
+      letter-spacing: 0.09em;
+      margin-bottom: 0.1rem;
+    }
+
+    .idiom-box::-webkit-scrollbar { width: 7px; }
+    .idiom-box::-webkit-scrollbar-track { background: #f3e8ff; border-radius: 10px; }
+    .idiom-box::-webkit-scrollbar-thumb { background: #c084fc; border-radius: 10px; }
+
+    @media (max-width: 640px) {
+      .idiom-box {
+        grid-template-columns: 1fr;
+        top: 6px;
+        max-height: 34vh;
+        padding: 0.75rem 0.9rem;
+        font-size: 0.88rem;
+      }
+    }
+
+    .idiom-box strong {
+      color: #be185d;
+      margin-right: 0.3rem;
+    }
+
+    /* Word Bank */
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      background: linear-gradient(135deg, #f0f9ff, #fdf2f8);
+      border: 1.5px solid #bae6fd;
+      border-radius: 12px;
+      padding: 1rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .word-pill {
+      background: #ffffff;
+      border: 1.5px solid #7dd3fc;
+      color: #0369a1;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 0.28rem 0.78rem;
+      border-radius: 999px;
+    }
+
+    /* Multiple Choice Pills (Practice 3) */
+    .choice-pills {
+      display: inline-flex;
+      background: #f3e8ff;
+      padding: 3px;
+      border-radius: 9px;
+      margin: 0 0.25rem;
+      vertical-align: middle;
+    }
+
+    .choice-pills label {
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .choice-pills input[type="radio"] {
+      display: none;
+    }
+
+    .choice-pills input[type="radio"] + span {
+      display: inline-block;
+      padding: 0.2rem 0.7rem;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 0.93rem;
+      color: #4c1d95;
+      transition: all 0.15s ease;
+    }
+
+    .choice-pills input[type="radio"]:checked + span {
+      background: linear-gradient(135deg, #ec4899, #f97316);
+      color: #ffffff;
+    }
+
+    /* Feedback States */
+    .q-item.is-correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+    }
+
+    .q-item.is-wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+    }
+
+    .badge-fb {
+      display: none;
+      font-size: 0.84rem;
+      font-weight: 800;
+      padding: 0.22rem 0.65rem;
+      border-radius: 7px;
+    }
+
+    .q-item.is-correct .badge-fb {
+      display: inline-block;
+      background: #bbf7d0;
+      color: var(--correct-text);
+    }
+
+    .q-item.is-wrong .badge-fb {
+      display: inline-block;
+      background: #fecaca;
+      color: var(--wrong-text);
+    }
+
+    /* Actions */
+    .action-bar {
+      margin-top: 1.5rem;
+      padding-top: 1.25rem;
+      border-top: 2px dashed #e5e7eb;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    button.action-btn {
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 800;
+      padding: 0.68rem 1.3rem;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.2s ease;
+    }
+
+    button.action-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-check {
+      background: linear-gradient(135deg, #6c2bd9, #ec4899);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(236, 72, 153, 0.3);
+    }
+
+    .btn-reset {
+      background: #f3f4f6;
+      color: #374151;
+      border: 1.5px solid #d1d5db;
+    }
+
+    .score-text {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--violet-dark);
+    }
+
+    .results-heading-icon {
+      display: inline-block;
+      margin-right: 0.35em;
+      font-size: 0.9em;
+      vertical-align: 0.02em;
+    }
+
+    .results-tab-icon {
+      display: inline-block;
+      width: 1.15rem;
+      height: 1.15rem;
+      flex: 0 0 1.15rem;
+      vertical-align: middle;
+    }
+
+    /* Results Panel */
+    .results-panel {
+      border-top-color: var(--violet);
+    }
+    .results-intro {
+      color: var(--muted);
+      margin: 0.25rem 0 1.4rem;
+      font-size: 1.02rem;
+    }
+    .results-cards {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.5rem;
+    }
+    .result-card {
+      background: linear-gradient(135deg, #faf5ff, #fff7fa);
+      border: 1.5px solid #e9d5ff;
+      border-radius: 14px;
+      padding: 1rem 1.1rem;
+      min-width: 0;
+    }
+    .result-card:nth-child(2) { background: linear-gradient(135deg, #f0f9ff, #eff6ff); border-color: #bae6fd; }
+    .result-card:nth-child(3) { background: linear-gradient(135deg, #fff7ed, #fffbeb); border-color: #fed7aa; }
+    .result-card:nth-child(4) { background: linear-gradient(135deg, #fdf2f8, #fff1f2); border-color: #fbcfe8; }
+    .result-label {
+      display: block;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.045em;
+      text-transform: uppercase;
+      margin-bottom: 0.55rem;
+    }
+    .result-value {
+      display: block;
+      color: var(--ink);
+      font-size: clamp(1.35rem, 3vw, 1.8rem);
+      line-height: 1.2;
+      font-weight: 900;
+    }
+    .status-pill {
+      display: inline-block;
+      border-radius: 999px;
+      padding: 0.38rem 0.8rem;
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 0.9rem;
+      font-weight: 900;
+    }
+    .status-pill.pass { background: var(--correct-bg); color: var(--correct-text); }
+    .status-pill.fail { background: var(--wrong-bg); color: var(--wrong-text); }
+    .results-table-wrap { overflow-x: auto; }
+    .results-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 420px;
+    }
+    .results-table th, .results-table td {
+      text-align: left;
+      padding: 0.85rem 0.75rem;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .results-table th {
+      color: var(--violet-dark);
+      font-weight: 900;
+    }
+    .task-status { font-weight: 700; color: var(--muted); }
+    .task-status.done { color: var(--correct-text); }
+    .results-note {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin: 1rem 0 0;
+    }
+
+    /* Student Submission Receipt Card */
+    .student-receipt-box {
+      margin-top: 1.75rem;
+      background: #faf5ff;
+      border: 1.5px solid #d8b4fe;
+      border-radius: 14px;
+      padding: 1.25rem 1.4rem;
+    }
+
+    .student-receipt-box h4 {
+      margin: 0 0 0.9rem;
+      color: var(--violet-dark);
+      font-size: 1.05rem;
+      font-weight: 900;
+    }
+
+    .student-fields-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    .student-field-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 0.35rem;
+    }
+
+    .student-field-group input {
+      width: 100%;
+      padding: 0.6rem 0.8rem;
+      border: 1.5px solid #d8b4fe;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--ink);
+      background: #ffffff;
+    }
+
+    .receipt-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.65rem 1.1rem;
+      background: #ffffff;
+      border: 1px solid #e9d5ff;
+      border-radius: 12px;
+      padding: 0.9rem 1rem;
+      font-size: 0.88rem;
+    }
+
+    .receipt-item span {
+      color: var(--muted);
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .receipt-item strong {
+      color: var(--violet-dark);
+      font-size: 0.95rem;
+    }
+
+    .print-only-meta {
+      display: none;
+    }
+
+    @media (max-width: 720px) {
+      .results-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 420px) {
+      .results-cards { grid-template-columns: 1fr 1fr; gap: 0.55rem; }
+      .result-card { padding: 0.8rem; }
+    }
+
+    /* Print / PDF Export Stylesheet */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 13mm 13mm 15mm 13mm;
+      }
+
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      body {
+        background: #ffffff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        font-size: 10pt;
+      }
+
+      header {
+        padding: 1.4rem 1.5rem !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .btn-pdf-download,
+      .header-actions-area .btn-pdf-download,
+      .task-tags,
+      .action-bar {
+        display: none !important;
+      }
+
+      .print-only-meta {
+        display: flex !important;
+        justify-content: space-between;
+        align-items: center;
+        background: #faf5ff;
+        border: 1px solid #d8b4fe;
+        border-radius: 10px;
+        padding: 0.55rem 0.9rem;
+        margin-bottom: 1rem;
+        font-size: 8.5pt;
+        color: var(--violet-dark);
+        font-weight: 700;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .container {
+        max-width: 100% !important;
+        margin: 0.75rem 0 0 !important;
+        padding: 0 !important;
+      }
+
+      .task-panel {
+        display: block !important;
+        box-shadow: none !important;
+        margin-bottom: 1.25rem !important;
+        padding: 1.25rem !important;
+      }
+
+      #practice-2,
+      #practice-3,
+      #results {
+        page-break-before: always;
+        break-before: page;
+      }
+
+      .idiom-box {
+        position: static !important;
+        max-height: none !important;
+        overflow: visible !important;
+        box-shadow: none !important;
+      }
+
+      .q-item,
+      .panel-banner,
+      .student-receipt-box,
+      .receipt-summary-grid,
+      .result-card {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      h2, h3, h4, .subtask-heading {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+
+      p, li {
+        orphans: 3;
+        widows: 3;
+      }
+
+      .student-field-group input {
+        border: none !important;
+        border-bottom: 1.5px solid var(--violet) !important;
+        border-radius: 0 !important;
+        padding: 0.15rem 0.25rem !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="header-text">
+        <div class="badge">Advanced Vocabulary</div>
+        <h1>Relationships</h1>
+        <div class="author">Blanca Climent Domínguez</div>
+      </div>
+      <div class="header-actions-area">
+        <button type="button" class="btn-pdf-download" onclick="exportWorkshopPDF()" title="Download complete worksheet and results as a styled PDF">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Download PDF</span>
+        </button>
+        <div class="header-progress" aria-label="Overall vocabulary progress">
+          <div class="header-progress-top">
+            <span>Vocabulary Average:</span>
+            <span class="header-progress-score" id="header-average">0.0 / 10 (Provisional)</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-label="Average score out of 10" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="header-progress-track">
+            <div class="progress-fill" id="header-progress-fill"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="print-only-meta">
+      <span>Relationships &amp; People — Advanced Vocabulary Dossier</span>
+      <span id="pdf-export-date"></span>
+    </div>
+
+    <!-- Clickable Task Tags -->
+    <div class="task-tags" role="tablist" aria-label="Choose a task">
+      <button type="button" class="tag-btn active" data-tab="practice-1" role="tab" aria-selected="true" onclick="openTab('practice-1')">
+        <span class="tag-num">01</span>
+        <span>Practice 1</span>
+      </button>
+      <button type="button" class="tag-btn" data-tab="practice-2" role="tab" aria-selected="false" onclick="openTab('practice-2')">
+        <span class="tag-num">02</span>
+        <span>Practice 2</span>
+      </button>
+      <button type="button" class="tag-btn" data-tab="practice-3" role="tab" aria-selected="false" onclick="openTab('practice-3')">
+        <span class="tag-num">03</span>
+        <span>Practice 3</span>
+      </button>
+      <button type="button" class="tag-btn results-tab" data-tab="results" role="tab" aria-selected="false" onclick="openTab('results')">
+        <svg class="results-tab-icon" aria-hidden="true" viewBox="0 0 24 24" focusable="false">
+          <path d="M4 19.5h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          <rect x="5" y="11" width="3.5" height="8" rx="1" fill="#ec4899"/>
+          <rect x="10.25" y="6.5" width="3.5" height="12.5" rx="1" fill="#0ea5e9"/>
+          <rect x="15.5" y="3.5" width="3.5" height="15.5" rx="1" fill="#f97316"/>
+        </svg>
+        <span>Results Panel</span>
+      </button>
+    </div>
+
+    <!-- PRACTICE 1 PANEL -->
+    <div class="task-panel active" data-panel="practice-1" id="practice-1" role="tabpanel">
+      <div class="panel-banner">
+        <div>
+          <h2>Practice 1</h2>
+          <p>Words easily confused &amp; matching family idioms to meanings.</p>
+        </div>
+      </div>
+
+      <h3 class="subtask-heading">1. Words easily confused</h3>
+      <p style="color: var(--muted); margin: 0.25rem 0 0.75rem;">Fill in the gaps with the right word. Sometimes both options can be possible.</p>
+
+      <ol class="q-list">
+        <li class="q-item" data-answer="takes after">
+          <div class="q-text">
+            <span class="q-num">1.</span> He
+            <select class="gap-select" aria-label="Practice 1 Question 1">
+              <option value="">— select —</option>
+              <option value="takes after">takes after</option>
+              <option value="looks like">looks like</option>
+            </select>
+            his mother. They have exactly the same sense of humour.
+          </div>
+          <span class="badge-fb"></span>
+        </li>
+
+        <li class="q-item" data-answer="distant">
+          <div class="q-text">
+            <span class="q-num">2.</span> Jack is a
+            <select class="gap-select" aria-label="Practice 1 Question 2">
+              <option value="">— select —</option>
+              <option value="far">far</option>
+              <option value="distant">distant</option>
+            </select>
+            relative. He’s my father’s second cousin.
+          </div>
+          <span class="badge-fb"></span>
+        </li>
+
+        <li class="q-item" data-answer="an only">
+          <div class="q-text">
+            <span class="q-num">3.</span> She’s
+            <select class="gap-select" aria-label="Practice 1 Question 3">
+              <option value="">— select —</option>
+              <option value="a single">a single</option>
+              <option value="an only">an only</option>
+            </select>
+            child. She has no brothers or sisters.
+          </div>
+          <span class="badge-fb"></span>
+        </li>
+
+        <li class="q-item" data-answer="alike">
+          <div class="q-text">
+            <span class="q-num">4.</span> My sister and I are very
+            <select class="gap-select" aria-label="Practice 1 Question 4">
+              <option value="">— select —</option>
+              <option value="alike">alike</option>
+              <option value="like">like</option>
+            </select>. We’re both cheerful and hard-working.
+          </div>
+          <span class="badge-fb"></span>
+        </li>
+
+        <li class="q-item" data-answer="close">
+          <div class="q-text">
+            <span class="q-num">5.</span> They are a very
+            <select class="gap-select" aria-label="Practice 1 Question 5">
+              <option value="">— select —</option>
+              <option value="close">close</option>
+              <option value="near">near</option>
+            </select>
+            family. They enjoy spending time together.
+          </div>
+          <span class="badge-fb"></span>
+        </li>
+
+        <li class="q-item" data-answer="siblings">
+          <div class="q-text">
+            <span class="q-num">6.</span> After their parents died, the
+            <select class="gap-select" aria-label="Practice 1 Question 6">
+              <option value="">— select —</option>
+              <option value="brothers and sisters">brothers and sisters</option>
+              <option value="siblings">siblings</option>
+            </select>
+            rarely met.
+          </div>
+          <span class="badge-fb"></span>
+        </li>
+
+        <li class="q-item" data-answer="brought up">
+          <div class="q-text">
+            <span class="q-num">7.</span> His mother died when he was young. He was
+            <select class="gap-select" aria-label="Practice 1 Question 7">
+              <option value="">— select —</option>
+              <option value="educated">educated</option>
+              <option value="brought up">brought up</option>
+            </select>
+            by his father.
+          </div>
+          <span class="badge-fb"></span>
+        </li>
+
+        <li class="q-item" data-answer="grew up">
+          <div class="q-text">
+            <span class="q-num">8.</span> My father was a farmer so I
+            <select class="gap-select" aria-label="Practice 1 Question 8">
+              <option value="">— select —</option>
+              <option value="grew">grew</option>
+              <option value="grew up">grew up</option>
+            </select>
+            in the country, surrounded by animals.
+          </div>
+          <span class="badge-fb"></span>
+        </li>
+
+        <li class="q-item" data-answer="grown">
+          <div class="q-text">
+            <span class="q-num">9.</span> My niece has
+            <select class="gap-select" aria-label="Practice 1 Question 9">
+              <option value="">— select —</option>
+              <option value="grown">grown</option>
+              <option value="grown up">grown up</option>
+            </select>
+            a lot recently. She’s now almost as tall as I am.
+          </div>
+          <span class="badge-fb"></span>
+        </li>
+
+        <li class="q-item" data-answer="relationship">
+          <div class="q-text">
+            <span class="q-num">10.</span> I have a very good
+            <select class="gap-select" aria-label="Practice 1 Question 10">
+              <option value="">— select —</option>
+              <option value="relation">relation</option>
+              <option value="relationship">relationship</option>
+            </select>
+            with my cousins. We see a lot of each other.
+          </div>
+          <span class="badge-fb"></span>
+        </li>
+
+        <li class="q-item" data-answer="relatives">
+          <div class="q-text">
+            <span class="q-num">11.</span> It’s going to be a small wedding. Only a few friends and
+            <select class="gap-select" aria-label="Practice 1 Question 11">
+              <option value="">— select —</option>
+              <option value="relations">relations</option>
+              <option value="relatives">relatives</option>
+            </select>
+            have been invited.
+          </div>
+          <span class="badge-fb"></span>
+        </li>
+
+        <li class="q-item" data-answer="ancestors">
+          <div class="q-text">
+            <span class="q-num">12.</span> My
+            <select class="gap-select" aria-label="Practice 1 Question 12">
+              <option value="">— select —</option>
+              <option value="ancestors">ancestors</option>
+              <option value="descendants">descendants</option>
+            </select>
+            originally came from Ireland.
+          </div>
+          <span class="badge-fb"></span>
+        </li>
+      </ol>
+
+      <h3 class="subtask-heading">2. Match the idioms 1–8 to their meaning A–H</h3>
+      <div class="idiom-box">
+        <div><strong>A.</strong> having very different opinions on the matter</div>
+        <div><strong>B.</strong> making the decisions and telling her husband what to do</div>
+        <div><strong>C.</strong> not talking to each other</div>
+        <div><strong>D.</strong> Something happened in the past that they would prefer to keep secret.</div>
+        <div><strong>E.</strong> You are related to each other.</div>
+        <div><strong>F.</strong> different from the rest of the family who don’t approve of them</div>
+        <div><strong>G.</strong> Several people in the family have it.</div>
+        <div><strong>H.</strong> We all meet in someone’s house for a meal.</div>
+      </div>
+
+      <ol class="q-list">
+        <li class="q-item" data-answer="F">
+          <div class="q-text"><span class="q-num">1.</span> My sister is the <strong>black sheep of the family</strong>.</div>
+          <div>
+            <select class="gap-select" aria-label="Idiom 1">
+              <option value="">— A–H —</option>
+              <option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option>
+              <option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option>
+            </select>
+            <span class="badge-fb"></span>
+          </div>
+        </li>
+
+        <li class="q-item" data-answer="A">
+          <div class="q-text"><span class="q-num">2.</span> My father doesn’t <strong>see eye to eye</strong> with my brother about politics.</div>
+          <div>
+            <select class="gap-select" aria-label="Idiom 2">
+              <option value="">— A–H —</option>
+              <option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option>
+              <option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option>
+            </select>
+            <span class="badge-fb"></span>
+          </div>
+        </li>
+
+        <li class="q-item" data-answer="C">
+          <div class="q-text"><span class="q-num">3.</span> My aunt and I are <strong>not on speaking terms</strong>.</div>
+          <div>
+            <select class="gap-select" aria-label="Idiom 3">
+              <option value="">— A–H —</option>
+              <option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option>
+              <option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option>
+            </select>
+            <span class="badge-fb"></span>
+          </div>
+        </li>
+
+        <li class="q-item" data-answer="H">
+          <div class="q-text"><span class="q-num">4.</span> We usually have a <strong>family get-together</strong> at Christmas.</div>
+          <div>
+            <select class="gap-select" aria-label="Idiom 4">
+              <option value="">— A–H —</option>
+              <option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option>
+              <option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option>
+            </select>
+            <span class="badge-fb"></span>
+          </div>
+        </li>
+
+        <li class="q-item" data-answer="B">
+          <div class="q-text"><span class="q-num">5.</span> My sister-in-law <strong>wears the trousers</strong> in that marriage!</div>
+          <div>
+            <select class="gap-select" aria-label="Idiom 5">
+              <option value="">— A–H —</option>
+              <option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option>
+              <option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option>
+            </select>
+            <span class="badge-fb"></span>
+          </div>
+        </li>
+
+        <li class="q-item" data-answer="G">
+          <div class="q-text"><span class="q-num">6.</span> Red hair <strong>runs in the family</strong>.</div>
+          <div>
+            <select class="gap-select" aria-label="Idiom 6">
+              <option value="">— A–H —</option>
+              <option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option>
+              <option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option>
+            </select>
+            <span class="badge-fb"></span>
+          </div>
+        </li>
+
+        <li class="q-item" data-answer="D">
+          <div class="q-text"><span class="q-num">7.</span> Most families have a <strong>skeleton in the cupboard</strong>.</div>
+          <div>
+            <select class="gap-select" aria-label="Idiom 7">
+              <option value="">— A–H —</option>
+              <option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option>
+              <option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option>
+            </select>
+            <span class="badge-fb"></span>
+          </div>
+        </li>
+
+        <li class="q-item" data-answer="E">
+          <div class="q-text"><span class="q-num">8.</span> He’s your brother! How can you say that about your own <strong>flesh and blood</strong>?</div>
+          <div>
+            <select class="gap-select" aria-label="Idiom 8">
+              <option value="">— A–H —</option>
+              <option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option>
+              <option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option>
+            </select>
+            <span class="badge-fb"></span>
+          </div>
+        </li>
+      </ol>
+
+      <div class="action-bar">
+        <div class="btn-row">
+          <button type="button" class="action-btn btn-check" onclick="checkPanel('practice-1')">Check Answers</button>
+          <button type="button" class="action-btn btn-reset" onclick="resetPanel('practice-1')">Reset</button>
+        </div>
+        <div class="score-text" id="score-practice-1"></div>
+      </div>
+    </div>
+
+    <!-- PRACTICE 2 PANEL -->
+    <div class="task-panel" data-panel="practice-2" id="practice-2" role="tabpanel">
+      <div class="panel-banner">
+        <div>
+          <h2>Practice 2</h2>
+          <p>Complete the sentences with the right verb or phrasal verb from the word bank.</p>
+        </div>
+      </div>
+
+      <div class="word-bank">
+        <span class="word-pill">relate to</span>
+        <span class="word-pill">come between</span>
+        <span class="word-pill">fit in</span>
+        <span class="word-pill">fall for</span>
+        <span class="word-pill">make up</span>
+        <span class="word-pill">fall out</span>
+        <span class="word-pill">put sth aside</span>
+        <span class="word-pill">flirt with</span>
+        <span class="word-pill">dump</span>
+        <span class="word-pill">bond</span>
+        <span class="word-pill">befriend</span>
+        <span class="word-pill">cheat on</span>
+      </div>
+
+      <ol class="q-list">
+        <li class="q-item" data-answer="relate to">
+          <div class="q-text">
+            <span class="q-num">1.</span> You have to be able to understand yourself in order to
+            <select class="gap-select" aria-label="Practice 2 Question 1">
+              <option value="">— select —</option>
+              <option value="relate to">relate to</option>
+              <option value="come between">come between</option>
+              <option value="fit in">fit in</option>
+              <option value="fell for">fell for</option>
+              <option value="made up">made up</option>
+              <option value="fell out">fell out</option>
+              <option value="put aside">put ... aside</option>
+              <option value="flirt with">flirt with</option>
+              <option value="dump">dump</option>
+              <option value="bond">bond</option>
+              <option value="befriended">befriended</option>
+              <option value="cheated on">cheated on</option>
+            </select>
+            other people.
+          </div>
+          <span class="badge-fb"></span>
+        </li>
+
+        <li class="q-item" data-answer="come between">
+          <div class="q-text">
+            <span class="q-num">2.</span> He was determined that nothing and no one should
+            <select class="gap-select" aria-label="Practice 2 Question 2">
+              <option value="">— select —</option>
+              <option value="relate to">relate to</option>
+              <option value="come between">come between</option>
+              <option value="fit in">fit in</option>
+              <option value="fell for">fell for</option>
+              <option value="made up">made up</option>
+              <option value="fell out">fell out</option>
+              <option value="put aside">put ... aside</option>
+              <option value="flirt with">flirt with</option>
+              <option value="dump">dump</option>
+              <option value="bond">bond</option>
+              <option value="befriended">befriended</option>
+              <option value="cheated on">cheated on</option>
+            </select>
+            their relationship.
+          </div>
+          <span class="badge-fb"></span>
+        </li>
+
+        <li class="q-item" data-answer="fit in">
+          <div class="q-text">
+            <span class="q-num">3.</span> She’s trying to get on with her schoolmates but she doesn’t really
+            <select class="gap-select" aria-label="Practice 2 Question 3">
+              <option value="">— select —</option>
+              <option value="relate to">relate to</option>
+              <option value="come between">come between</option>
+              <option value="fit in">fit in</option>
+              <option value="fell for">fell for</option>
+              <option value="made up">made up</option>
+              <option value="fell out">fell out</option>
+              <option value="put aside">put ... aside</option>
+              <option value="flirt with">flirt with</option>
+              <option value="dump">dump</option>
+              <option value="bond">bond</option>
+              <option value="befriended">befriended</option>
+              <option value="cheated on">cheated on</option>
+            </select>.
+          </div>
+          <span class="badge-fb"></span>
+        </li>
+
+        <li class="q-item" data-answer="fell for">
+          <div class="q-text">
+            <span class="q-num">4.</span> John and Susan
+            <select class="gap-select" aria-label="Practice 2 Question 4">
+              <option value="">— select —</option>
+              <option value="relate to">relate to</option>
+              <option value="come between">come between</option>
+              <option value="fit in">fit in</option>
+              <option value="fell for">fell for</option>
+              <option value="made up">made up</option>
+              <option value="fell out">fell out</option>
+              <option value="put aside">put ... aside</option>
+              <option value="flirt with">flirt with</option>
+              <option value="dump">dump</option>
+              <option value="bond">bond</option>
+              <option value="befriended">befriended</option>
+              <option value="cheated on">cheated on</option>
+            </select>
+            each other instantly and got married a month later.
+          </div>
+          <span class="badge-fb"></span>
+        </li>
+
+        <li class="q-item" data-answer="made up">
+          <div class="q-text">
+            <span class="q-num">5.</span> They
+            <select class="gap-select" aria-label="Practice 2 Question 5">
+              <option value="">— select —</option>
+              <option value="relate to">relate to</option>
+              <option value="come between">come between</option>
+              <option value="fit in">fit in</option>
+              <option value="fell for">fell for</option>
+              <option value="made up">made up</option>
+              <option value="fell out">fell out</option>
+              <option value="put aside">put ... aside</option>
+              <option value="flirt with">flirt with</option>
+              <option value="dump">dump</option>
+              <option value="bond">bond</option>
+              <option value="befriended">befriended</option>
+              <option value="cheated on">cheated on</option>
+            </select>
+            eventually, but a relationship counsellor would have probably made the process a lot faster.
+          </div>
+          <span class="badge-fb"></span>
+        </li>
+
+        <li class="q-item" data-answer="fell out">
+          <div class="q-text">
+            <span class="q-num">6.</span> After she
+            <select class="gap-select" aria-label="Practice 2 Question 6">
+              <option value="">— select —</option>
+              <option value="relate to">relate to</option>
+              <option value="come between">come between</option>
+              <option value="fit in">fit in</option>
+              <option value="fell for">fell for</option>
+              <option value="made up">made up</option>
+              <option value="fell out">fell out</option>
+              <option value="put aside">put ... aside</option>
+              <option value="flirt with">flirt with</option>
+              <option value="dump">dump</option>
+              <option value="bond">bond</option>
+              <option value="befriended">befriended</option>
+              <option value="cheated on">cheated on</option>
+            </select>
+            with her friends in school she spent a whole year sitting alone.
+          </div>
+          <span class="badge-fb"></span>
+        </li>
+
+        <li class="q-item" data-answer="put aside">
+          <div class="q-text">
+            <span class="q-num">7.</span> My ex-wife and I
+            <select class="gap-select" aria-label="Practice 2 Question 7">
+              <option value="">— select —</option>
+              <option value="relate to">relate to</option>
+              <option value="come between">come between</option>
+              <option value="fit in">fit in</option>
+              <option value="fell for">fell for</option>
+              <option value="made up">made up</option>
+              <option value="fell out">fell out</option>
+              <option value="put aside">put [our differences] aside</option>
+              <option value="flirt with">flirt with</option>
+              <option value="dump">dump</option>
+              <option value="bond">bond</option>
+              <option value="befriended">befriended</option>
+              <option value="cheated on">cheated on</option>
+            </select>
+            to raise our children together.
+          </div>
+          <span class="badge-fb"></span>
+        </li>
+
+        <li class="q-item" data-answer="flirt with">
+          <div class="q-text">
+            <span class="q-num">8.</span> John walks Jane home, attempting to
+            <select class="gap-select" aria-label="Practice 2 Question 8">
+              <option value="">— select —</option>
+              <option value="relate to">relate to</option>
+              <option value="come between">come between</option>
+              <option value="fit in">fit in</option>
+              <option value="fell for">fell for</option>
+              <option value="made up">made up</option>
+              <option value="fell out">fell out</option>
+              <option value="put aside">put ... aside</option>
+              <option value="flirt with">flirt with</option>
+              <option value="dump">dump</option>
+              <option value="bond">bond</option>
+              <option value="befriended">befriended</option>
+              <option value="cheated on">cheated on</option>
+            </select>
+            her, but she just ignores him.
+          </div>
+          <span class="badge-fb"></span>
+        </li>
+
+        <li class="q-item" data-answer="dump">
+          <div class="q-text">
+            <span class="q-num">9.</span> I know it sounds bad but it’s so much easier just to
+            <select class="gap-select" aria-label="Practice 2 Question 9">
+              <option value="">— select —</option>
+              <option value="relate to">relate to</option>
+              <option value="come between">come between</option>
+              <option value="fit in">fit in</option>
+              <option value="fell for">fell for</option>
+              <option value="made up">made up</option>
+              <option value="fell out">fell out</option>
+              <option value="put aside">put ... aside</option>
+              <option value="flirt with">flirt with</option>
+              <option value="dump">dump</option>
+              <option value="bond">bond</option>
+              <option value="befriended">befriended</option>
+              <option value="cheated on">cheated on</option>
+            </select>
+            him and move on.
+          </div>
+          <span class="badge-fb"></span>
+        </li>
+
+        <li class="q-item" data-answer="bond">
+          <div class="q-text">
+            <span class="q-num">10.</span> Maternity leave is an important time for mothers to
+            <select class="gap-select" aria-label="Practice 2 Question 10">
+              <option value="">— select —</option>
+              <option value="relate to">relate to</option>
+              <option value="come between">come between</option>
+              <option value="fit in">fit in</option>
+              <option value="fell for">fell for</option>
+              <option value="made up">made up</option>
+              <option value="fell out">fell out</option>
+              <option value="put aside">put ... aside</option>
+              <option value="flirt with">flirt with</option>
+              <option value="dump">dump</option>
+              <option value="bond">bond</option>
+              <option value="befriended">befriended</option>
+              <option value="cheated on">cheated on</option>
+            </select>
+            with their newborn babies.
+          </div>
+          <span class="badge-fb"></span>
+        </li>
+
+        <li class="q-item" data-answer="befriended">
+          <div class="q-text">
+            <span class="q-num">11.</span> The woman was
+            <select class="gap-select" aria-label="Practice 2 Question 11">
+              <option value="">— select —</option>
+              <option value="relate to">relate to</option>
+              <option value="come between">come between</option>
+              <option value="fit in">fit in</option>
+              <option value="fell for">fell for</option>
+              <option value="made up">made up</option>
+              <option value="fell out">fell out</option>
+              <option value="put aside">put ... aside</option>
+              <option value="flirt with">flirt with</option>
+              <option value="dump">dump</option>
+              <option value="bond">bond</option>
+              <option value="befriended">befriended</option>
+              <option value="cheated on">cheated on</option>
+            </select>
+            by a man on social media after her marriage started to fall apart and they quickly built up a relationship.
+          </div>
+          <span class="badge-fb"></span>
+        </li>
+
+        <li class="q-item" data-answer="cheated on">
+          <div class="q-text">
+            <span class="q-num">12.</span> She is not trustworthy, she
+            <select class="gap-select" aria-label="Practice 2 Question 12">
+              <option value="">— select —</option>
+              <option value="relate to">relate to</option>
+              <option value="come between">come between</option>
+              <option value="fit in">fit in</option>
+              <option value="fell for">fell for</option>
+              <option value="made up">made up</option>
+              <option value="fell out">fell out</option>
+              <option value="put aside">put ... aside</option>
+              <option value="flirt with">flirt with</option>
+              <option value="dump">dump</option>
+              <option value="bond">bond</option>
+              <option value="befriended">befriended</option>
+              <option value="cheated on">cheated on</option>
+            </select>
+            her previous boyfriend.
+          </div>
+          <span class="badge-fb"></span>
+        </li>
+      </ol>
+
+      <div class="action-bar">
+        <div class="btn-row">
+          <button type="button" class="action-btn btn-check" onclick="checkPanel('practice-2')">Check Answers</button>
+          <button type="button" class="action-btn btn-reset" onclick="resetPanel('practice-2')">Reset</button>
+        </div>
+        <div class="score-text" id="score-practice-2"></div>
+      </div>
+    </div>
+
+    <!-- PRACTICE 3 PANEL -->
+    <div class="task-panel" data-panel="practice-3" id="practice-3" role="tabpanel">
+      <div class="panel-banner">
+        <div>
+          <h2>Practice 3</h2>
+          <p>Choose the right word to complete each idiomatic expression.</p>
+        </div>
+      </div>
+
+      <ol class="q-list">
+        <li class="q-item" data-answer="ice">
+          <div class="q-text">
+            <span class="q-num">1.</span> When she introduced her two friends, she tried to break the
+            <span class="choice-pills">
+              <label><input type="radio" name="p3q1" value="glass"><span>glass</span></label>
+              <label><input type="radio" name="p3q1" value="ice"><span>ice</span></label>
+            </span>
+            by mentioning the interests they had in common.
+          </div>
+          <span class="badge-fb"></span>
+        </li>
+
+        <li class="q-item" data-answer="foot">
+          <div class="q-text">
+            <span class="q-num">2.</span> I had to put my
+            <span class="choice-pills">
+              <label><input type="radio" name="p3q2" value="hand"><span>hand</span></label>
+              <label><input type="radio" name="p3q2" value="foot"><span>foot</span></label>
+            </span>
+            down and tell my parents that marriage is not a priority at the moment.
+          </div>
+          <span class="badge-fb"></span>
+        </li>
+
+        <li class="q-item" data-answer="give">
+          <div class="q-text">
+            <span class="q-num">3.</span> I think there does need to be some
+            <span class="choice-pills">
+              <label><input type="radio" name="p3q3" value="give"><span>give</span></label>
+              <label><input type="radio" name="p3q3" value="push"><span>push</span></label>
+            </span>
+            and take on both sides if you are going to save the marriage.
+          </div>
+          <span class="badge-fb"></span>
+        </li>
+
+        <li class="q-item" data-answer="fish">
+          <div class="q-text">
+            <span class="q-num">4.</span> If you’ve just broken up with someone, don’t worry – the cliché “there are plenty more
+            <span class="choice-pills">
+              <label><input type="radio" name="p3q4" value="fish"><span>fish</span></label>
+              <label><input type="radio" name="p3q4" value="boats"><span>boats</span></label>
+            </span>
+            in the sea” is very true.
+          </div>
+          <span class="badge-fb"></span>
+        </li>
+
+        <li class="q-item" data-answer="nose">
+          <div class="q-text">
+            <span class="q-num">5.</span> I wish she’d stop sticking her
+            <span class="choice-pills">
+              <label><input type="radio" name="p3q5" value="nose"><span>nose</span></label>
+              <label><input type="radio" name="p3q5" value="finger"><span>finger</span></label>
+            </span>
+            into my personal business. <em>(informal)</em>
+          </div>
+          <span class="badge-fb"></span>
+        </li>
+
+        <li class="q-item" data-answer="house">
+          <div class="q-text">
+            <span class="q-num">6.</span> My sister and I used to get on like a
+            <span class="choice-pills">
+              <label><input type="radio" name="p3q6" value="building"><span>building</span></label>
+              <label><input type="radio" name="p3q6" value="house"><span>house</span></label>
+            </span>
+            on fire but now we rarely ever speak.
+          </div>
+          <span class="badge-fb"></span>
+        </li>
+
+        <li class="q-item" data-answer="off">
+          <div class="q-text">
+            <span class="q-num">7.</span> They really hit it
+            <span class="choice-pills">
+              <label><input type="radio" name="p3q7" value="off"><span>off</span></label>
+              <label><input type="radio" name="p3q7" value="on"><span>on</span></label>
+            </span>
+            and it didn’t take them long to fall in love and start a new life together.
+          </div>
+          <span class="badge-fb"></span>
+        </li>
+
+        <li class="q-item" data-answer="keep">
+          <div class="q-text">
+            <span class="q-num">8.</span> She asked me to
+            <span class="choice-pills">
+              <label><input type="radio" name="p3q8" value="keep"><span>keep</span></label>
+              <label><input type="radio" name="p3q8" value="put"><span>put</span></label>
+            </span>
+            an eye on the children until they got home from work.
+          </div>
+          <span class="badge-fb"></span>
+        </li>
+
+        <li class="q-item" data-answer="shoulder">
+          <div class="q-text">
+            <span class="q-num">9.</span> Couples help each other in many ways, for example, cheering each other up or offering a listening ear and a
+            <span class="choice-pills">
+              <label><input type="radio" name="p3q9" value="shoulder"><span>shoulder</span></label>
+              <label><input type="radio" name="p3q9" value="chest"><span>chest</span></label>
+            </span>
+            to cry on.
+          </div>
+          <span class="badge-fb"></span>
+        </li>
+      </ol>
+
+      <div class="action-bar">
+        <div class="btn-row">
+          <button type="button" class="action-btn btn-check" onclick="checkPanel('practice-3')">Check Answers</button>
+          <button type="button" class="action-btn btn-reset" onclick="resetPanel('practice-3')">Reset</button>
+        </div>
+        <div class="score-text" id="score-practice-3"></div>
+      </div>
+    </div>
+
+    <!-- RESULTS PANEL -->
+    <div class="task-panel results-panel" data-panel="results" id="results" role="tabpanel">
+      <div class="panel-banner">
+        <div>
+          <h2><span class="results-heading-icon" aria-hidden="true">📊</span> Results Panel</h2>
+          <p>Track your progress across the three practices.</p>
+        </div>
+      </div>
+      <p class="results-intro">Your provisional average is calculated across completed practices only. A final average of 6.5 or higher is required to pass.</p>
+
+      <div class="results-cards" aria-live="polite">
+        <div class="result-card">
+          <span class="result-label">Average score</span>
+          <strong class="result-value" id="average-score">— / 10</strong>
+        </div>
+        <div class="result-card">
+          <span class="result-label">Completed</span>
+          <strong class="result-value" id="completed-count">0 / 3</strong>
+        </div>
+        <div class="result-card">
+          <span class="result-label">Pending</span>
+          <strong class="result-value" id="pending-count">3 / 3</strong>
+        </div>
+        <div class="result-card">
+          <span class="result-label">Status</span>
+          <strong class="result-value"><span class="status-pill" id="overall-status">PROVISIONAL</span></strong>
+        </div>
+      </div>
+
+      <div class="results-table-wrap">
+        <table class="results-table">
+          <thead>
+            <tr><th>Practice</th><th>Status</th><th>Score (/ 10)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Practice 1</td><td class="task-status" id="status-practice-1">Pending</td><td id="result-practice-1">—</td></tr>
+            <tr><td>Practice 2</td><td class="task-status" id="status-practice-2">Pending</td><td id="result-practice-2">—</td></tr>
+            <tr><td>Practice 3</td><td class="task-status" id="status-practice-3">Pending</td><td id="result-practice-3">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="results-note">Your results are updated whenever you select <strong>Check Answers</strong> in a practice. Resetting a practice removes its result from this panel.</p>
+
+      <div class="student-receipt-box" id="student-receipt-panel">
+        <h4>📝 Student Submission Receipt</h4>
+        <div class="student-fields-grid">
+          <div class="student-field-group">
+            <label for="student-name-input">Student Full Name</label>
+            <input type="text" id="student-name-input" placeholder="e.g. Ana García López" oninput="syncPrintReceipt()">
+          </div>
+          <div class="student-field-group">
+            <label for="student-group-input">Group / Class (Optional)</label>
+            <input type="text" id="student-group-input" placeholder="e.g. C1.2A - Evening" oninput="syncPrintReceipt()">
+          </div>
+        </div>
+        <div class="receipt-summary-grid">
+          <div class="receipt-item">
+            <span>Student</span>
+            <strong id="rec-student-name">Not specified</strong>
+          </div>
+          <div class="receipt-item">
+            <span>Group</span>
+            <strong id="rec-student-group">—</strong>
+          </div>
+          <div class="receipt-item">
+            <span>P1 / P2 / P3</span>
+            <strong id="rec-tasks-breakdown">-- / -- / --</strong>
+          </div>
+          <div class="receipt-item">
+            <span>Average &amp; Status</span>
+            <strong id="rec-avg-status">0.0 / 10 (PROVISIONAL)</strong>
+          </div>
+          <div class="receipt-item">
+            <span>Date &amp; Time</span>
+            <strong id="rec-timestamp">—</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const taskScores = {};
+
+    function openTab(tabName) {
+      document.querySelectorAll('.tag-btn').forEach(btn => {
+        const isTarget = btn.dataset.tab === tabName;
+        btn.classList.toggle('active', isTarget);
+        btn.setAttribute('aria-selected', isTarget ? 'true' : 'false');
+      });
+
+      document.querySelectorAll('.task-panel').forEach(panel => {
+        panel.classList.toggle('active', panel.dataset.panel === tabName);
+      });
+    }
+
+    function checkPanel(panelId) {
+      const panel = document.getElementById(panelId);
+      const items = panel.querySelectorAll('.q-item');
+      let correctCount = 0;
+
+      items.forEach(item => {
+        const expected = item.dataset.answer;
+        const badge = item.querySelector('.badge-fb');
+        const select = item.querySelector('select');
+        const checkedRadio = item.querySelector('input[type="radio"]:checked');
+        const chosen = select ? select.value : (checkedRadio ? checkedRadio.value : '');
+
+        item.classList.remove('is-correct', 'is-wrong');
+
+        if (chosen === expected) {
+          item.classList.add('is-correct');
+          badge.textContent = '✓ Correct';
+          correctCount++;
+        } else {
+          item.classList.add('is-wrong');
+          badge.textContent = chosen ? '✗ Try again' : '• Unanswered';
+        }
+      });
+
+      const scoreEl = document.getElementById('score-' + panelId);
+      scoreEl.textContent = `Score: ${correctCount} / ${items.length}`;
+      taskScores[panelId] = (correctCount / items.length) * 10;
+      updateResults();
+    }
+
+    function syncPrintReceipt() {
+      const ids = ['practice-1', 'practice-2', 'practice-3'];
+      const completed = ids.filter(id => Object.prototype.hasOwnProperty.call(taskScores, id));
+      const average = completed.length
+        ? completed.reduce((total, id) => total + taskScores[id], 0) / completed.length
+        : 0;
+
+      let statusLabel = 'PROVISIONAL';
+      if (completed.length === 3) {
+        statusLabel = average >= 6.5 ? 'PASSED' : 'NOT PASSED';
+      }
+
+      const nameInput = document.getElementById('student-name-input');
+      const groupInput = document.getElementById('student-group-input');
+      const studentName = nameInput ? nameInput.value.trim() : '';
+      const studentGroup = groupInput ? groupInput.value.trim() : '';
+
+      const fmt = id => (Object.prototype.hasOwnProperty.call(taskScores, id) ? taskScores[id].toFixed(1) : '--');
+      const recName = document.getElementById('rec-student-name');
+      const recGroup = document.getElementById('rec-student-group');
+      const recBreakdown = document.getElementById('rec-tasks-breakdown');
+      const recAvgStatus = document.getElementById('rec-avg-status');
+      const recTime = document.getElementById('rec-timestamp');
+
+      if (recName) recName.textContent = studentName || 'Not specified';
+      if (recGroup) recGroup.textContent = studentGroup || '—';
+      if (recBreakdown) recBreakdown.textContent = `${fmt('practice-1')} / ${fmt('practice-2')} / ${fmt('practice-3')}`;
+      if (recAvgStatus) recAvgStatus.textContent = `${average.toFixed(1)} / 10 (${statusLabel})`;
+      if (recTime) {
+        recTime.textContent = (completed.length > 0 || studentName)
+          ? new Date().toLocaleString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })
+          : '—';
+      }
+    }
+
+    function exportWorkshopPDF() {
+      updateResults();
+
+      const dateEl = document.getElementById('pdf-export-date');
+      if (dateEl) {
+        dateEl.textContent = 'Exported: ' + new Date().toLocaleDateString('en-GB', {
+          day: '2-digit',
+          month: 'short',
+          year: 'numeric'
+        });
+      }
+
+      document.querySelectorAll('input[type="text"]').forEach(inp => {
+        inp.setAttribute('value', inp.value);
+      });
+
+      window.print();
+    }
+
+    function updateResults() {
+      const ids = ['practice-1', 'practice-2', 'practice-3'];
+      const completed = ids.filter(id => Object.prototype.hasOwnProperty.call(taskScores, id));
+      const pending = ids.length - completed.length;
+      const average = completed.length
+        ? completed.reduce((total, id) => total + taskScores[id], 0) / completed.length
+        : null;
+
+      document.getElementById('average-score').textContent =
+        average === null ? '— / 10' : `${average.toFixed(1)} / 10`;
+
+      const headerAverage = document.getElementById('header-average');
+      const headerProgressFill = document.getElementById('header-progress-fill');
+      const headerProgressTrack = document.getElementById('header-progress-track');
+      const headerStatus = completed.length < 3
+        ? 'Provisional'
+        : (average >= 6.5 ? 'Passed' : 'Not Passed');
+      const displayedAverage = average === null ? 0 : average;
+      headerAverage.textContent = `${displayedAverage.toFixed(1)} / 10 (${headerStatus})`;
+      headerProgressFill.style.width = `${Math.max(0, Math.min(100, displayedAverage * 10))}%`;
+      headerProgressTrack.setAttribute('aria-valuenow', displayedAverage.toFixed(1));
+      document.getElementById('completed-count').textContent = `${completed.length} / 3`;
+      document.getElementById('pending-count').textContent = `${pending} / 3`;
+
+      const status = document.getElementById('overall-status');
+      status.className = 'status-pill';
+      if (completed.length < 3) {
+        status.textContent = 'PROVISIONAL';
+      } else if (average >= 6.5) {
+        status.textContent = 'PASSED';
+        status.classList.add('pass');
+      } else {
+        status.textContent = 'NOT PASSED';
+        status.classList.add('fail');
+      }
+
+      ids.forEach(id => {
+        const statusCell = document.getElementById('status-' + id);
+        const scoreCell = document.getElementById('result-' + id);
+        if (Object.prototype.hasOwnProperty.call(taskScores, id)) {
+          statusCell.textContent = 'Completed';
+          statusCell.classList.add('done');
+          scoreCell.textContent = `${taskScores[id].toFixed(1)} / 10`;
+        } else {
+          statusCell.textContent = 'Pending';
+          statusCell.classList.remove('done');
+          scoreCell.textContent = '—';
+        }
+      });
+
+      syncPrintReceipt();
+    }
+
+    function resetPanel(panelId) {
+      const panel = document.getElementById(panelId);
+      panel.querySelectorAll('.q-item').forEach(item => {
+        item.classList.remove('is-correct', 'is-wrong');
+        const badge = item.querySelector('.badge-fb');
+        if (badge) badge.textContent = '';
+
+        const select = item.querySelector('select');
+        if (select) select.selectedIndex = 0;
+
+        item.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+      });
+
+      const scoreEl = document.getElementById('score-' + panelId);
+      if (scoreEl) scoreEl.textContent = '';
+      delete taskScores[panelId];
+      updateResults();
+    }
+
+    updateResults();
+  </script>
+  <script>
+  function exportWorkshopPDF() {
+    // Ensure all tabs are visible before printing
+    const panels = document.querySelectorAll('.task-panel');
+    const previousStates = [];
+
+    panels.forEach((panel, i) => {
+      previousStates[i] = panel.style.display;
+      panel.style.display = 'block';
+    });
+
+    // Open the print dialog (user chooses "Save as PDF")
+    window.print();
+
+    // Restore original tab visibility after closing the dialog
+    setTimeout(() => {
+      panels.forEach((panel, i) => {
+        panel.style.display = previousStates[i];
+      });
+    }, 500);
+  }
+</script>
+</body>
+</html>
